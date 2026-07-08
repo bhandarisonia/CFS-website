@@ -1,4 +1,4 @@
-import Services from "@/page/Services/Services";
+import HomePage from "@/page/HomePage/HomePage";
 
 export const metadata = {
   title: "Crossover Fintech Support",
@@ -9,7 +9,7 @@ export const metadata = {
 export default function Home() {
   return (
    <main suppressHydrationWarning={true}>
-     <Services />
+     <HomePage />
    </main>
   );
 }
