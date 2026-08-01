@@ -57,7 +57,7 @@ const page = async({params}) => {
       "author": [{
           "@type": "Person",
           "name": blogData.author || "Crossover Admin",
-          "url": "https://crossoverfintechsupport.com/about-us"
+          "url": "https://www.crossoverfintechsupport.com/about-us"
         }]
     } : null;
     

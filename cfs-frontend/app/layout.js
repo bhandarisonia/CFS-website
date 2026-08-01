@@ -15,7 +15,7 @@ const poppins = Poppins({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://crossoverfintech.com"),
+  metadataBase: new URL("https://www.crossoverfintechsupport.com"),
 
   title: {
     default: "Crossover Fintech Support | Professional Business Support",
@@ -62,7 +62,7 @@ export const metadata = {
       "Crossover Fintech Support | Professional Business Support Solutions",
     description:
       "Expert BPO, Finance, ITES, Website Development & Digital Marketing services tailored for fintech, startups, and enterprises.",
-    url: "https://crossoverfintech.com",
+    url: "https://www.crossoverfintechsupport.com",
     siteName: "Crossover Fintech Support",
     locale: "en_US",
     type: "website",
@@ -91,7 +91,7 @@ export const metadata = {
   },
 
   alternates: {
-    canonical: "https://crossoverfintech.com",
+    canonical: "https://www.crossoverfintechsupport.com",
   },
 
   category: "Business Services",
@@ -102,8 +102,8 @@ export default function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Crossover Fintech Support",
-    url: "https://crossoverfintech.com",
-    logo: "https://crossoverfintech.com/og-image.jpg",
+    url: "https://www.crossoverfintechsupport.com",
+    logo: "https://www.crossoverfintechsupport.com/og-image.jpg",
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-99907-82525",

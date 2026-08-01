@@ -145,7 +145,7 @@ const PrivacyPolicy = () => {
                   <div className="space-y-2">
                     <p><strong className="text-gray-800">GST No:</strong> 09AALCC2007R1Z9</p>
                     <p><strong className="text-gray-800">Office Address:</strong> D-60, Sector-2, Noida, Uttar Pradesh, India</p>
-                    <p><strong className="text-gray-800">Email:</strong> <a href="mailto:support@crossoverfintech.com" className="text-orange-600 hover:text-orange-500 underline underline-offset-4 decoration-orange-200">support@crossoverfintech.com</a></p>
+                    <p><strong className="text-gray-800">Email:</strong> <a href="mailto:support@crossoverfintechsupport.com" className="text-orange-600 hover:text-orange-500 underline underline-offset-4 decoration-orange-200">support@crossoverfintechsupport.com</a></p>
                   </div>
                 </div>
               </div>

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /login/
 
-Sitemap: https://crossoverfintech.com/sitemap.xml
+Sitemap: https://www.crossoverfintechsupport.com/sitemap.xml
