@@ -36,11 +36,11 @@ const Header = () => {
       <nav className="bg-[#102a43] w-full py-2.5 flex flex-wrap items-center justify-center md:justify-between text-white px-4 md:px-10 gap-x-6 gap-y-2" suppressHydrationWarning={true}>
         <section className="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2">
           <a
-            href="mailto:crossoverfintechsupport@gmail.com"
+            href="mailto:contact@crossoverfintechsupport.com"
             className="flex items-center gap-2 hover:text-orange-400 transition-all text-[11px] sm:text-xs md:text-sm font-medium"
           >
             <MdEmail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500" />
-            <span>crossoverfintechsupport@gmail.com</span>
+            <span>contact@crossoverfintechsupport.com</span>
           </a>
 
         </section>

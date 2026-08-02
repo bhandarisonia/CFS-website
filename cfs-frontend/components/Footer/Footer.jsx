@@ -42,11 +42,11 @@ const Footer = () => {
                     </div>
                     <p className="text-sm md:text-base font-semibold">+91 99907 82525</p>
                   </a>
-                  <a href="mailto:crossoverfintechsupport@gmail.com" className="flex gap-4 items-center hover:text-orange-400 transition-colors group">
+                  <a href="mailto:contact@crossoverfintechsupport.com" className="flex gap-4 items-center hover:text-orange-400 transition-colors group">
                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-orange-500 transition-all">
                       <MdEmail className="w-5 h-5 text-orange-500 group-hover:text-white" />
                     </div>
-                    <span className="text-xs sm:text-sm font-semibold break-all">crossoverfintechsupport@gmail.com</span>
+                    <span className="text-xs sm:text-sm font-semibold break-all">contact@crossoverfintechsupport.com</span>
                   </a>
                   <div className="flex gap-4 items-start group">
                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-orange-500 transition-all shrink-0">

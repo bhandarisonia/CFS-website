@@ -82,19 +82,19 @@ const ContactUs01 = () => {
             </p>
 
             <div className="space-y-5 md:space-y-10">
-              <div className="flex items-center gap-4 md:gap-6 group cursor-pointer">
+              <a href="tel:+919990782525" className="flex items-center gap-4 md:gap-6 group cursor-pointer">
                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
                   <MdWifiCalling className="text-xl md:text-2xl" />
                 </div>
                 <span className="text-sm md:text-lg font-medium">+91 99907 82525</span>
-              </div>
+              </a>
 
-              <div className="flex items-center gap-4 md:gap-6 group cursor-pointer">
+              <a href="mailto:contact@crossoverfintechsupport.com" className="flex items-center gap-4 md:gap-6 group cursor-pointer">
                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
                   <MdOutlineEmail className="text-xl md:text-2xl" />
                 </div>
-                <span className="text-sm md:text-lg font-medium break-all">crossoverfintechsupport@gmail.com</span>
-              </div>
+                <span className="text-sm md:text-lg font-medium break-all">contact@crossoverfintechsupport.com</span>
+              </a>
 
               <div className="flex items-start gap-4 md:gap-6 group cursor-pointer">
                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
