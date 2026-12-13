@@ -3,6 +3,7 @@ import React from "react";
 import { IoMdBusiness } from "react-icons/io";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const AppBanner = () => {
   // Animation Variants (Same as BusinessBanner)
@@ -32,13 +33,21 @@ const AppBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-4xl mx-auto space-y-5"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Technical Services", path: "/technical-services" },
+              { name: "Software Development", path: "/services/application-development" },
+            ]}
+          />
+
           {/* Badge: Software Solutions */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <IoMdBusiness size={18} />
-            <span>Comprehensive Software Solutions</span>
+            <span>Software Development Company in Noida</span>
           </motion.div>
 
           {/* Heading: AppBanner Data with BusinessBanner Style */}
@@ -46,7 +55,7 @@ const AppBanner = () => {
             variants={itemVariants}
             className="text-center text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight"
           >
-            Engineering <br className="hidden md:block" />
+            Software Development{" "}
             <span
               style={{
                 WebkitTextFillColor: "transparent",
@@ -56,7 +65,7 @@ const AppBanner = () => {
               }}
               className="bg-clip-text"
             >
-              High-Performance Software
+              Company in Noida
             </span>
           </motion.h1>
 
@@ -65,9 +74,7 @@ const AppBanner = () => {
             variants={itemVariants}
             className="text-sm md:text-base text-center text-gray-600 max-w-3xl leading-relaxed px-2"
           >
-            Tailored to your operational needs and target audience. Whether your
-            users are at their desks or on the go, we build robust, scalable,
-            and secure applications across all major platforms.
+            From iOS and Android mobile apps to enterprise desktop platforms and custom API workflows, we build secure, scalable software tailored to your operational goals. Need responsive websites too? Explore our <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">Web Development Services</Link>.
           </motion.p>
 
           {/* Call to Action Buttons */}

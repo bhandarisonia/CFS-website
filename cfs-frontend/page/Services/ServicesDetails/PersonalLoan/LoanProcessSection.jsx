@@ -5,23 +5,23 @@ import { PencilLine, FileUp, CheckCircle2, HandCoins } from 'lucide-react';
 const LoanProcessSection = () => {
   const steps = [
     { 
-      title: "Apply Online", 
-      desc: "Fill a quick application form to get started.",
+      title: "Share Requirements", 
+      desc: "Submit your basic profile and loan requirement in Noida.",
       icon: <PencilLine className="w-8 h-8" />
     },
     { 
-      title: "Upload Documents", 
-      desc: "Submit basic documents securely.",
+      title: "Prepare Documents", 
+      desc: "Compile KYC, income slips, and bank statements with advisor support.",
       icon: <FileUp className="w-8 h-8" />
     },
     { 
-      title: "Instant Approval", 
-      desc: "Get fast verification and approval within hours.",
+      title: "Lender Underwriting", 
+      desc: "Participating banks or NBFCs verify credit score and eligibility.",
       icon: <CheckCircle2 className="w-8 h-8" />
     },
     { 
-      title: "Get Funds", 
-      desc: "Amount credited directly to your bank account.",
+      title: "Sanction & Disbursal", 
+      desc: "Approved funds are disbursed per the lending partner's terms.",
       icon: <HandCoins className="w-8 h-8" />
     },
   ];

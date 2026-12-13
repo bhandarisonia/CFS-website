@@ -46,9 +46,9 @@ const TelecallingQASection = () => {
     },
     {
       icon: <ShieldCheck size={24} className="text-[#094a84]" />,
-      title: "Strict Data Compliance",
+      title: "Calling Hygiene & DND Checks",
       description:
-        "100% adherence to DNC (Do Not Call) lists, TCPA, and GDPR regulations to protect your business legally.",
+        "Responsible outreach workflows aligned with Do Not Disturb (DND) screening and client consent policies.",
     },
   ];
 
@@ -108,9 +108,9 @@ const TelecallingQASection = () => {
                     {feature.icon}
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-[#094a84] mb-1">
+                    <h3 className="text-base font-bold text-[#094a84] mb-1">
                       {feature.title}
-                    </h4>
+                    </h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       {feature.description}
                     </p>
@@ -143,45 +143,45 @@ const TelecallingQASection = () => {
                     <Volume2 size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#094a84]">
-                      Live Call Audit
-                    </h4>
+                    <p className="font-bold text-sm text-[#094a84]">
+                      QA Scorecard Criteria
+                    </p>
                     <p className="text-xs text-gray-400 font-medium">
-                      Agent: Rahul Sharma | ID: #9942
+                      Illustrative Call Quality Checklist
                     </p>
                   </div>
                 </div>
                 <div className="bg-[#094a84] text-white px-3 py-1 rounded-full text-xs font-bold">
-                  Score: 96/100
+                  Sample View
                 </div>
               </div>
 
-              {/* Fake QA Metrics */}
+              {/* QA Checklist Bars */}
               <div className="space-y-5">
                 {[
                   {
-                    label: "Opening & Greeting",
-                    score: "10/10",
+                    label: "Opening & Brand Greeting",
+                    score: "Checklist Item",
                     color: "bg-green-500",
-                    width: "w-[100%]",
+                    width: "w-[92%]",
                   },
                   {
-                    label: "Script Adherence",
-                    score: "9/10",
+                    label: "Script & Product Accuracy",
+                    score: "Checklist Item",
                     color: "bg-green-500",
-                    width: "w-[90%]",
+                    width: "w-[88%]",
                   },
                   {
-                    label: "Objection Handling",
-                    score: "9/10",
+                    label: "Objection Handling Clarity",
+                    score: "Checklist Item",
                     color: "bg-[#094a84]",
-                    width: "w-[90%]",
+                    width: "w-[85%]",
                   },
                   {
-                    label: "Tone & Empathy",
-                    score: "10/10",
+                    label: "CRM Disposition Accuracy",
+                    score: "Checklist Item",
                     color: "bg-[#fd741e]",
-                    width: "w-[100%]",
+                    width: "w-[94%]",
                   },
                 ].map((metric, i) => (
                   <div key={i} className="space-y-2">

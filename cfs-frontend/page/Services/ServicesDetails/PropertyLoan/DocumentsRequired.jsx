@@ -42,7 +42,7 @@ const DocumentsRequired = () => {
             Required <span className="text-orange-600">Documents</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto mb-16 text-lg">
-            Having the right paperwork ready is the fastest way to get your property financing approved.
+            Organized property title records, KYC, and income statements help streamline legal verification and lender underwriting.
           </p>
         </motion.div>
 

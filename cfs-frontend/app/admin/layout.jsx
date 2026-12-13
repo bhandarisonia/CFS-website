@@ -12,7 +12,8 @@ import {
   Bell, 
   Search,
   ChevronDown,
-  TrendingUp
+  TrendingUp,
+  MessageSquare
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -68,6 +69,7 @@ export default function AdminLayout({ children }) {
 
   const navLinks = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+    { name: 'Omnichannel Chatbot', href: '/admin/chatbot', icon: MessageSquare },
     { name: 'Blogs', href: '/admin/blogs', icon: FileText },
     { name: 'Services', href: '/admin/services', icon: Briefcase },
     { name: 'Insights', href: '/admin/insights', icon: TrendingUp },
@@ -76,6 +78,7 @@ export default function AdminLayout({ children }) {
     { name: 'Leads', href: '/admin/leads', icon: Users },
     { name: 'Settings', href: '/admin/settings', icon: Settings },
   ];
+
 
   if (!mounted || checkingAuth) {
     return (

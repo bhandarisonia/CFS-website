@@ -107,7 +107,7 @@ const BackendServicesSection = () => {
             </span>
           </h2>
           <p className="text-gray-600 text-base md:text-lg">
-            We act as the invisible engine running your business. From complex PMIS updates to high-speed data entry, our specialists ensure 99.9% accuracy on every task.
+            We support your daily administrative pipelines from PMIS reporting to high-volume data entry, using maker-checker reviews to keep records clean.
           </p>
         </motion.div>
 

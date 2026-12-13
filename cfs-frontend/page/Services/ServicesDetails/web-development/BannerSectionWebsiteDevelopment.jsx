@@ -3,6 +3,7 @@ import React from "react";
 import { FaLaptopCode } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const BannerSectionWebsiteDevelopment = () => {
   // Animation Variants (thoda fast kiya hai snappy feel ke liye)
@@ -38,13 +39,21 @@ const BannerSectionWebsiteDevelopment = () => {
         animate="visible"
         className="relative z-10 flex flex-col items-center max-w-4xl mx-auto space-y-5" // Gap kam kiya (space-y-5)
       >
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Technical Services", path: "/technical-services" },
+            { name: "Website Development in Noida", path: "/services/web-development" },
+          ]}
+        />
+
         {/* Compact Badge */}
         <motion.div
           variants={itemVariants}
           className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
         >
           <FaLaptopCode size={18} />
-          <span>Website Development Services</span>
+          <span>Website Development Company in Noida</span>
         </motion.div>
 
         {/* Scaled Down Heading */}
@@ -52,8 +61,7 @@ const BannerSectionWebsiteDevelopment = () => {
           variants={itemVariants}
           className="text-center text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight"
         >
-          Build a Powerful Online Presence <br className="hidden md:block" />{" "}
-          with Our{" "}
+          Website Development{" "}
           <span
             style={{
               WebkitTextFillColor: "transparent",
@@ -63,9 +71,8 @@ const BannerSectionWebsiteDevelopment = () => {
             }}
             className="bg-clip-text "
           >
-            Website Development
-          </span>{' '}
-          Services
+            Company in Noida
+          </span>
         </motion.h1>
 
         {/* Compact Description Paragraph */}
@@ -73,14 +80,10 @@ const BannerSectionWebsiteDevelopment = () => {
           variants={itemVariants}
           className="text-sm md:text-base text-center text-gray-600 max-w-3xl leading-relaxed px-2"
         >
-          A company’s website is more than just an online presence — it’s the
-          cornerstone of your brand, credibility, and business growth.{" "}
           <span className="text-gray-900 font-bold">
-            At Crossover Fintech Support Pvt Ltd.
+            Crossover Fintech Support Pvt. Ltd.
           </span>{" "}
-          we act as a Website Development Company that builds professional,
-          responsive, secure, and user-focused websites that help you attract,
-          engage, and convert visitors into customers.
+          delivers business website development, custom web platforms, responsive UI engineering, website redesigns, and ongoing website maintenance services tailored for reliability, speed, and search engine readiness.
         </motion.p>
 
         {/* Smaller Call to Action Buttons */}

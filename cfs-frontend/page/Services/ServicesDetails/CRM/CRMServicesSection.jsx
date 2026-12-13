@@ -19,28 +19,28 @@ const CRMServicesSection = () => {
     {
       icon: <DatabaseZap size={28} className="text-[#fd741e]" />,
       title: "Data Hygiene & Migration",
-      description: "Duplicate records hatana, mapping sahi karna, aur purane data ko naye CRM me safely move karna.",
+      description: "Merge duplicate contact records, standardize custom fields, and migrate legacy spreadsheets safely into your live CRM.",
       color: "bg-orange-50",
       features: ["De-duplication", "Data Enrichment", "Custom Mapping", "Secure Migration"],
     },
     {
       icon: <Workflow size={28} className="text-[#094a84]" />,
       title: "Workflow Automation",
-      description: "Manual tasks ko automate karke sales cycle ko fast banana (Lead routing, Email sequences).",
+      description: "Automate repetitive assignment rules, stage triggers, and follow-up reminders to keep deals moving consistently.",
       color: "bg-blue-50",
       features: ["Auto Lead Routing", "Email Automation", "Task Triggers", "Funnel Tracking"],
     },
     {
       icon: <BarChartHorizontal size={28} className="text-[#fd741e]" />,
-      title: "Advanced MIS Reporting",
-      description: "Complex data ko simple visual dashboards me badalna taki aap faster decisions le sakein.",
+      title: "Structured MIS Reporting",
+      description: "Turn fragmented pipeline entries into concise weekly and monthly dashboards tracking conversion bottlenecks and team activity.",
       color: "bg-orange-50",
-      features: ["Daily/Weekly MIS", "ROI Dashboards", "Agent Performance", "Custom KPIs"],
+      features: ["Daily/Weekly MIS", "Pipeline Dashboards", "Agent Activity", "Custom KPIs"],
     },
     {
       icon: <FileSpreadsheet size={28} className="text-[#094a84]" />,
-      title: "Lead Management",
-      description: "Har incoming lead ko sahi se tag karna aur monitor karna taki koi bhi lead miss na ho.",
+      title: "Lead Pipeline Management",
+      description: "Tag every inbound enquiry accurately, monitor SLA ownership, and prevent qualified prospects from slipping through cracks.",
       color: "bg-blue-50",
       features: ["Lead Scoring", "Status Tagging", "Follow-up Reminders", "Conversion Logs"],
     },
@@ -60,7 +60,7 @@ const CRMServicesSection = () => {
             Comprehensive <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">CRM Solutions</span>
           </h2>
           <p className="text-gray-600 text-lg">
-            Humaari expert team aapke CRM tools ko manage karti hai taki aapko technical jhanjhat ki chinta na karni pade.
+            Our BPO specialists manage data hygiene, pipeline tracking, and scheduled MIS reporting inside your preferred CRM toolset.
           </p>
         </motion.div>
 

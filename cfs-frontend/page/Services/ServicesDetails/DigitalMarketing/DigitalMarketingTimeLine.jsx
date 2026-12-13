@@ -123,9 +123,9 @@ const DigitalMarketingTimeLine = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="text-2xl font-black text-[#102a42]">
+                    <p className="text-2xl font-black text-[#102a42]">
                       {item.phase}
-                    </h4>
+                    </p>
                   </div>
                 </div>
               </div>

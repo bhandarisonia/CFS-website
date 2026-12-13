@@ -74,7 +74,10 @@ const ShowOurServices = () => {
                     animate={{ scale: 1 }}
                     transition={{ duration: 0.8 }}
                     src={activeCategory.image}
-                    alt={activeCategory.title}
+                    alt={`${activeCategory.title} by Crossover Fintech Support`}
+                    width={900}
+                    height={500}
+                    loading="lazy"
                     className="object-cover w-full h-full"
                   />
                 </div>
@@ -141,10 +144,10 @@ const ShowOurServices = () => {
 
                 {/* Mobile Brochure Button at Bottom */}
                 <div className="w-full lg:hidden mt-8">
-                  <button className="text-base justify-center flex items-center gap-x-3 text-white bg-[#102a42] w-full p-4 rounded-xl transition-all hover:bg-orange-600 active:scale-95 shadow-md group">
+                  <Link href="/brochure" className="text-base justify-center flex items-center gap-x-3 text-white bg-[#102a42] w-full p-4 rounded-xl transition-all hover:bg-orange-600 active:scale-95 shadow-md group">
                     <FaFilePdf className="group-hover:scale-110 transition-transform" />
                     Company Brochure
-                  </button>
+                  </Link>
                 </div>
 
               </motion.div>
@@ -209,10 +212,10 @@ const ShowOurServices = () => {
             );
           })}
 
-          <button className="mt-2 text-lg justify-center flex items-center gap-x-3 text-white bg-[#102a42] w-full p-4 rounded-xl transition-all hover:bg-orange-600 active:scale-95 shadow-md group">
+          <Link href="/brochure" className="mt-2 text-lg justify-center flex items-center gap-x-3 text-white bg-[#102a42] w-full p-4 rounded-xl transition-all hover:bg-orange-600 active:scale-95 shadow-md group">
             <FaFilePdf className="group-hover:scale-110 transition-transform" />
             Company Brochure
-          </button>
+          </Link>
         </div>
       </div>
     </div>

@@ -2,11 +2,31 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
+import FaqSection from "@/components/Common/FaqSection";
 import { 
   Users, Headset, PhoneCall, FileText, Database,
   CheckCircle2, Zap, Cog, Activity, ClipboardCheck,
   ClipboardEdit, ArrowRight, BarChart
 } from "lucide-react";
+
+const BPO_FAQS = [
+  {
+    question: "What BPO and Business Support Services do you deliver from Noida?",
+    answer:
+      "We manage Customer Support Services (voice, chat, email), Telecalling & Outreach Support, Back Office Support Services, CRM Management & Reporting, and Bulk Hiring Services for startups and growing enterprises.",
+  },
+  {
+    question: "How does your Business Process Outsourcing team onboard client workflows?",
+    answer:
+      "We start with a structured requirement discovery and SOP definition, align roles and tool access (CRM, helpdesk, or spreadsheets), train assigned specialists on process guidelines, and deliver regular activity reporting.",
+  },
+  {
+    question: "Can Crossover handle both inbound support and outbound telecalling campaigns?",
+    answer:
+      "Yes. Our BPO desk in Noida supports both inbound customer query resolution and outbound follow-ups, verification, feedback calls, and lead qualification campaigns.",
+  },
+];
 
 const BusinessSupportClient = () => {
   const businessServices = [
@@ -89,10 +109,12 @@ const BusinessSupportClient = () => {
         >
           {/* Using a general business-support related placeholder image from existing assets */}
           <img
-            src="/AboutUs.jpg" 
-            alt="Smart Business Support"
+            src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496514/cfs_assets/contact1.jpg" 
+            alt="BPO Services in Noida and Business Process Outsourcing Team"
+            width={1200}
+            height={800}
+            fetchPriority="high"
             className="w-full h-full object-cover object-[center_30%]"
-            onError={(e) => e.target.src = 'https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496514/cfs_assets/contact1.jpg'}
           />
           {/* Gradient Dark Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#102A43]/90 via-[#102A43]/70 to-transparent backdrop-blur-[2px]" />
@@ -106,16 +128,19 @@ const BusinessSupportClient = () => {
             transition={{ duration: 0.8 }}
             className="mb-6 max-w-4xl"
           >
-            <p className="text-gray-300 text-lg flex items-center gap-2 mb-4 font-medium">
-              <Link href="/" className="hover:text-orange-500 transition-colors">Home</Link>
-              <span className="text-orange-500 font-bold">/</span> 
-              Business Support
-            </p>
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "Business Support & BPO", path: "/business-support" },
+              ]}
+              dark
+              className="mb-4 text-base"
+            />
             <h1 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold tracking-tight mb-4 leading-tight">
-              💼 Smart <span className="text-orange-500">Business Support</span> for Growing Enterprises
+              BPO Services in <span className="text-orange-500">Noida</span> &amp; Business Support
             </h1>
             <p className="text-gray-200 text-lg md:text-xl font-light leading-relaxed">
-              Streamline operations, enhance customer experience, and scale your business with reliable and efficient support services.
+              Structured Business Process Outsourcing for customer support, telecalling, back-office administration, CRM reporting, and bulk recruitment.
             </p>
           </motion.div>
         </div>
@@ -264,6 +289,12 @@ const BusinessSupportClient = () => {
 
         </div>
       </section>
+
+      <FaqSection
+        title="BPO &amp; Business Support Services in Noida — FAQs"
+        subtitle="Common questions about customer support outsourcing, back-office workflows, telecalling, and staffing."
+        faqs={BPO_FAQS}
+      />
 
       {/* 6. FINAL CALL TO ACTION */}
       <section className="py-24 px-6 bg-slate-50 border-t border-gray-100">

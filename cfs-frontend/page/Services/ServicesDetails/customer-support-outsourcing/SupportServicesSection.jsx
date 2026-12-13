@@ -70,15 +70,15 @@ const SupportServicesSection = () => {
     },
     {
       icon: <Globe2 size={28} className="text-[#094a84]" />,
-      title: "Multilingual Care",
+      title: "English & Regional Support",
       description:
-        "Break language barriers with native-speaking agents supporting your rapidly growing global customer base.",
+        "Communicate clearly with pan-India customers through trained voice and messaging specialists aligned with your tone.",
       color: "bg-blue-50",
       features: [
-        "Native Speaking Agents",
-        "Real-Time Chat Translation",
-        "Cultural Alignment",
-        "Coverage for 20+ Languages",
+        "English & Hindi Voice Support",
+        "Structured Response Templates",
+        "Brand Tone & Script Alignment",
+        "Cross-Team Escalation Handling",
       ],
     },
   ];

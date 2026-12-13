@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 const VehicleLoanFeatured = () => {
   const features = [
     {
-      name: "Quick Loan Approval",
-      description: "Get approval within hours and drive home your vehicle soon.",
+      name: "Guided Car Loan Comparison",
+      description: "Compare passenger car and EV loan schemes from participating banks and NBFCs.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
-      name: "Low Interest Rates",
-      description: "Highly affordable EMI plans suited for all budgets.",
+      name: "Clear Rate & Fee Review",
+      description: "Understand lender interest rates, down payment expectations, and processing charges.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
     {
-      name: "Flexible Tenure",
-      description: "Choose your unique repayment period at your convenience.",
+      name: "Flexible Tenure Options",
+      description: "Choose repayment periods suited to your monthly budget and lender policy.",
       icon: <CalendarClock className="w-8 h-8" />,
     },
     {
-      name: "Minimal Documentation",
-      description: "Simple, highly transparent, and entirely hassle-free process.",
+      name: "Structured KYC Checklist",
+      description: "Organized identity, income, and dealer proforma paperwork before submission.",
       icon: <FileText className="w-8 h-8" />,
     },
     {
-      name: "High Loan Amount",
-      description: "Finance up to 90% of your chosen vehicle's total cost.",
+      name: "Lender-Aligned LTV Coverage",
+      description: "Financing percentage is matched cleanly with the bank or NBFC's valuation policy.",
       icon: <Banknote className="w-8 h-8" />,
     },
     {
-      name: "Fast Disbursal",
-      description: "Get the required funds transferred directly and quickly.",
+      name: "Dealer Coordination Support",
+      description: "Assisted follow-up between borrower, dealership, and lender sanction desk.",
       icon: <Rocket className="w-8 h-8" />,
     },
   ];
@@ -67,7 +67,7 @@ const VehicleLoanFeatured = () => {
             Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">Loan Features</span>
           </h2>
           <p className="mt-4 text-gray-600">
-            Enjoy an expedited financing experience loaded with unmatched benefits.
+            Compare Car Loan in Noida and commercial auto financing solutions with transparent partner coordination.
           </p>
         </motion.div>
 

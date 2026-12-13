@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Divider } from "@mui/material";
 
 import { dateFormate } from "@/utils/UseFuncation";
 import { HiOutlineBadgeCheck } from "react-icons/hi";
@@ -34,49 +33,55 @@ export const ServiceCard = ({
   link,
   icon,
 }) => {
+  const themedIcon = React.isValidElement(icon)
+    ? React.cloneElement(icon, { className: "w-5 h-5" })
+    : icon;
+
   return (
-    <div className="group bg-white shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden relative flex flex-col h-full rounded-2xl border border-gray-100/50">
+    <div className="group rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] backdrop-blur-md border border-white/10 hover:border-[#FD741E]/55 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden relative flex flex-col h-full w-full shadow-lg">
       <Link href={link} className="flex flex-col h-full">
-        {/* Image Section */}
-        <div className="relative h-[240px] overflow-hidden">
+        {/* Image Section with Dark Navy Fade */}
+        <div className="relative h-[145px] overflow-hidden bg-[#081726]">
           <img
             src={image}
-            alt={servicesName}
-            className="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+            alt={`${servicesName} services by Crossover Fintech Support`}
+            width={600}
+            height={400}
+            loading="lazy"
+            className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ease-out"
           />
-          {/* Overlay logic for smoother look */}
-          <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
-        </div>
-
-        {/* Floating Icon Container - Adjusted for [240px] image height */}
-        <div className="absolute top-[210px] right-6 bg-white p-3 rounded-lg shadow-xl border border-gray-50 group-hover:-translate-y-3 transition-transform duration-500 z-10">
-          <div className="w-10 h-10 flex items-center justify-center">{icon}</div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d2238] via-[#0d2238]/35 to-transparent" />
+          {category && (
+            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#081726]/80 backdrop-blur-md border border-white/15 text-orange-300 text-[10px] font-bold uppercase tracking-wider">
+              {category}
+            </span>
+          )}
         </div>
 
         {/* Content Section */}
-        <div className="p-5 sm:p-6 pt-10 flex flex-col flex-grow text-center md:text-left">
-          <h3 className="text-lg sm:text-xl font-bold text-[#102a43] mb-3 group-hover:text-orange-500 transition-colors duration-300 uppercase tracking-tight leading-tight">
-            {servicesName}
-          </h3>
+        <div className="p-5 flex flex-col flex-grow text-left">
+          <div className="flex items-center gap-3 mb-2.5">
+            <div className="w-10 h-10 rounded-xl bg-[#FD741E]/15 border border-[#FD741E]/30 text-[#FD741E] group-hover:bg-[#FD741E] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+              {themedIcon}
+            </div>
+            <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FD741E] transition-colors duration-200 leading-snug">
+              {servicesName}
+            </h3>
+          </div>
 
-          <p className="text-gray-500 text-[13px] sm:text-sm leading-relaxed mb-6 line-clamp-3 font-light">
+          <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed mb-4 line-clamp-2 flex-grow">
             {description}
           </p>
 
-          <div className="mt-auto pt-4 border-t border-gray-50 flex justify-center md:justify-start">
-            <div
-              className="inline-flex items-center text-[#102a43] group-hover:text-orange-500 font-bold text-[13px] sm:text-sm transition-colors group/btn"
-            >
-              EXPLORE MORE
-              <span className="ml-2 transform group-hover/btn:translate-x-2 transition-transform duration-300 text-orange-500">
+          <div className="mt-auto pt-3 border-t border-white/10 flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-orange-300 group-hover:text-[#FD741E] font-bold text-xs transition-colors">
+              <span>Explore Service</span>
+              <span className="transform group-hover:translate-x-1 transition-transform duration-200">
                 →
               </span>
-            </div>
+            </span>
           </div>
         </div>
-
-        {/* Decorative Bottom Bar */}
-        <div className="h-1.5 w-0 group-hover:w-full bg-orange-500 transition-all duration-500"></div>
       </Link>
     </div>
   );
@@ -90,58 +95,52 @@ export const LatestBlogCard = ({
   slug = "/",
   category = "Web",
 }) => {
-  // image:
-  //     "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=1000",
-  //   author: {
-  //     name: "by Admin",
-  //     email: "admin@gmail.com",
-  //   },
-  //   title: "What is Blockchain Technology How to Use in Future?",
-  //   createAt: "2026-02-03T02:51:06.067+00:00",
-  //   slug: "what-is-blockchain-technology-future-use",
-  //   category: "Technology",
   return (
-    <section
-      style={{
-        boxShadow: "0 0 20px 1px #a9a9a9",
-      }}
-      className=" h-[400px] group   cursor-pointer bg-white  rounded-lg "
-    >
-      <div className="w-full h-1/2 overflow-hidden rounded-t-lg">
-        <img
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover overflow-hidden transition-all  ease-in-out duration-500 group-hover:scale-125 rounded-t-lg"
-        />
-      </div>
-
-      {/* detail */}
-      <section className="p-3">
-        <section className="flex items-center justify-between w-full pt-3 pb-2">
-          <h3 className="text-md font-medium capitalize text-[#102a43e2] flex items-center gap-2">
-            <FaUser className="w-5 h-5 p-0.5 border rounded-full" />{" "}
-            {author?.name || "By Admin"}
-          </h3>
-          <p className="text-md font-medium capitalize text-[#102a43e2] flex items-center gap-2">
-            <FaCalendar /> {dateFormate(createAt)}
-          </p>
-        </section>
-        <Divider />
-        <section className="py-3 flex items-start justify-between w-full h-full flex-col">
-          <h2 className="text-xl font-semibold line-clamp-2">{title}</h2>
-          <Link
-            href={`/blog/${slug}`}
-            className="flex items-center gap-2 mt-6 text-[#fc731e]   group-hover:text-blue-600 transition-all ease-in-out duration-500 hover:scale-105 "
-          >
-            View More{" "}
-            <span>
-              {" "}
-              <FaArrowRight className="group-hover:scale-150 transition-all ease-in-out duration-500 group-hover:ml-3" />{" "}
+    <article className="group h-full bg-white rounded-3xl border border-slate-200/75 shadow-[0_8px_28px_rgba(16,42,67,0.06)] hover:shadow-[0_24px_55px_rgba(16,42,67,0.14)] hover:-translate-y-2 transition-all duration-500 overflow-hidden flex flex-col">
+      <Link href={`/blog/${slug}`} className="flex flex-col h-full">
+        <div className="relative w-full h-52 overflow-hidden">
+          <img
+            src={image}
+            alt={title}
+            width={600}
+            height={400}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform ease-out duration-700 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/45 via-transparent to-transparent" />
+          {category && (
+            <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#102a43] text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+              {category}
             </span>
-          </Link>
-        </section>
-      </section>
-    </section>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-5 flex flex-col flex-grow">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500 pb-3 border-b border-slate-100">
+            <span className="flex items-center gap-1.5 capitalize truncate">
+              <FaUser className="w-3.5 h-3.5 text-[#fd741e] shrink-0" />
+              {author?.name || "By Admin"}
+            </span>
+            <span className="flex items-center gap-1.5 shrink-0">
+              <FaCalendar className="w-3 h-3 text-[#fd741e]" />
+              {dateFormate(createAt)}
+            </span>
+          </div>
+
+          <h3 className="text-lg font-bold text-[#102a43] group-hover:text-[#fd741e] transition-colors duration-300 line-clamp-2 mt-4 mb-5 leading-snug">
+            {title}
+          </h3>
+
+          <div className="mt-auto pt-2 flex items-center gap-2 text-[#fd741e] font-bold text-sm">
+            <span>Read Article</span>
+            <FaArrowRight className="w-3.5 h-3.5 group-hover:translate-x-2 transition-transform duration-300" />
+          </div>
+        </div>
+
+        <div className="h-1 w-0 group-hover:w-full bg-gradient-to-r from-[#fd741e] to-amber-400 transition-all duration-500" />
+      </Link>
+    </article>
   );
 };
 

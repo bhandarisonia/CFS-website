@@ -6,28 +6,28 @@ import { motion } from "framer-motion";
 const WhyChooseUs = () => {
   const points = [
     {
-      title: "Trusted Loan Partner",
-      desc: "Count absolutely on our reliable, transparent, and trustworthy services.",
+      title: "Advisory Facilitation",
+      desc: "Structured coordination with participating banks and NBFCs for property-backed loans.",
       icon: <Handshake className="w-8 h-8" />,
     },
     {
-      title: "Competitive Interest Rates",
-      desc: "Guaranteed best deals to make property ownership profoundly affordable.",
+      title: "Transparent Rate Comparison",
+      desc: "Side-by-side comparison of partner interest rates, LTV rules, and tenure terms.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
     {
-      title: "Fast Processing",
-      desc: "Experience rapid operations resulting in exceptionally quick approvals.",
+      title: "Title & Paperwork Readiness",
+      desc: "Early checklist review reduces unnecessary delays during legal and technical checks.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
-      title: "Transparent Charges",
-      desc: "Absolutely no hidden fees. Complete clarity throughout the entire process.",
+      title: "Clear Charge Breakdown",
+      desc: "Upfront explanation of lender processing, legal, valuation, and foreclosure fees.",
       icon: <Scale className="w-8 h-8" />,
     },
     {
-      title: "Expert Guidance",
-      desc: "Dedicated real estate financial consultation and end-to-end support.",
+      title: "Noida Real Estate Support",
+      desc: "Local assistance for residential, commercial, and mixed-use property loan applications.",
       icon: <Compass className="w-8 h-8" />,
     },
   ];

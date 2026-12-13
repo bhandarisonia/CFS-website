@@ -5,10 +5,10 @@ import ProcessBar from "./ProcessBar";
 import WhyChooseOurWebsiteDevelopment from "./WhyChooseOurWebsiteDevelopment ";
 import FeaturedOfWebsite from "./FeaturedOfWebsite";
 import TypeOfWebsite from "./TypeOfWebsite";
+import FaqSection from "@/components/Common/FaqSection";
 import CTA from "@/components/HomeSection/CTA";
-import Link from "next/link";
 
-const WebsiteDevelopment = () => {
+const WebsiteDevelopment = ({ faqs = [] }) => {
   return (
     <div>
       <BannerSectionWebsiteDevelopment />
@@ -16,18 +16,23 @@ const WebsiteDevelopment = () => {
       <WhyChooseOurWebsiteDevelopment />
       <FeaturedOfWebsite />
       <TypeOfWebsite />
+      <FaqSection
+        title="Web Development &amp; Maintenance — FAQs"
+        subtitle="Answers about custom websites, responsive redesigns, SEO architecture, and post-launch support."
+        faqs={faqs}
+      />
 
       {/* Dynamic CTA for Website Development */}
       <CTA
-        backgroundImage="/website-cta-bg.jpg" // Yahan apni website development wali image ka path daal dijiyega
-        titlePart1="Build Fast, Secure &"
-        highlightedText="Scalable Websites"
-        titlePart2="That Convert"
-        subtitle="From custom web applications to high-converting landing pages, our expert developers craft SEO-friendly websites tailored to elevate your brand."
+        backgroundImage="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775497014/cfs_assets/tech.jpg"
+        titlePart1="Build Fast, Responsive &"
+        highlightedText="Custom Websites"
+        titlePart2="In Noida"
+        subtitle="From business website development and redesigns to ongoing website maintenance services, partner with our Noida engineering team."
         primaryBtnText="Start Your Project"
-        secondaryBtnText="View Our Portfolio"
-        onPrimaryClick={"/contact-us"}
-        onSecondaryClick={"/about-us"}
+        secondaryBtnText="Explore Software Services"
+        onPrimaryClick="/contact-us"
+        onSecondaryClick="/services/application-development"
       />
     </div>
   );

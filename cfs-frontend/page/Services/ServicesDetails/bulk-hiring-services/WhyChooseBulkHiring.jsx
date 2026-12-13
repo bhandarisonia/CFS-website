@@ -13,29 +13,29 @@ const WhyChooseBulkHiring = () => {
   // Value Proposition Data
   const features = [
     {
-      title: "Speed to Hire (Lower TAT)",
-      desc: "We significantly reduce your Turnaround Time (TAT) through automated sourcing tools and our massive existing database of active job seekers.",
+      title: "Predictable Screening Cadence",
+      desc: "Reduce coordination overhead across sourcing channels, resume filtering, and primary telephone verification.",
       icon: <Zap size={32} strokeWidth={1.5} />,
-      metric: "50% Faster",
-      metricLabel: "Time-to-Fill",
+      metric: "Stage 1",
+      metricLabel: "Sourcing Cadence",
     },
     {
-      title: "Quality at Scale",
-      desc: "Bulk hiring doesn't mean compromising on quality. Every single candidate passes through rigorous standard filtering and aptitude tests before reaching you.",
+      title: "Structured Filtering Rubric",
+      desc: "Volume hiring stays consistent when every candidate goes through clear role checklists and communication screening.",
       icon: <ShieldCheck size={32} strokeWidth={1.5} />,
-      metric: "94%",
-      metricLabel: "Retention Rate",
+      metric: "Rubric",
+      metricLabel: "Pre-Screening",
     },
     {
-      title: "Cost Efficiency (Lower CPH)",
-      desc: "Save massive internal HR costs and marketing budgets. Our turnkey solutions lower your overall Cost-Per-Hire (CPH) significantly compared to individual recruitment efforts.",
+      title: "Budget-Conscious Retainers",
+      desc: "Streamline repetitive recruitment coordination without overburdening your core HR bandwidth.",
       icon: <TrendingDown size={32} strokeWidth={1.5} />,
-      metric: "30% Drop",
-      metricLabel: "in Hiring Costs",
+      metric: "Flexible",
+      metricLabel: "Batch Scaling",
     },
     {
       title: "Dedicated Account Managers",
-      desc: "You get a Single Point of Contact (SPOC) who deeply understands your company culture, specific role requirements, and handles all communication seamlessly.",
+      desc: "You get a Single Point of Contact (SPOC) aligned to your role expectations, interview slots, and status feedback.",
       icon: <Headset size={32} strokeWidth={1.5} />,
       metric: "1-on-1",
       metricLabel: "Dedicated Support",
@@ -121,18 +121,18 @@ const WhyChooseBulkHiring = () => {
                     
                     {/* Floating Metric Highlight */}
                     <div className="text-right">
-                      <h5 className="text-2xl font-black text-white group-hover:text-[#fd741e] transition-colors">
+                      <p className="text-2xl font-black text-white group-hover:text-[#fd741e] transition-colors">
                         {item.metric}
-                      </h5>
+                      </p>
                       <p className="text-[10px] uppercase font-bold tracking-widest text-blue-300/60 mt-0.5">
                         {item.metricLabel}
                       </p>
                     </div>
                   </div>
 
-                  <h4 className="text-xl font-bold text-white mb-3">
+                  <h3 className="text-xl font-bold text-white mb-3">
                     {item.title}
-                  </h4>
+                  </h3>
                   <p className="text-blue-100/70 text-sm leading-relaxed flex-grow">
                     {item.desc}
                   </p>

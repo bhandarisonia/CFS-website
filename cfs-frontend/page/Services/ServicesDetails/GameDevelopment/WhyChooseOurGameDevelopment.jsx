@@ -46,12 +46,12 @@ const WhyChooseOurGameDevelopment = () => {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-sm font-bold tracking-widest text-[#fd741e] uppercase mb-3">
+          <p className="text-sm font-bold tracking-widest text-[#fd741e] uppercase mb-3">
             Why Choose Crossover Fintech
+          </p>
+          <h2 className="text-4xl md:text-5xl font-black text-[#094a84] mb-4">
+            Built for Immersion &amp; Performance
           </h2>
-          <h3 className="text-4xl md:text-5xl font-black text-[#094a84] mb-4">
-            Built for Immersion & Performance
-          </h3>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
             We don't just develop games; we create immersive digital worlds 
             engineered to engage players and drive long-term success.
@@ -71,9 +71,9 @@ const WhyChooseOurGameDevelopment = () => {
               </div>
 
               {/* Text Content */}
-              <h4 className="text-xl font-bold text-[#094a84] mb-3 group-hover:text-[#fd741e] transition-colors">
+              <h3 className="text-xl font-bold text-[#094a84] mb-3 group-hover:text-[#fd741e] transition-colors">
                 {item.title}
-              </h4>
+              </h3>
               <p className="text-gray-600 leading-relaxed text-sm">
                 {item.description}
               </p>

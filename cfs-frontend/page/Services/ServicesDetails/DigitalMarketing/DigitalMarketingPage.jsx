@@ -3,27 +3,33 @@ import DigitalMarketingBanner from "./DigitalMarketingBanner";
 import DigitalMarketingTimeLine from "./DigitalMarketingTimeLine";
 import { Divider } from "@mui/material";
 import DigitalMarketingDetails from "./DigitalMarketingDetails";
+import FaqSection from "@/components/Common/FaqSection";
 import CTA from "@/components/HomeSection/CTA";
 
-const DigitalMarketingPage = () => {
+const DigitalMarketingPage = ({ faqs = [] }) => {
   return (
     <div className="">
       <DigitalMarketingBanner />
       <Divider />
-      {/* <DigitalMarketingTimeLine /> */}
       <DigitalMarketingDetails />
+      <DigitalMarketingTimeLine />
+      <FaqSection
+        title="Digital Marketing Services in Noida — FAQs"
+        subtitle="Clear answers on SEO, Google Ads management, social media marketing, and lead generation workflows."
+        faqs={faqs}
+      />
 
       {/* Dynamic CTA for Digital Marketing */}
       <CTA
-        backgroundImage="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496733/cfs_assets/digital-marketing-cta.jpg" // Yahan analytics, growth ya marketing team ki background image use karein
-        titlePart1="Data-Driven"
-        highlightedText="Marketing Strategies"
-        titlePart2="That Scale Your Brand"
-        subtitle="Maximize your online visibility, generate high-quality leads, and skyrocket your ROI with our targeted SEO, PPC, and social media campaigns."
-        primaryBtnText="Get a Free Marketing Audit"
-        secondaryBtnText="View Case Studies"
-        onPrimaryClick={"/contact-us"}
-        onSecondaryClick={"/about-us"}
+        backgroundImage="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496733/cfs_assets/digital-marketing-cta.jpg"
+        titlePart1="Performance-Focused"
+        highlightedText="Digital Marketing"
+        titlePart2="In Noida"
+        subtitle="Connect with our Noida marketing specialists to audit your website funnel, search rankings, Google Ads campaigns, and social presence."
+        primaryBtnText="Request a Marketing Audit"
+        secondaryBtnText="Explore SEO Services"
+        onPrimaryClick="/contact-us"
+        onSecondaryClick="/services/seo"
       />
     </div>
   );

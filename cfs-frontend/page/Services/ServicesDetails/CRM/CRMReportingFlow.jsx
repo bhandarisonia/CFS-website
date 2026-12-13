@@ -8,25 +8,25 @@ const CRMReportingFlow = () => {
     {
       icon: <Search className="text-white" />,
       title: "Data Audit",
-      desc: "Hum aapke existing CRM data ki quality aur gaps ko identify karte hain.",
+      desc: "Reviewing your current CRM schema, missing attributes, and stage leakage points.",
       color: "bg-[#094a84]",
     },
     {
       icon: <PenTool className="text-white" />,
       title: "Cleansing",
-      desc: "Duplicate records aur galat entries ko filter karke data clean karte hain.",
+      desc: "Merging duplicate records, normalizing phone/company fields, and validating lead tags.",
       color: "bg-[#fd741e]",
     },
     {
       icon: <BarChart3 className="text-white" />,
       title: "Analytics",
-      desc: "Clean data par deep analysis karke trends aur KPIs nikalte hain.",
+      desc: "Aggregating clean pipeline entries to surface stage conversion trends and bottlenecks.",
       color: "bg-[#094a84]",
     },
     {
       icon: <Presentation className="text-white" />,
       title: "Visual Reporting",
-      desc: "Aapko insightful weekly/monthly dashboards provide karte hain.",
+      desc: "Delivering scheduled weekly or monthly MIS reports aligned with leadership KPIs.",
       color: "bg-[#fd741e]",
     },
   ];

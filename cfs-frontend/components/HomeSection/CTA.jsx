@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { GoArrowUpRight } from "react-icons/go";
 import Link from "next/link";
+import { VIEWPORT_ONCE, EASE_SMOOTH } from "@/components/Common/MotionPrimitives";
 
 const CTA = ({
   backgroundImage = "https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496531/cfs_assets/CTA.jpg",
@@ -13,76 +14,62 @@ const CTA = ({
   subtitle = "We deliver scalable IT services, secure financial solutions, and reliable BPO support to help businesses grow faster.",
   primaryBtnText = "Get Free Consultation",
   secondaryBtnText = "Our Services",
-  onPrimaryClick="/contact-us",
-  onSecondaryClick="/services",
+  onPrimaryClick = "/contact-us",
+  onSecondaryClick = "/services",
 }) => {
-  // Animation Variants
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-
   return (
-    <section className="w-full py-4 md:py-8 ">
-      {/* Boxed Container for a more premium look (can be removed if you want full edge-to-edge) */}
-      <div className="relative w-full  h-[500px] md:h-[550px] overflow-hidden shadow-2xl group">
-        {/* Animated Background Image */}
-        <motion.img
-          initial={{ scale: 1.1 }}
-          whileInView={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          viewport={{ once: true }}
+    <section className="w-full py-6 md:py-10 px-4 sm:px-6 md:px-10 bg-slate-50/70" suppressHydrationWarning>
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+        className="max-w-7xl mx-auto relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(16,42,67,0.16)] border border-white/15 group"
+      >
+        {/* Subtle Background Image */}
+        <img
           src={backgroundImage}
-          alt="Call to Action Background"
-          className="absolute inset-0 w-full h-full object-cover"
+          alt="Crossover Fintech Support finance, IT and business services consultation"
+          width={1600}
+          height={900}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
         />
 
-        {/* Premium Overlay - Using your brand color #094a84 mixed with black for depth */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#094a84]/95 via-[#094a84]/80 to-[#121212]/60 flex items-center justify-center px-6 md:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="max-w-4xl flex flex-col items-center text-center w-full"
-          >
-            {/* Text Content */}
-            <div className="space-y-6 mb-12">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-tight">
-                {titlePart1} <br className="hidden md:block" />
-                <span className="text-[#fd741e] relative inline-block">
-                  {highlightedText}
-                  {/* Subtle underline accent */}
-                  <span className="absolute bottom-0 left-0 w-full h-1 bg-[#fd741e]/30 rounded-full blur-[2px]"></span>
-                </span>{" "}
-                {titlePart2}
-              </h2>
-              <p className="text-blue-100/90 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed">
-                {subtitle}
-              </p>
-            </div>
+        {/* Deep Navy Overlay Matching Site Theme */}
+        <div className="relative z-10 bg-gradient-to-r from-[#081726]/95 via-[#102A43]/90 to-[#0e2238]/80 px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+          {/* Left Copy */}
+          <div className="max-w-2xl text-center lg:text-left space-y-2.5 mx-auto lg:mx-0">
+            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-white leading-tight tracking-tight">
+              {titlePart1}{" "}
+              <span className="text-[#FD741E]">{highlightedText}</span>{" "}
+              {titlePart2}
+            </h2>
+            <p className="text-slate-200 text-sm sm:text-base font-normal leading-relaxed">
+              {subtitle}
+            </p>
+          </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
-              {/* Primary Button */}
-              <Link href={onPrimaryClick} className="w-full sm:w-auto flex items-center justify-center gap-2 cursor-pointer bg-[#fd741e] text-white px-8 py-4 rounded-full font-bold transition-all duration-300 shadow-[0_4px_14px_0_rgba(253,116,30,0.39)] hover:shadow-[0_6px_20px_rgba(253,116,30,0.23)] hover:-translate-y-1 hover:bg-orange-600 group/btn">
-                  {primaryBtnText}
-                  <MdKeyboardArrowRight className="text-2xl group-hover/btn:translate-x-1 transition-transform" />
-              </Link>
+          {/* Right Action Buttons */}
+          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3.5 shrink-0">
+            <Link
+              href={onPrimaryClick}
+              className="inline-flex items-center justify-center gap-1.5 bg-[#FD741E] hover:bg-[#e66316] text-white px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 shadow-[0_8px_22px_rgba(253,116,30,0.35)] hover:-translate-y-0.5 active:scale-95 group/btn whitespace-nowrap"
+            >
+              <span>{primaryBtnText}</span>
+              <MdKeyboardArrowRight className="text-xl group-hover/btn:translate-x-0.5 transition-transform" />
+            </Link>
 
-              {/* Secondary Button */}
-              <Link href={onSecondaryClick} className="w-full sm:w-auto flex items-center justify-center gap-3 cursor-pointer bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-[#094a84] px-8 py-4 rounded-full font-bold transition-all duration-500 hover:shadow-xl hover:-translate-y-1 group/btn2">
-                  {secondaryBtnText}
-                  <GoArrowUpRight className="text-xl group-hover/btn2:rotate-45 transition-transform duration-500" />
-              </Link>
-            </div>
-          </motion.div>
+            <Link
+              href={onSecondaryClick}
+              className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white hover:text-[#102A43] px-6 py-3 rounded-xl font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group/btn2 whitespace-nowrap"
+            >
+              <span>{secondaryBtnText}</span>
+              <GoArrowUpRight className="text-lg group-hover/btn2:translate-x-0.5 group-hover/btn2:-translate-y-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

@@ -14,19 +14,19 @@ import {
 } from "lucide-react";
 import api from "@/utils/api";
 import CareerForm from "@/page/career/CareerForm";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
-const CareerDetails = ({ slug }) => {
-  const [job, setJob] = useState(null);
-  const [loading, setLoading] = useState(true);
+const CareerDetails = ({ slug, initialJob = null }) => {
+  const [job, setJob] = useState(initialJob);
+  const [loading, setLoading] = useState(!initialJob);
   const formRef = React.useRef(null);
 
   useEffect(() => {
+    if (initialJob) return;
     const fetchJob = async () => {
       if (!slug) return;
-      console.log("[DEBUG] Fetching job for slug:", slug);
       try {
         const endpoint = `jobs/slug/${slug}`;
-        console.log("[DEBUG] Calling Endpoint:", endpoint);
         const { data } = await api.get(endpoint);
         if (data.success) {
           setJob(data.data);
@@ -38,7 +38,7 @@ const CareerDetails = ({ slug }) => {
       }
     };
     fetchJob();
-  }, [slug]);
+  }, [slug, initialJob]);
 
   const scrollToForm = () => {
     formRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -70,7 +70,13 @@ const CareerDetails = ({ slug }) => {
   return (
     <div className="min-h-screen bg-gray-50 py-10 px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
       <div className="max-w-5xl mx-auto space-y-8">
-        
+        <Breadcrumbs
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Careers", path: "/careers" },
+            { name: title, path: `/careers/${slug}` },
+          ]}
+        />
         {/* Back Navigation */}
         <Link 
           href="/careers" 
@@ -244,9 +250,9 @@ const CareerDetails = ({ slug }) => {
 
             {/* Company Info Card */}
             <div className="bg-orange-50 rounded-3xl p-6 border border-orange-100">
-              <h3 className="font-bold text-gray-900 mb-2">About {company || 'Crossover Fintech Support'}</h3>
+              <h2 className="text-lg font-bold text-gray-900 mb-2">About {company || 'Crossover Fintech Support'}</h2>
               <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                We are on a mission to revolutionize digital payments and AI-driven banking solutions for the next generation of businesses.
+                Delivering financial advisory, website &amp; software development, digital marketing, and BPO operations from Noida.
               </p>
               <Link href="/about-us" className="text-sm font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2">
                 Learn more about us

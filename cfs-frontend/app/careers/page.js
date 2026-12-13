@@ -1,18 +1,33 @@
-import CareerPage from '@/page/career/CareerPage'
-import React from 'react'
+import CareerPage from '@/page/career/CareerPage';
+import React from 'react';
+import JsonLd from '@/components/Common/JsonLd';
+import { buildBreadcrumbSchema, buildMetadata } from '@/utils/seo';
 
-export const metadata = {
-  title: "Careers | Join Our Team at Crossover Fintech Support",
-  description: "Explore rewarding career opportunities in BPO, Finance, and Technology. Join a team of passionate professionals and grow with a company that values innovation.",
-  keywords: ["Careers", "Job Openings", "BPO Jobs", "Fintech Careers", "Work with Us", "Crossover Jobs"],
-};
+export const metadata = buildMetadata({
+  title: "Careers in Noida | Finance, IT & BPO Roles",
+  description:
+    "Explore job openings and internships in Noida at Crossover Fintech Support across BPO operations, telecalling, financial coordination, web engineering & SEO.",
+  path: "/careers",
+  keywords: [
+    "Careers at Crossover Fintech Support",
+    "BPO Jobs in Noida",
+    "IT & Web Developer Jobs Noida",
+    "Finance Executive Openings Noida",
+  ],
+});
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Careers", path: "/careers" },
+]);
 
 function page() {
   return (
     <div>
-        <CareerPage/>
+      <JsonLd data={breadcrumbSchema} />
+      <CareerPage />
     </div>
-  )
+  );
 }
 
-export default page
+export default page;

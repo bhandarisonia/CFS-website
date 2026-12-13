@@ -64,8 +64,17 @@ const forgotPassword = async (req, res) => {
 
     await admin.save({ validateBeforeSave: false });
 
-    // Create reset url
-    const resetUrl = `${process.env.FRONTEND_URL}/admin/reset-password/${resetToken}`;
+    // Create reset url matching the allowed request origin (so local resets stay on localhost)
+    const requestOrigin = req.get('origin');
+    const allowedOrigins = [
+      'http://localhost:3000',
+      'https://www.crossoverfintechsupport.com',
+      'https://crossoverfintechsupport.com',
+    ];
+    const frontendBaseUrl = allowedOrigins.includes(requestOrigin)
+      ? requestOrigin
+      : process.env.FRONTEND_URL;
+    const resetUrl = `${frontendBaseUrl}/admin/reset-password/${resetToken}`;
 
     const message = `
       <h1>Password Reset Request</h1>

@@ -39,14 +39,14 @@ const ProcessBar = () => {
       
       {/* Left Sticky Content */}
       <div className="w-full md:w-5/12 md:sticky md:top-32 h-fit">
-        <h2 className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-4">
+        <p className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-4">
           How We Work
-        </h2>
-        <h3 className="flex flex-col font-black leading-tight text-[#094a84]">
+        </p>
+        <h2 className="flex flex-col font-black leading-tight text-[#094a84]">
           <span className="text-4xl md:text-5xl">Our Game</span>
           <span className="text-5xl md:text-6xl text-[#fd741e] my-1">Development</span>
           <span className="text-6xl md:text-7xl">Process</span>
-        </h3>
+        </h2>
         <p className="mt-8 text-gray-600 text-lg leading-relaxed max-w-sm">
           From initial concept to final deployment, we follow a streamlined, transparent process to deliver exceptional gaming experiences tailored to your vision.
         </p>
@@ -84,10 +84,10 @@ const ProcessBar = () => {
 
                   {/* Card Content */}
                   <div className="relative z-10">
-                    <h4 className="text-2xl font-bold text-[#094a84] mb-4 flex items-center gap-3">
+                    <h3 className="text-2xl font-bold text-[#094a84] mb-4 flex items-center gap-3">
                       <span className="md:hidden text-[#fd741e]">0{idx + 1}.</span>
                       {item.title}
-                    </h4>
+                    </h3>
                     <p className="text-gray-600 leading-relaxed text-[15px] md:text-base">
                       {item.description}
                     </p>

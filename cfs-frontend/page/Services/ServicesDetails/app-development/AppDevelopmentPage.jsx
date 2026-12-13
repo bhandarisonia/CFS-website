@@ -20,8 +20,9 @@ import AppBanner from "./AppBanner";
 import MobileAppDevelopment from "./MobileAppDevelopment";
 import DesktopAppDevelopment from "./DesktopAppDevelopment";
 import SoftwareCTA from "./SoftwareCTA";
+import FaqSection from "@/components/Common/FaqSection";
 
-const SoftwareServices = () => {
+const SoftwareServices = ({ faqs = [] }) => {
   
   return (
     <div className="font-sans bg-[#f8fafc] overflow-hidden">
@@ -34,7 +35,14 @@ const SoftwareServices = () => {
       {/* ================= 3. DESKTOP APP DEVELOPMENT (Dark Premium Mode) ================= */}
       <DesktopAppDevelopment />
 
-      {/* ================= 6. WHY CHOOSE US ================= */}
+      {/* ================= 4. FAQs ================= */}
+      <FaqSection
+        title="Software &amp; Application Development — FAQs"
+        subtitle="Key questions on mobile apps, desktop platforms, enterprise integrations, and maintenance."
+        faqs={faqs}
+      />
+
+      {/* ================= 5. WHY CHOOSE US & CTA ================= */}
       <SoftwareCTA />
     </div>
   );

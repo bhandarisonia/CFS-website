@@ -5,23 +5,23 @@ import { MousePointerClick, FileUp, CheckCircle2, Car } from 'lucide-react';
 const LoanProcessSection = () => {
   const steps = [
     { 
-      title: "Apply Online", 
-      desc: "Fill a simple application form to begin.",
+      title: "Share Vehicle Quote", 
+      desc: "Tell us your vehicle choice, variant, and preferred down payment.",
       icon: <MousePointerClick className="w-8 h-8" />
     },
     { 
-      title: "Submit Documents", 
-      desc: "Upload the required documents easily.",
+      title: "Prepare Documents", 
+      desc: "Submit KYC, income slips, and proforma invoice for lender review.",
       icon: <FileUp className="w-8 h-8" />
     },
     { 
-      title: "Loan Approval", 
-      desc: "Get quick verification and processing.",
+      title: "Lender Underwriting", 
+      desc: "Partner bank or NBFC verifies eligibility and sanctions the loan.",
       icon: <CheckCircle2 className="w-8 h-8" />
     },
     { 
-      title: "Get Vehicle", 
-      desc: "Drive your dream vehicle home today.",
+      title: "Delivery Order & Disbursal", 
+      desc: "Loan amount is disbursed to the dealership as per bank terms.",
       icon: <Car className="w-8 h-8" />
     },
   ];

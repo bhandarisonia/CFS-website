@@ -7,44 +7,48 @@ import {
   FooterSection,
 } from "@/components/Layout/PublicLayoutElements";
 
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  OFFICIAL_LOGO_URL,
+  COMPANY_CONTACT,
+} from "@/utils/seo";
+
 const poppins = Poppins({
   subsets: ["latin"],
-  display: "swap", // optional: avoids invisible text while loading
-  variable: "--font-poppins", // optional: for use with CSS variables/Tailwind
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"], // Specify all weights you need
+  display: "swap",
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata = {
-  metadataBase: new URL("https://www.crossoverfintechsupport.com"),
+  metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Crossover Fintech Support | Professional Business Support",
+    default: "Crossover Fintech Support | Finance, IT & Business Services",
     template: "%s | Crossover Fintech Support",
   },
 
   description:
-    "Crossover Fintech Support provides professional BPO, Finance & Accounting, IT-Enabled Services, Website Development, Digital Marketing, and Corporate Travel Support for growing businesses worldwide.",
+    "Explore financial solutions, IT services, website development and business support from Crossover Fintech Support in Noida. Contact our team today.",
 
   keywords: [
-    "Top tech company in Noida",
-    "BPO services",
-    "Fintech support",
-    "Finance and accounting outsourcing",
-    "IT enabled services",
-    "CRM management",
-    "Website development",
-    "Digital marketing services",
-    "Lead generation",
-    "Corporate travel support",
-    "Business outsourcing company",
-    "Custom Software Development",
-    "Financial Solutions",
-    "Bulk Hiring Services",
+    "Financial Services in Noida",
+    "IT Services Company in Noida",
+    "Business Support Services",
+    "Digital Solutions in Noida",
+    "BPO services in Noida",
+    "Website Development Company in Noida",
+    "Digital Marketing Agency in Noida",
+    "Personal Loan in Noida",
+    "Business Loan in Noida",
+    "Loan Against Property in Noida",
   ],
 
-  authors: [{ name: "Crossover Fintech Support" }],
-  creator: "Crossover Fintech Support",
-  publisher: "Crossover Fintech Support",
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
 
   robots: {
     index: true,
@@ -58,58 +62,54 @@ export const metadata = {
   },
 
   openGraph: {
-    title:
-      "Crossover Fintech Support | Professional Business Support Solutions",
+    title: "Crossover Fintech Support | Finance, IT & Business Services",
     description:
-      "Expert BPO, Finance, ITES, Website Development & Digital Marketing services tailored for fintech, startups, and enterprises.",
-    url: "https://www.crossoverfintechsupport.com",
-    siteName: "Crossover Fintech Support",
-    locale: "en_US",
+      "Explore financial solutions, IT services, website development and business support from Crossover Fintech Support in Noida. Contact our team today.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Crossover Fintech Support",
+        alt: SITE_NAME,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Crossover Fintech Support | BPO, ITES & Digital Solutions",
+    title: "Crossover Fintech Support | Finance, IT & Business Services",
     description:
-      "Outsource smarter with Crossover Fintech Support – BPO, Finance, IT, and Growth Services for modern businesses.",
-    images: ["/og-image.jpg"],
+      "Explore financial solutions, IT services, website development and business support from Crossover Fintech Support in Noida.",
+    images: [DEFAULT_OG_IMAGE],
   },
 
   icons: {
     icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
-  },
-
-  alternates: {
-    canonical: "https://www.crossoverfintechsupport.com",
   },
 
   category: "Business Services",
 };
 
+import PublicChatbotWidget from "@/components/Chatbot/PublicChatbotWidget";
+
 export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Crossover Fintech Support",
-    url: "https://www.crossoverfintechsupport.com",
-    logo: "https://www.crossoverfintechsupport.com/og-image.jpg",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: OFFICIAL_LOGO_URL,
+    email: COMPANY_CONTACT.email,
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+91-99907-82525",
+      telephone: COMPANY_CONTACT.phone,
       contactType: "customer service",
       areaServed: "IN",
-      availableLanguage: "en",
+      availableLanguage: ["en", "hi"],
     },
     sameAs: [
       "https://www.facebook.com/profile.php?id=61587398464233",
@@ -173,8 +173,10 @@ export default function RootLayout({ children }) {
         <HeaderSection />
         {children}
         <FooterSection />
+        <PublicChatbotWidget />
         <SpeedInsights />
       </body>
     </html>
   );
 }
+

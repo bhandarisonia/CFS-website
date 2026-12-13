@@ -44,6 +44,7 @@ const jobRoutes = require('./routes/jobRoutes');
 const industryUpdateRoutes = require('./routes/industryUpdateRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
+const chatbotRoutes = require('./routes/chatbotRoutes');
 
 app.use('/api/leads', leadRoutes);
 app.use('/api/careers', careerRoutes);
@@ -54,6 +55,7 @@ app.use('/api/jobs', jobRoutes);
 app.use('/api/industry-updates', industryUpdateRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/chatbot', chatbotRoutes);
 
 const PORT = process.env.PORT || 5000;
 

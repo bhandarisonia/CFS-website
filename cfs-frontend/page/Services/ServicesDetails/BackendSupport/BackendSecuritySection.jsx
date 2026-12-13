@@ -13,22 +13,22 @@ const BackendSecuritySection = () => {
     {
       icon: <Fingerprint size={28} className="text-[#fd741e]" />,
       title: "Role-Based Access Control",
-      desc: "Agents only get access to the specific PMIS fields and data required for their task. Zero unnecessary exposure.",
+      desc: "Specialists receive permissioned access limited to the specific fields and workflows needed for assigned tasks.",
     },
     {
       icon: <FileKey2 size={28} className="text-[#fd741e]" />,
-      title: "Encrypted Data Transfers",
-      desc: "All files, databases, and KYC documents are transferred and stored using AES-256 military-grade encryption.",
+      title: "Encrypted Sessions & Transfers",
+      desc: "Workstations operate over encrypted HTTPS portals and authenticated cloud document workflows.",
     },
     {
       icon: <EyeOff size={28} className="text-[#fd741e]" />,
-      title: "Strict Clean Desk Policy",
-      desc: "No mobile phones, no USB drives, and no paper allowed on the operations floor. Screen capture blocking is enforced.",
+      title: "Confidential Floor Hygiene",
+      desc: "Operational supervision, device-use restrictions, and NDA accountability govern document handling.",
     },
     {
       icon: <LockKeyhole size={28} className="text-[#fd741e]" />,
-      title: "ISO & GDPR Compliant",
-      desc: "Our back-office facilities undergo regular third-party security audits to maintain global data protection standards.",
+      title: "Structured Privacy Governance",
+      desc: "SOP-aligned audit logs and regular internal supervisor checks support client confidentiality policies.",
     },
   ];
 
@@ -52,7 +52,7 @@ const BackendSecuritySection = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-[#fd741e] animate-pulse"></span>
               <span className="text-white font-bold text-xs uppercase tracking-widest">
-                Zero-Trust Security
+                Data Handling Controls
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
@@ -60,7 +60,7 @@ const BackendSecuritySection = () => {
               <span className="text-[#fd741e]">Locked Down.</span>
             </h2>
             <p className="text-blue-100 text-base md:text-lg leading-relaxed mb-8">
-              Handing over your administrative workflows shouldn't mean compromising on security. We treat your proprietary data, customer records, and PMIS access with ironclad protocols.
+              Delegating administrative workflows requires strict operational confidentiality. We protect client files and portal sessions with structured access governance.
             </p>
           </motion.div>
 

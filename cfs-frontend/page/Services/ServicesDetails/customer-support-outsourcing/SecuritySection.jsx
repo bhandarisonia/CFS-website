@@ -12,23 +12,23 @@ const SecuritySection = () => {
   const securityFeatures = [
     {
       icon: <ShieldCheck size={28} className="text-[#fd741e]" />,
-      title: "ISO 27001 Certified",
-      desc: "Internationally recognized standards for information security management systems.",
+      title: "NDA & Access Controls",
+      desc: "Agents operate under signed confidentiality agreements with permissioned access aligned to your SOPs.",
     },
     {
       icon: <Lock size={28} className="text-[#fd741e]" />,
-      title: "GDPR & CCPA Compliant",
-      desc: "Strict adherence to global data privacy laws to protect your customers' personal information.",
+      title: "Data Privacy Governance",
+      desc: "Strict data handling discipline built around role scoping and client privacy policies.",
     },
     {
       icon: <FileKey2 size={28} className="text-[#fd741e]" />,
-      title: "End-to-End Encryption",
-      desc: "All client communications and database interactions are heavily encrypted.",
+      title: "Encrypted Communications",
+      desc: "Interactions and dashboard sessions run over encrypted HTTPS and authenticated tool environments.",
     },
     {
       icon: <EyeOff size={28} className="text-[#fd741e]" />,
-      title: "Clean Desk Policy",
-      desc: "Physical and network security protocols ensure zero unauthorized data extraction.",
+      title: "Supervised Floor Hygiene",
+      desc: "Monitored operations practices designed to prevent unauthorized downloads or off-policy exports.",
     },
   ];
 
@@ -51,7 +51,7 @@ const SecuritySection = () => {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-[#fd741e]"></span>
               <span className="text-white font-bold text-xs uppercase tracking-widest">
-                Bank-Grade Security
+                Data Governance &amp; Security
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6">

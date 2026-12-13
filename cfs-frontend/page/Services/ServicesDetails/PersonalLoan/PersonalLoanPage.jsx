@@ -7,10 +7,11 @@ import EligibilitySection from './EligibilitySection'
 import DocumentsRequired from './DocumentsRequired'
 import WhyChooseUs from './WhyChooseUs'
 import UseCases from './UseCases'
-import Testimonial from './Testimonial'
+import FaqSection from '@/components/Common/FaqSection'
+import LoanInternalLinks from '@/components/Finance/LoanInternalLinks'
 import FinalCTA from './FinalCTA'
 
-const PersonalLoanPage = () => {
+const PersonalLoanPage = ({ faqs = [] }) => {
   return (
     <div className="bg-white">
         <PersonalBanner/>
@@ -26,7 +27,12 @@ const PersonalLoanPage = () => {
         <DocumentsRequired />
         <WhyChooseUs />
         <UseCases />
-        <Testimonial />
+        <FaqSection
+          title="Personal Loan in Noida — Frequently Asked Questions"
+          subtitle="Understand personal loan documentation, partner bank criteria, and application steps before you apply."
+          faqs={faqs}
+        />
+        <LoanInternalLinks currentPath="/services/personal-loan" />
         <FinalCTA />
     </div>
   ) 

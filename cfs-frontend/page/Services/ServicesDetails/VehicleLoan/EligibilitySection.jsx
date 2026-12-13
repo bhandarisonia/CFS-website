@@ -45,7 +45,7 @@ const EligibilitySection = () => {
             <span className="text-blue-600">Eligibility</span>
           </h2>
           <p className="text-lg text-gray-500 mb-10 leading-relaxed max-w-lg">
-            We've ensured our criteria is flexible so you can finance your vehicle with minimal restrictions.
+            Participating banks and NBFCs evaluate Car Loan in Noida enquiries using age, income continuity, employment type, and credit score.
           </p>
 
           <motion.ul
@@ -83,7 +83,10 @@ const EligibilitySection = () => {
           
           <img
             src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496506/cfs_assets/Business-Loan-1.jpg"
-            alt="Eligibility Criteria"
+            alt="Car Loan in Noida eligibility consultation"
+            width={800}
+            height={533}
+            loading="lazy"
             className="w-full h-auto object-cover rounded-2xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.2)]"
           />
           
@@ -95,7 +98,14 @@ const EligibilitySection = () => {
             transition={{ delay: 0.5, duration: 0.5 }}
             className="absolute -bottom-8 -left-4 md:-bottom-12 md:-left-12 w-[80%] max-w-[280px] md:max-w-[400px] aspect-[4/3] rounded-2xl shadow-2xl border-[8px] border-white overflow-hidden bg-white z-20"
           >
-            <img src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775497017/cfs_assets/vehicle-loan.jpg" alt="Vehicle Loan Approvals" className="w-full h-full object-cover" />
+            <img
+              src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775497017/cfs_assets/vehicle-loan.jpg"
+              alt="Car and commercial vehicle financing support in Noida"
+              width={400}
+              height={300}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
           </motion.div>
         </motion.div>
 

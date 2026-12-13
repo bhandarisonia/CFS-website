@@ -2,11 +2,31 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
+import FaqSection from "@/components/Common/FaqSection";
 import { 
   Code2, Smartphone, Globe, Database, Cog, 
   Megaphone, PenTool, Star, Target, Search, Share2,
   CheckCircle2, ArrowRight, Zap, MonitorPlay
 } from "lucide-react";
+
+const TECH_FAQS = [
+  {
+    question: "What IT and Web Development Services do you offer in Noida?",
+    answer:
+      "As an IT Services Company in Noida, we provide business website development, custom website development, responsive UI/UX design, website redesign, ongoing website maintenance services, custom web/mobile software development, and CRM integrations.",
+  },
+  {
+    question: "Do you handle website redesign and ongoing website maintenance services?",
+    answer:
+      "Yes. Alongside building new websites from scratch, we modernize legacy sites through structured redesigns (improving speed, mobile layout, and SEO structure) and offer continuous uptime, content updates, security patching, and maintenance support.",
+  },
+  {
+    question: "Can Crossover integrate SEO and digital marketing with software projects?",
+    answer:
+      "Yes. Our web and software teams work directly alongside our SEO and digital marketing specialists in Noida so every platform launches with clean metadata, fast page loads, and conversion tracking.",
+  },
+];
 
 const TechnicalServicesClient = () => {
   const softwareServices = [
@@ -23,16 +43,16 @@ const TechnicalServicesClient = () => {
       link: "/services/web-development"
     },
     {
-      title: "Backend & API Development",
+      title: "Website Redesign & Maintenance",
       icon: <Database className="w-8 h-8 text-green-500" />,
-      desc: "Robust backend systems and APIs that ensure smooth functionality, data security, and seamless integration.",
+      desc: "Upgrade slow legacy websites with modern responsive design, security updates, and ongoing website maintenance services.",
       link: "/services/web-development"
     },
     {
-      title: "CRM & Business Tools Integration",
+      title: "CRM & Business Software Integration",
       icon: <Cog className="w-8 h-8 text-purple-500" />,
-      desc: "Automate and manage your business processes with smart CRM systems and integrated tools.",
-      link: "/contact-us"
+      desc: "Automate workflows with custom software development, backend APIs, and integrated CRM reporting tools.",
+      link: "/services/CRM-Management-and-Reporting"
     }
   ];
 
@@ -115,7 +135,10 @@ const TechnicalServicesClient = () => {
         >
           <img
             src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775497014/cfs_assets/tech.jpg" 
-            alt="Smart Technology Solutions"
+            alt="IT Services Company in Noida — Website and Software Development"
+            width={1200}
+            height={800}
+            fetchPriority="high"
             className="w-full h-full object-cover"
             onError={(e) => e.target.src = 'https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496514/cfs_assets/contact1.jpg'}
           />
@@ -131,16 +154,19 @@ const TechnicalServicesClient = () => {
             transition={{ duration: 0.8 }}
             className="mb-6 max-w-4xl"
           >
-            <p className="text-gray-300 text-lg flex items-center gap-2 mb-4 font-medium">
-              <Link href="/" className="hover:text-orange-500 transition-colors">Home</Link>
-              <span className="text-orange-500 font-bold">/</span> 
-              Technical Services
-            </p>
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "Technical Services", path: "/technical-services" },
+              ]}
+              dark
+              className="mb-4 text-base"
+            />
             <h1 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold tracking-tight mb-4 leading-tight">
-              💻 Smart Technology Solutions for <span className="text-orange-500">Growing Businesses</span>
+              IT Services Company in <span className="text-orange-500">Noida</span> — Web, Software &amp; Growth
             </h1>
             <p className="text-gray-200 text-lg md:text-xl font-light leading-relaxed">
-              From development to digital marketing, we deliver end-to-end solutions to help your business scale faster and smarter.
+              From business website development and custom software engineering to website maintenance, SEO, and performance marketing in Noida.
             </p>
           </motion.div>
         </div>
@@ -164,7 +190,7 @@ const TechnicalServicesClient = () => {
               In today's fast-paced digital world, technology is the backbone of every <span className="text-orange-500">successful business.</span>
             </h2>
             <p className="text-xl text-gray-600 leading-relaxed font-light">
-              At Crossover Fintech Support Pvt. Ltd., we provide powerful and scalable technical solutions that help businesses build a strong digital presence, streamline operations, and achieve sustainable growth.
+              Crossover Fintech Support Pvt. Ltd. operates as a practical Website Development Company and Software Development Company in Noida—engineering responsive business websites, custom enterprise software, reliable maintenance plans, and search-focused digital campaigns. Explore our dedicated <Link href="/services/game-development" className="text-orange-600 font-semibold hover:underline">Game Development</Link>, <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">Web Development</Link>, and <Link href="/services/application-development" className="text-orange-600 font-semibold hover:underline">Software Development</Link> capabilities below.
             </p>
           </motion.div>
         </div>
@@ -294,6 +320,12 @@ const TechnicalServicesClient = () => {
 
         </div>
       </section>
+
+      <FaqSection
+        title="IT &amp; Web Development Services in Noida — FAQs"
+        subtitle="Common questions about our website design, custom software engineering, redesign, and maintenance retainers."
+        faqs={TECH_FAQS}
+      />
 
       {/* 6. FINAL CALL TO ACTION */}
       <section className="py-24 px-6 bg-slate-50 border-t border-gray-100">

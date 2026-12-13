@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 const BusinessLoanFeatured = () => {
   const features = [
     {
-      name: "Quick Disbursal",
-      description: "Receive essential operating funds rapidly within 24–48 hours.",
+      name: "Structured Disbursal Support",
+      description: "Dedicated advisor coordination to move MSME files smoothly through lender underwriting.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
-      name: "Collateral-Free Options",
-      description: "No security or assets required to access fast capital.",
+      name: "Unsecured & Secured Options",
+      description: "Compare collateral-free working capital limits or secured asset-backed facilities.",
       icon: <ShieldX className="w-8 h-8" />,
     },
     {
       name: "Flexible EMI Plans",
-      description: "Customize repayment terms based on your cash flow.",
+      description: "Review repayment tenures tailored to business seasonality and cash flows.",
       icon: <CalendarClock className="w-8 h-8" />,
     },
     {
-      name: "High Loan Amount",
-      description: "Secure extensive funding lines scaling up to ₹50 Lakhs.",
+      name: "Tailored Facility Sizing",
+      description: "Lender-matched credit limits based on business turnover, ITRs, and banking strength.",
       icon: <Banknote className="w-8 h-8" />,
     },
     {
-      name: "Minimal Documentation",
-      description: "A simple, entirely straightforward hassle-free paperwork flow.",
+      name: "Organized Documentation",
+      description: "Clear checklists for GST returns, financials, and entity registration proof.",
       icon: <FileText className="w-8 h-8" />,
     },
     {
-      name: "Competitive Interest Rates",
-      description: "Affordable financing structures that protect your bottom line.",
+      name: "Transparent Rate Comparison",
+      description: "Compare participating bank and NBFC terms before selecting your lender.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
   ];
@@ -67,7 +67,7 @@ const BusinessLoanFeatured = () => {
             Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-400">Loan Features</span>
           </h2>
           <p className="mt-4 text-gray-600">
-            Arm your business with the finest commercial lending benefits on the market.
+            Explore transparent business loan facilitation in Noida built for MSMEs, traders, and growing enterprises.
           </p>
         </motion.div>
 

@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { IoMdSearch } from "react-icons/io"; // Search icon for SEO
+import { IoMdSearch } from "react-icons/io";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const SEOBanner = () => {
   // Animation Variants
@@ -32,13 +33,21 @@ const SEOBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-4xl mx-auto space-y-5"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Digital Marketing", path: "/services/digital-marketing" },
+              { name: "SEO Services in Noida", path: "/services/seo" },
+            ]}
+          />
+
           {/* Badge: Search Engine Optimization */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <IoMdSearch size={18} />
-            <span>Search Engine Optimization</span>
+            <span>SEO Services in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -46,7 +55,7 @@ const SEOBanner = () => {
             variants={itemVariants}
             className="text-center text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight"
           >
-            Dominate Search Results with <br className="hidden md:block" />
+            SEO Services{" "}
             <span
               style={{
                 WebkitTextFillColor: "transparent",
@@ -56,7 +65,7 @@ const SEOBanner = () => {
               }}
               className="bg-clip-text"
             >
-              Data-Driven SEO Strategies
+              in Noida
             </span>
           </motion.h1>
 
@@ -69,9 +78,7 @@ const SEOBanner = () => {
             <span className="font-semibold text-gray-800">
               Crossover Fintech Support Pvt. Ltd.
             </span>
-            , we help you climb the search rankings and stay there. Our SEO
-            strategies are designed to increase your organic visibility, drive
-            high-quality traffic, and deliver measurable ROI.
+            , we combine technical SEO, structured content hierarchy, local Google Business Profile optimization, and transparent Search Console reporting—working alongside our <Link href="/services/digital-marketing" className="text-orange-600 font-semibold hover:underline">Digital Marketing</Link> and <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">Web Development</Link> teams.
           </motion.p>
 
           {/* Call to Action Buttons */}

@@ -88,7 +88,7 @@ const MobileAppDevelopment = () => {
       features: [
         "Active Directory & SSO Authentication",
         "Offline Data Synchronization",
-        "End-to-End Military Grade Encryption",
+        "End-to-End Transport & Storage Encryption",
         "Integration with Legacy ERP/CRM",
       ],
       tags: ["Secure API", "Cloud Sync", "Encryption", "SSO", "MDM", "AWS"],
@@ -164,9 +164,9 @@ const MobileAppDevelopment = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="text-2xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors mb-1">
+                    <h3 className="text-2xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors mb-1">
                       {item.title}
-                    </h4>
+                    </h3>
                     <span
                       className={`inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${item.bgBadge}`}
                     >
@@ -182,9 +182,9 @@ const MobileAppDevelopment = () => {
 
                 {/* Key Features List */}
                 <div className="mb-8 space-y-3 flex-grow">
-                  <h5 className="text-[11px] uppercase font-bold tracking-widest text-gray-400 mb-2">
+                  <p className="text-[11px] uppercase font-bold tracking-widest text-gray-400 mb-2">
                     What's Included
-                  </h5>
+                  </p>
                   {item.features.map((feature, i) => (
                     <div
                       key={i}

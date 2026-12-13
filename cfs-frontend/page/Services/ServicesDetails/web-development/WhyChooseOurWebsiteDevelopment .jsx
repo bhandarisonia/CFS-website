@@ -46,15 +46,14 @@ const WhyChooseOurWebsiteDevelopment = () => {
       <div className="max-w-7xl mx-auto px-6">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-sm font-bold tracking-widest text-[#fd741e] uppercase mb-3">
-            Why Choose CrossOver FinTech
+          <p className="text-sm font-bold tracking-widest text-[#fd741e] uppercase mb-3">
+            Why Choose Crossover FinTech
+          </p>
+          <h2 className="text-4xl md:text-5xl font-black text-[#094a84] mb-4">
+            Built for Performance, Redesign &amp; Maintenance
           </h2>
-          <h3 className="text-4xl md:text-5xl font-black text-[#094a84] mb-4">
-            Built for Performance & Growth
-          </h3>
           <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-            We don't just build websites; we create digital experiences
-            engineered to elevate your brand and drive measurable results.
+            From clean responsive website design and SEO architecture to ongoing website maintenance services, we engineer dependable digital platforms.
           </p>
         </div>
 
@@ -71,9 +70,9 @@ const WhyChooseOurWebsiteDevelopment = () => {
               </div>
 
               {/* Text Content */}
-              <h4 className="text-xl font-bold text-[#094a84] mb-3 group-hover:text-[#fd741e] transition-colors">
+              <h3 className="text-xl font-bold text-[#094a84] mb-3 group-hover:text-[#fd741e] transition-colors">
                 {item.title}
-              </h4>
+              </h3>
               <p className="text-gray-600 leading-relaxed text-sm">
                 {item.description}
               </p>

@@ -3,6 +3,7 @@ import React from "react";
 import { IoMdTrendingUp } from "react-icons/io";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const DigitalMarketingBanner = () => {
   // Animation Variants
@@ -32,13 +33,21 @@ const DigitalMarketingBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-4xl mx-auto space-y-5"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Technical Services", path: "/technical-services" },
+              { name: "Digital Marketing Agency in Noida", path: "/services/digital-marketing" },
+            ]}
+          />
+
           {/* Badge: Digital Marketing */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <IoMdTrendingUp size={18} />
-            <span>Digital Marketing</span>
+            <span>Digital Marketing Agency in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -46,7 +55,7 @@ const DigitalMarketingBanner = () => {
             variants={itemVariants}
             className="text-center text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight"
           >
-            Accelerate Your Growth with <br className="hidden md:block" />
+            Digital Marketing{" "}
             <span
               style={{
                 WebkitTextFillColor: "transparent",
@@ -56,7 +65,7 @@ const DigitalMarketingBanner = () => {
               }}
               className="bg-clip-text"
             >
-              Data-Driven Digital Marketing
+              Agency in Noida
             </span>
           </motion.h1>
 
@@ -65,14 +74,10 @@ const DigitalMarketingBanner = () => {
             variants={itemVariants}
             className="text-sm md:text-base text-center text-gray-600 max-w-3xl leading-relaxed px-2"
           >
-            At{" "}
             <span className="font-semibold text-gray-800">
               Crossover Fintech Support Pvt. Ltd.
-            </span>
-            , we don't just build robust IT solutions; we make sure your target
-            audience finds them. Our digital marketing strategies are designed
-            to increase your visibility, drive high-quality traffic, and deliver
-            measurable ROI.
+            </span>{" "}
+            combines <Link href="/services/seo" className="text-orange-600 font-semibold hover:underline">SEO Services in Noida</Link>, Google Ads Services, Social Media Marketing, and high-converting Lead Generation campaigns built on top of our <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">Web Development</Link> stack.
           </motion.p>
 
           {/* Call to Action Buttons */}

@@ -6,28 +6,28 @@ import { motion } from "framer-motion";
 const WhyChooseUs = () => {
   const points = [
     {
-      title: "Fast Processing",
-      desc: "Guaranteed rapid verification and virtually instant loan protocol approval.",
+      title: "Structured File Preparation",
+      desc: "Organized financial and GST packaging helps reduce back-and-forth during lender checks.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
-      title: "Trusted by Businesses",
-      desc: "Backed by an impeccably proven track record of successful corporate funding.",
+      title: "MSME Sector Understanding",
+      desc: "Advisory tailored for traders, service providers, manufacturers, and growing enterprises.",
       icon: <Handshake className="w-8 h-8" />,
     },
     {
-      title: "Expert Financial Guidance",
-      desc: "Comprehensive end-to-end strategic advisory custom-tailored to your industry.",
+      title: "Partner Lender Matching",
+      desc: "Guidance aligned with the policy requirements of participating banks and NBFCs.",
       icon: <Compass className="w-8 h-8" />,
     },
     {
-      title: "Transparent Charges",
-      desc: "What you see is exactly what you pay. Absolutely no hidden fees ever.",
+      title: "Clear Fee & Rate Disclosure",
+      desc: "Transparent walkthrough of lender interest rates, processing charges, and tenure terms.",
       icon: <Scale className="w-8 h-8" />,
     },
     {
-      title: "Secure Process",
-      desc: "100% fortified, exceptionally safe, and strictly confidential application flow.",
+      title: "Confidential Documentation",
+      desc: "Financial records are handled securely solely for authorized loan evaluation.",
       icon: <ShieldCheck className="w-8 h-8" />,
     },
   ];

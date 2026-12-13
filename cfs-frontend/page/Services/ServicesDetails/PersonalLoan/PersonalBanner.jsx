@@ -3,6 +3,7 @@ import React from "react";
 import { User, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Common/Breadcrumbs';
 
 const PersonalBanner = () => {
   // Animation Variants
@@ -20,10 +21,10 @@ const PersonalBanner = () => {
   };
 
   const trustStats = [
-    "5000+ Happy Customers",
-    "₹30Cr+ Loans Disbursed",
-    "4.7★ Customer Rating",
-    "100% Secure Process"
+    "Partner Banks & NBFCs",
+    "Guided KYC & Income Documentation",
+    "EMI & Eligibility Support",
+    "Transparent Advisory Process"
   ];
 
   return (
@@ -39,13 +40,21 @@ const PersonalBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-5xl mx-auto space-y-6"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Financial Solutions", path: "/financial-solutions" },
+              { name: "Personal Loan in Noida", path: "/services/personal-loan" },
+            ]}
+          />
+
           {/* Badge: Personal Loan */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <User size={18} />
-            <span>Personal Loan</span>
+            <span>Personal Loan in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -53,10 +62,9 @@ const PersonalBanner = () => {
             variants={itemVariants}
             className="text-center text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight max-w-4xl"
           >
-            Achieve Your Personal Milestones with
-            <br className="hidden md:block" /> Hassle-Free{" "}
+            Personal Loan in Noida with{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-400">
-              Financial Assistance
+              Guided Financial Advisory
             </span>
           </motion.h1>
 
@@ -65,8 +73,7 @@ const PersonalBanner = () => {
             variants={itemVariants}
             className="text-base md:text-lg text-center text-gray-600 max-w-2xl leading-relaxed px-2"
           >
-            Whether it's for a medical emergency, wedding, or travel, our personal
-            loans come with instant approvals and minimal documentation.
+            Compare unsecured personal loan options for medical, wedding, education, or travel needs through participating banks and NBFCs, subject to lender eligibility.
           </motion.p>
 
           {/* Call to Action Buttons */}

@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import { FaGamepad } from "react-icons/fa";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const GameBanner = () => {
   // Animation Variants
@@ -32,13 +33,21 @@ const GameBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-4xl mx-auto space-y-5"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Technical Services", path: "/technical-services" },
+              { name: "Game Development", path: "/services/game-development" },
+            ]}
+          />
+
           {/* Badge: Game Development */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-600 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <FaGamepad size={18} />
-            <span>Game Development Services</span>
+            <span>Game Development Services in Noida</span>
           </motion.div>
 
           {/* Heading: Engaging Digital Experiences */}
@@ -46,8 +55,7 @@ const GameBanner = () => {
             variants={itemVariants}
             className="text-center text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight tracking-tight"
           >
-            Turn Creative Ideas into <br className="hidden md:block" />{" "}
-            Engaging{" "}
+            Game Development{" "}
             <span
               style={{
                 WebkitTextFillColor: "transparent",
@@ -57,7 +65,7 @@ const GameBanner = () => {
               }}
               className="bg-clip-text"
             >
-              Digital Experiences
+              Services in Noida
             </span>
           </motion.h1>
 

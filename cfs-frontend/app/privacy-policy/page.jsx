@@ -1,10 +1,20 @@
 import React from 'react';
+import Link from 'next/link';
 import { ShieldCheck, UserCheck, Lock, Share2, Cookie, Scale, RefreshCcw, Mail } from 'lucide-react';
+import JsonLd from '@/components/Common/JsonLd';
+import { buildBreadcrumbSchema, buildMetadata } from '@/utils/seo';
 
-export const metadata = {
-  title: 'Privacy Policy | Crossover Fintech Support',
-  description: 'Privacy Policy for Crossover Fintech Support describing how we collect, use, and safeguard your data.',
-};
+export const metadata = buildMetadata({
+  title: 'Privacy Policy',
+  description:
+    'Privacy Policy for Crossover Fintech Support Pvt. Ltd. explaining how we collect, use, and protect personal and financial enquiry data.',
+  path: '/privacy-policy',
+});
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Privacy Policy', path: '/privacy-policy' },
+]);
 
 const PrivacyPolicy = () => {
   const sections = [
@@ -65,6 +75,7 @@ const PrivacyPolicy = () => {
 
   return (
     <main className="w-full bg-slate-50 min-h-screen pb-20">
+      <JsonLd data={breadcrumbSchema} />
       {/* Hero Header Section */}
       <section className="relative w-full h-[350px] bg-[#102A43] flex items-center justify-center overflow-hidden">
         {/* Abstract Background Design */}
@@ -146,6 +157,12 @@ const PrivacyPolicy = () => {
                     <p><strong className="text-gray-800">GST No:</strong> 09AALCC2007R1Z9</p>
                     <p><strong className="text-gray-800">Office Address:</strong> D-60, Sector-2, Noida, Uttar Pradesh, India</p>
                     <p><strong className="text-gray-800">Email:</strong> <a href="mailto:contact@crossoverfintechsupport.com" className="text-orange-600 hover:text-orange-500 underline underline-offset-4 decoration-orange-200">contact@crossoverfintechsupport.com</a></p>
+                    <p className="pt-2 text-sm">
+                      Related policies:{' '}
+                      <Link href="/terms-conditions" className="text-orange-600 hover:underline">Terms &amp; Conditions</Link>
+                      {' · '}
+                      <Link href="/cookies-policy" className="text-orange-600 hover:underline">Cookies Policy</Link>
+                    </p>
                   </div>
                 </div>
               </div>

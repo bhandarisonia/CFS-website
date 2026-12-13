@@ -34,10 +34,10 @@ const CoreSEOServices = () => {
       color: "from-orange-500/10 to-orange-600/5",
     },
     {
-      title: "Local SEO",
-      desc: "Dominating local search results to attract nearby customers using Google Business Profile optimization and local citations.",
+      title: "Local SEO & Noida Visibility",
+      desc: "Strengthen local search presence for nearby customers through Google Business Profile optimization and consistent regional citations.",
       icon: <MapPin size={28} />,
-      tags: ["Google My Business", "Local Citations", "Review Management"],
+      tags: ["Google Business Profile", "Local Citations", "Review Management"],
       color: "from-orange-500/10 to-orange-600/5",
     },
     {
@@ -83,8 +83,7 @@ const CoreSEOServices = () => {
             Core <span className="text-[#fd741e]">SEO</span> Services
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed">
-            We provide a 360-degree SEO approach to ensure your website
-            dominates every aspect of search engine algorithms.
+            Our SEO Services in Noida address technical crawlability, content clarity, and ethical authority signals aligned with search guidelines.
           </p>
         </div>
 
@@ -113,9 +112,9 @@ const CoreSEOServices = () => {
                   <div className="w-14 h-14 shrink-0 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center text-[#fd741e] group-hover:bg-[#fd741e] group-hover:text-white transition-all duration-300">
                     {item.icon}
                   </div>
-                  <h4 className="text-xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors">
+                  <h3 className="text-xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors">
                     {item.title}
-                  </h4>
+                  </h3>
                 </div>
 
                 {/* Description */}

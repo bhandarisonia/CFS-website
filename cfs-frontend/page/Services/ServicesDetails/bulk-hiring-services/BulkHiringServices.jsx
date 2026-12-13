@@ -29,9 +29,9 @@ const BulkHiringServices = () => {
     },
     {
       title: "Campus & Fresher Drives",
-      desc: "We partner with top-tier universities and technical institutes to organize mega campus placement drives, bringing the best and brightest emerging young talent directly to your company.",
+      desc: "We coordinate with colleges and vocational training institutes to organize entry-level screening drives aligned to your role requirements.",
       icon: <GraduationCap size={28} />,
-      tags: ["University Tie-ups", "Aptitude Testing", "Bulk Intake"],
+      tags: ["Institute Outreach", "Aptitude Testing", "Bulk Intake"],
       color: "from-blue-500/5 to-blue-600/5",
     },
     {
@@ -49,10 +49,10 @@ const BulkHiringServices = () => {
       color: "from-blue-500/5 to-blue-600/5",
     },
     {
-      title: "Pre-Assessed Talent Pooling",
-      desc: "Need niche skills urgently? We maintain a massive, active, and pre-assessed database of ready-to-deploy candidates for high-volume roles like Customer Support, Sales, and IT Support.",
+      title: "Structured Talent Pooling",
+      desc: "Need recurring support for operational roles? We run targeted sourcing and pre-screening workflows for customer support, sales, and back-office positions.",
       icon: <UserCheck size={28} />,
-      tags: ["BPO & Tech Support", "Sales Profiles", "Immediate Joining"],
+      tags: ["BPO & Tech Support", "Sales Profiles", "Pre-Screened Pools"],
       color: "from-orange-500/5 to-orange-600/5",
     },
   ];
@@ -117,9 +117,9 @@ const BulkHiringServices = () => {
                   <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#f4f7fb] border border-gray-100 flex items-center justify-center text-[#fd741e] group-hover:bg-[#fd741e] group-hover:text-white group-hover:scale-110 transition-all duration-300">
                     {item.icon}
                   </div>
-                  <h4 className="text-xl font-bold text-[#094a84] leading-tight group-hover:text-[#fd741e] transition-colors">
+                  <h3 className="text-xl font-bold text-[#094a84] leading-tight group-hover:text-[#fd741e] transition-colors">
                     {item.title}
-                  </h4>
+                  </h3>
                 </div>
 
                 {/* Description */}

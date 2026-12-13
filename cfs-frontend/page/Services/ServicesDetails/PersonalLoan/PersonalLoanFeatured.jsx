@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 const PersonalLoanFeatured = () => {
   const features = [
     {
-      name: "Instant Approval",
-      description: "Get approval within minutes, without the long wait.",
+      name: "Guided Lender Comparison",
+      description: "Compare personal loan terms from participating banks and NBFCs based on your profile.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
       name: "No Collateral Required",
-      description: "100% unsecured loan. No assets needed to secure funding.",
+      description: "Unsecured personal financing options reviewed without pledging physical assets.",
       icon: <ShieldCheck className="w-8 h-8" />,
     },
     {
-      name: "Flexible EMI Options",
-      description: "Choose your repayment plan that fits your monthly budget.",
+      name: "Flexible EMI Planning",
+      description: "Review repayment tenures tailored around your monthly income and obligations.",
       icon: <RefreshCw className="w-8 h-8" />,
     },
     {
-      name: "Low Interest Rates",
-      description: "Affordable and transparent rates with zero hidden shocks.",
+      name: "Clear Terms Breakdown",
+      description: "Upfront explanation of lender interest rates, processing charges, and prepayment rules.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
     {
-      name: "Quick Disbursal",
-      description: "Money in your account fast, right when you need it.",
+      name: "Coordinated Disbursal",
+      description: "Structured follow-up with the lending partner through credit check and sanction.",
       icon: <Banknote className="w-8 h-8" />,
     },
     {
-      name: "Minimal Documentation",
-      description: "Simple and hassle-free paperless process.",
+      name: "Checklist Assistance",
+      description: "Organized KYC, salary, and banking paperwork to reduce application rework.",
       icon: <FileText className="w-8 h-8" />,
     },
   ];
@@ -68,7 +68,7 @@ const PersonalLoanFeatured = () => {
             Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-orange-400">Loan Features</span>
           </h2>
           <p className="mt-4 text-gray-600">
-            Enjoy a hassle-free personal loan experience loaded with unmatched benefits.
+            Explore transparent personal loan advisory in Noida designed to simplify documentation and lender coordination.
           </p>
         </motion.div>
 

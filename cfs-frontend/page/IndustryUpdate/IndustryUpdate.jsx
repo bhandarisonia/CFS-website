@@ -118,7 +118,7 @@ const IndustryUpdatesLight = () => {
                   <motion.div
                     layoutId="light-active-pill"
                     className="absolute inset-0 bg-orange-100 rounded-full"
-                    transition={{ type: "spring", stiffness: 400, stiffness: 400, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -321,7 +321,7 @@ const IndustryUpdatesLight = () => {
               Get the <span className="text-orange-500">Market Pulse</span>
             </h2>
             <p className="text-slate-400 text-lg md:text-xl font-medium max-w-md">
-              Join 10,000+ professionals. We deliver the most critical B2B software & financial trends straight to your inbox every Friday.
+              Receive concise briefs on fintech lending trends, IT engineering, SEO, and BPO operations from Crossover Fintech Support.
             </p>
           </div>
 
@@ -348,8 +348,12 @@ const IndustryUpdatesLight = () => {
                 {subMsg.text}
               </p>
             )}
-            <p className="text-slate-500 text-xs mt-4 text-center md:text-left font-medium">
-              No spam. Unsubscribe at any time. Read our Privacy Policy.
+            <p className="text-slate-400 text-xs mt-4 text-center md:text-left font-medium">
+              No spam. Unsubscribe at any time. Read our{' '}
+              <Link href="/privacy-policy" className="text-orange-400 underline hover:text-white">
+                Privacy Policy
+              </Link>
+              .
             </p>
           </div>
         </div>

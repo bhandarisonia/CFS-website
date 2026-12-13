@@ -41,7 +41,7 @@ const DocumentsRequired = () => {
             Required <span className="text-blue-600">Documents</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto mb-16 text-lg">
-            A hassle-free process starts with the right documents. Keep these ready to get your vehicle loan faster.
+            Keeping these KYC, income, banking, and dealer proforma records ready helps avoid avoidable underwriting delays.
           </p>
         </motion.div>
 

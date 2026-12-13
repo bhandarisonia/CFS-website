@@ -1,7 +1,8 @@
 "use client";
-import React, { Activity } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import {
+  Activity,
   CheckSquare,
   Layers,
   Search,
@@ -46,9 +47,9 @@ const BackendQASection = () => {
     },
     {
       icon: <Clock size={24} className="text-[#094a84]" />,
-      title: "Strict SLA Adherence",
+      title: "Consistent SLA Adherence",
       description:
-        "Speed without compromise. We guarantee lightning-fast turnaround times while maintaining a strict 99.9% accuracy threshold.",
+        "Clear turnaround commitments backed by maker-checker checkpoints and supervisor review.",
     },
   ];
 
@@ -108,9 +109,9 @@ const BackendQASection = () => {
                     {step.icon}
                   </div>
                   <div>
-                    <h4 className="text-base font-bold text-[#094a84] mb-1">
+                    <h3 className="text-base font-bold text-[#094a84] mb-1">
                       {step.title}
-                    </h4>
+                    </h3>
                     <p className="text-gray-600 text-sm leading-relaxed">
                       {step.description}
                     </p>
@@ -143,32 +144,30 @@ const BackendQASection = () => {
                     <Activity size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#094a84]">
-                      Operational Analytics
-                    </h4>
+                    <p className="font-bold text-sm text-[#094a84]">
+                      QA Workflow Snapshot
+                    </p>
                     <p className="text-xs text-gray-400 font-medium">
                       Crossover Fintech Support
                     </p>
                   </div>
                 </div>
-                <div className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-xs font-bold border border-green-100 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-                  Live Status
+                <div className="bg-blue-50 text-[#094a84] px-3 py-1 rounded-full text-xs font-bold border border-blue-100 flex items-center gap-1">
+                  Sample View
                 </div>
               </div>
 
-              {/* Live Support Metrics Pipeline */}
+              {/* QA Pipeline */}
               <div className="space-y-0">
                 {/* Step 1 */}
                 <div className="relative pl-6 pb-6 border-l-2 border-[#fd741e]">
                   <div className="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-[#fd741e] border-4 border-white shadow-sm"></div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-gray-800">Incoming Query Stream</span>
-                    <span className="text-[#fd741e]">Queue: Low</span>
+                    <span className="text-gray-800">Incoming Batch Intake</span>
+                    <span className="text-[#fd741e]">SOP Triage</span>
                   </div>
                   <p className="text-[11px] text-gray-500">
-                    Multichannel support active (Voice, Email, Chat). All nodes
-                    operational.
+                    Structured ticket and batch routing across assigned specialists.
                   </p>
                 </div>
 
@@ -177,12 +176,12 @@ const BackendQASection = () => {
                   <div className="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-[#094a84] border-4 border-white shadow-sm"></div>
                   <div className="flex justify-between text-xs font-bold mb-1">
                     <span className="text-gray-800">
-                      Verification & Escalation
+                      Verification &amp; Escalation
                     </span>
-                    <span className="text-[#094a84]">Tier 1 & 2</span>
+                    <span className="text-[#094a84]">Maker-Checker</span>
                   </div>
                   <div className="flex items-center gap-1 text-[11px] text-blue-600 font-medium bg-blue-50 px-2 py-1 rounded inline-flex mt-1">
-                    <ShieldCheck size={12} /> Compliance & Security Check Passed
+                    <ShieldCheck size={12} /> Secondary QA Validation
                   </div>
                 </div>
 
@@ -190,12 +189,11 @@ const BackendQASection = () => {
                 <div className="relative pl-6 border-l-2 border-transparent">
                   <div className="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full bg-green-500 border-4 border-white shadow-sm"></div>
                   <div className="flex justify-between text-xs font-bold mb-1">
-                    <span className="text-gray-800">Resolution & Feedback</span>
-                    <span className="text-green-600">98% FCR</span>
+                    <span className="text-gray-800">Resolution &amp; Reporting</span>
+                    <span className="text-green-600">MIS Summary</span>
                   </div>
                   <p className="text-[11px] text-gray-500">
-                    First Contact Resolution maintained across fintech service
-                    level agreements.
+                    Daily status summaries aligned to client operational SLAs.
                   </p>
                 </div>
               </div>
@@ -203,13 +201,13 @@ const BackendQASection = () => {
               {/* Overall Performance Bar */}
               <div className="mt-6 pt-6 border-t border-gray-100">
                 <div className="flex justify-between text-sm font-bold mb-2">
-                  <span className="text-[#094a84]">SLA Compliance Rate</span>
-                  <span className="text-[#fd741e]">99.9%</span>
+                  <span className="text-[#094a84]">SLA Review Cadence</span>
+                  <span className="text-[#fd741e]">Daily Audits</span>
                 </div>
                 <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden relative">
                   <motion.div
                     initial={{ width: 0 }}
-                    whileInView={{ width: "99.9%" }}
+                    whileInView={{ width: "92%" }}
                     transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
                     viewport={{ once: true }}
                     className="h-full bg-gradient-to-r from-[#094a84] to-[#fd741e] rounded-full"

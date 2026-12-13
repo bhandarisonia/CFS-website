@@ -139,10 +139,10 @@ const DesktopAppDevelopment = () => {
           variants={fadeInUp}
           className="mb-20 text-center"
         >
-          <h3 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
             Desktop Application{" "}
             <span className="text-[#fd741e]">Development</span>
-          </h3>
+          </h2>
           <p className="text-blue-100/80 max-w-3xl mx-auto text-lg leading-relaxed">
             For complex business operations, high-performance computing, or
             offline capabilities, we build powerful applications installed
@@ -183,9 +183,9 @@ const DesktopAppDevelopment = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="text-2xl font-bold text-white leading-tight group-hover:text-[#fd741e] transition-colors mb-2">
+                    <h3 className="text-2xl font-bold text-white leading-tight group-hover:text-[#fd741e] transition-colors mb-2">
                       {item.title}
-                    </h4>
+                    </h3>
                     <span
                       className={`inline-block px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${item.bgBadge}`}
                     >
@@ -201,9 +201,9 @@ const DesktopAppDevelopment = () => {
 
                 {/* Key Features List */}
                 <div className="mb-8 space-y-3 flex-grow">
-                  <h5 className="text-[11px] uppercase font-bold tracking-widest text-blue-300/50 mb-3">
+                  <p className="text-[11px] uppercase font-bold tracking-widest text-blue-300/50 mb-3">
                     What's Included
-                  </h5>
+                  </p>
                   {item.features.map((feature, i) => (
                     <div
                       key={i}

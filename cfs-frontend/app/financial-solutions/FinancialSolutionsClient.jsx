@@ -2,70 +2,102 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
+import FaqSection from "@/components/Common/FaqSection";
 import { 
-  User, Briefcase, Car, Building2, Wallet, 
+  User, Briefcase, Car, Building2, Wallet, Home, CarFront,
   CheckCircle2, ArrowRight, Zap, Target,
   FileText, ClipboardEdit, CheckSquare, BadgeCheck,
   FileCheck
 } from "lucide-react";
 
+const FINANCIAL_FAQS = [
+  {
+    question: "What financial services does Crossover Fintech Support offer in Noida?",
+    answer:
+      "Crossover Fintech Support provides loan advisory and application facilitation in Noida for Personal Loans, Business Loans, Home Loans, Loan Against Property, New Car Loans, and Used Car Loans through participating banks and NBFCs.",
+  },
+  {
+    question: "Does Crossover Fintech Support guarantee loan approval or fixed interest rates?",
+    answer:
+      "No. Final loan approval, sanctioned amounts, interest rates, fees, and disbursement timelines depend exclusively on the underwriting criteria of our lending partner banks and NBFCs, along with your credit score and income documents.",
+  },
+  {
+    question: "How do I start a loan enquiry in Noida or Delhi NCR?",
+    answer:
+      "Select the relevant loan category or reach out via our Contact Us page. Our advisory team explains lender requirements, reviews your documentation checklist, and guides your application smoothly.",
+  },
+];
+
 const FinancialSolutionsClient = () => {
   const financialServices = [
     {
-      title: "Personal Loan",
+      title: "Personal Loan in Noida",
       icon: <User className="w-8 h-8 text-blue-500" />,
-      desc: "Quick and hassle-free loans for personal needs like medical, travel, or emergencies.",
+      desc: "Unsecured financing guidance for medical, wedding, travel, or personal milestones via partner lenders.",
       link: "/services/personal-loan"
     },
     {
-      title: "Business Loan",
+      title: "Business Loan in Noida",
       icon: <Briefcase className="w-8 h-8 text-orange-500" />,
-      desc: "Funding solutions to support business growth, expansion, and operations.",
+      desc: "Working capital, MSME credit, and equipment finance options matched to business cash flow.",
       link: "/services/business-loan"
     },
     {
-      title: "Vehicle Loan",
+      title: "Home Loan in Noida",
+      icon: <Home className="w-8 h-8 text-sky-600" />,
+      desc: "Housing finance support for home purchase, self-construction, or residential balance transfers.",
+      link: "/services/home-loan"
+    },
+    {
+      title: "Loan Against Property in Noida",
+      icon: <Building2 className="w-8 h-8 text-purple-500" />,
+      desc: "Structured property-backed funding against residential or commercial real estate assets.",
+      link: "/services/property-loan"
+    },
+    {
+      title: "Car Loan in Noida",
       icon: <Car className="w-8 h-8 text-green-500" />,
-      desc: "Easy financing options to help you own your dream vehicle.",
+      desc: "Auto and commercial vehicle financing comparison across participating banks and NBFCs.",
       link: "/services/vehicle-loan"
     },
     {
-      title: "Property Loan",
-      icon: <Building2 className="w-8 h-8 text-purple-500" />,
-      desc: "Reliable financial support for property purchase or investment.",
-      link: "/services/property-loan"
+      title: "Used Car Loan in Noida",
+      icon: <CarFront className="w-8 h-8 text-amber-600" />,
+      desc: "Pre-owned car loan facilitation covering valuation support and RC transfer coordination.",
+      link: "/services/used-car-loan"
     }
   ];
 
   const applyProcess = [
-    { num: "01", icon: <ClipboardEdit/>, title: "Submit Your Details", desc: "Fill in your basic information and loan requirements." },
-    { num: "02", icon: <CheckSquare/>, title: "Get Eligibility Check", desc: "Our team reviews your profile and checks eligibility instantly." },
-    { num: "03", icon: <FileText/>, title: "Document Verification", desc: "Submit required documents for quick and secure verification." },
-    { num: "04", icon: <BadgeCheck/>, title: "Approval & Disbursal", desc: "Once approved, funds are disbursed directly to your account." }
+    { num: "01", icon: <ClipboardEdit/>, title: "Share Loan Requirements", desc: "Tell us your loan category, income profile, and funding preference." },
+    { num: "02", icon: <CheckSquare/>, title: "Eligibility Review", desc: "Our advisors map your profile against participating bank and NBFC criteria." },
+    { num: "03", icon: <FileText/>, title: "Document Organization", desc: "Prepare KYC, banking, and income records accurately for lender assessment." },
+    { num: "04", icon: <BadgeCheck/>, title: "Lender Sanction & Disbursal", desc: "Upon bank/NBFC verification and approval, funds are credited per lender terms." }
   ];
 
   const documentsRequired = [
-    "Identity Proof (Aadhar Card / PAN Card)",
+    "Identity Proof (Aadhaar Card / PAN Card)",
     "Address Proof",
-    "Income Proof (Salary slips / Bank statements)",
-    "Business Proof (for business loans)",
-    "Property Documents (for property loans, if applicable)"
+    "Income Proof (Salary slips / ITR / Bank statements)",
+    "Business Proof (GST / registration for business loans)",
+    "Property or Vehicle RC Documents (for secured/auto loans)"
   ];
 
   const whyChooseUs = [
-    "Fast approval and quick disbursal",
-    "Minimal documentation",
-    "Competitive interest rates",
-    "Flexible repayment options",
-    "Safe and secure process"
+    "Guided bank & NBFC partner matching",
+    "Structured documentation assistance",
+    "Transparent comparison of lender terms",
+    "Flexible tenure guidance suited to cash flow",
+    "Dedicated local support team in Noida"
   ];
 
   const benefits = [
-    "Quick access to funds",
-    "Hassle-free application",
-    "Customized loan options",
-    "Better financial planning",
-    "Support for personal and business growth"
+    "Single advisory desk across 6 loan categories",
+    "Organized submission reduces rework delays",
+    "Clear explanation of fees & LTV criteria",
+    "Built-in EMI estimation support",
+    "Ongoing guidance through lender verification"
   ];
 
   // Animation Variant
@@ -93,7 +125,10 @@ const FinancialSolutionsClient = () => {
           {/* Using a general business/finance related placeholder image from existing assets */}
           <img
             src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496952/cfs_assets/services.jpg" 
-            alt="Smart Financial Solutions"
+            alt="Financial Services and Loan Advisory in Noida by Crossover Fintech Support"
+            width={1200}
+            height={800}
+            fetchPriority="high"
             className="w-full h-full object-cover"
             onError={(e) => e.target.src = 'https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496514/cfs_assets/contact1.jpg'}
           />
@@ -109,16 +144,19 @@ const FinancialSolutionsClient = () => {
             transition={{ duration: 0.8 }}
             className="mb-6 max-w-4xl"
           >
-            <p className="text-gray-300 text-lg flex items-center gap-2 mb-4 font-medium">
-              <Link href="/" className="hover:text-orange-500 transition-colors">Home</Link>
-              <span className="text-orange-500 font-bold">/</span> 
-              Financial Solutions
-            </p>
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "Financial Solutions", path: "/financial-solutions" },
+              ]}
+              dark
+              className="mb-4 text-base"
+            />
             <h1 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold tracking-tight mb-4 leading-tight">
-              💼 Smart <span className="text-orange-500">Financial Solutions</span> for Every Need
+              Financial Services &amp; <span className="text-orange-500">Loan Solutions</span> in Noida
             </h1>
             <p className="text-gray-200 text-lg md:text-xl font-light leading-relaxed">
-              Flexible, fast, and reliable financial solutions designed to support your personal goals and business growth.
+              Structured loan advisory and documentation facilitation across personal, business, home, property, and vehicle finance through partner banks and NBFCs.
             </p>
           </motion.div>
         </div>
@@ -142,7 +180,7 @@ const FinancialSolutionsClient = () => {
               Managing finances should be simple, transparent, and <span className="text-orange-500">stress-free.</span>
             </h2>
             <p className="text-xl text-gray-600 leading-relaxed font-light">
-              At Crossover Fintech Support Pvt. Ltd., we provide tailored financial solutions that help individuals and businesses access the funds they need quickly and efficiently.
+              Crossover Fintech Support Pvt. Ltd. works as a dedicated loan facilitation and advisory partner in Noida, helping salaried individuals and businesses compare participating banks and NBFCs and prepare accurate loan documentation without misleading promises.
             </p>
           </motion.div>
         </div>
@@ -161,7 +199,7 @@ const FinancialSolutionsClient = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {financialServices.map((service, idx) => (
               <motion.div 
@@ -290,7 +328,14 @@ const FinancialSolutionsClient = () => {
         </div>
       </section>
 
-      {/* 6. FINAL CALL TO ACTION */}
+      {/* 6. FAQs & LENDING PARTNER CLARITY */}
+      <FaqSection
+        title="Financial Services in Noida — Frequently Asked Questions"
+        subtitle="Clear answers about how our Noida loan advisory team coordinates with partner banks and NBFCs."
+        faqs={FINANCIAL_FAQS}
+      />
+
+      {/* 7. FINAL CALL TO ACTION */}
       <section className="py-24 px-6 bg-slate-50 border-t border-gray-100">
         <div className="max-w-5xl mx-auto relative overflow-hidden rounded-[40px] shadow-2xl">
           <div className="absolute inset-0 bg-[url('https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496733/cfs_assets/digital-marketing-cta.jpg')] bg-cover bg-center"></div>

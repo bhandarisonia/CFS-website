@@ -5,23 +5,23 @@ import { MousePointerClick, FileSearch, CheckCircle2, HandCoins } from 'lucide-r
 const LoanProcessSection = () => {
   const steps = [
     { 
-      title: "Apply Online", 
-      desc: "Submit your basic loan application information.",
+      title: "Share Property & Profile", 
+      desc: "Provide collateral details and funding requirement in Noida.",
       icon: <MousePointerClick className="w-8 h-8" />
     },
     { 
-      title: "Document Verification", 
-      desc: "Upload and verify all required documents securely.",
+      title: "Title & Financial Docs", 
+      desc: "Organize ownership chain, income proof, and bank statements.",
       icon: <FileSearch className="w-8 h-8" />
     },
     { 
-      title: "Loan Approval", 
-      desc: "Quick analysis and formal loan approval.",
+      title: "Legal & Valuation Check", 
+      desc: "Partner lender conducts technical valuation and credit appraisal.",
       icon: <CheckCircle2 className="w-8 h-8" />
     },
     { 
-      title: "Disbursal", 
-      desc: "Amount instantly credited to you or the seller.",
+      title: "Sanction & Disbursal", 
+      desc: "Approved funds are released per lender agreement terms.",
       icon: <HandCoins className="w-8 h-8" />
     },
   ];

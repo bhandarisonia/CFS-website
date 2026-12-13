@@ -19,22 +19,22 @@ const BackendOnboarding = () => {
     {
       icon: <FileSearch size={24} className="text-[#fd741e]" />,
       title: "Process Audit",
-      desc: "Hum aapke current workflow aur data standards ko analyze karke ek customized SOP (Standard Operating Procedure) design karte hain.",
+      desc: "We review your current workflows and data standards to establish a customized SOP (Standard Operating Procedure).",
     },
     {
       icon: <Settings2 size={24} className="text-[#094a84]" />,
       title: "System Integration",
-      desc: "Humaari team aapke CRM ya internal databases ke sath secure API connections ya portal access set-up karti hai.",
+      desc: "Our onboarding leads align permissioned portal logins, spreadsheet templates, or CRM/API access securely.",
     },
     {
       icon: <ShieldCheck size={24} className="text-[#fd741e]" />,
-      title: "Compliance Training",
-      desc: "Agents ko aapke specific data privacy rules aur processing guidelines par intensive training di jaati hai.",
+      title: "Compliance & SOP Training",
+      desc: "Assigned specialists are trained thoroughly on your confidentiality rules, validation checks, and escalation matrix.",
     },
     {
       icon: <Zap size={24} className="text-[#094a84]" />,
       title: "Production Go-Live",
-      desc: "Kaam shuru! Daily processing reporting aur real-time accuracy tracking ke sath operation live ho jata hai.",
+      desc: "Operations launch with regular batch tracking, MIS summaries, and maker-checker quality audits.",
     },
   ];
 
@@ -55,7 +55,7 @@ const BackendOnboarding = () => {
             <span className="text-[#fd741e]">Your Operations</span>
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Crossover Fintech Support ke sath outsourcing ekdum seamless hai. Hum 4 simple steps me aapka backend burden apne shoulders par le lete hain.
+            Onboarding your back-office workflow with Crossover Fintech Support is structured and predictable across four clear stages.
           </p>
         </motion.div>
 

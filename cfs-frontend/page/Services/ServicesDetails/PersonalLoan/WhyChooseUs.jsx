@@ -6,28 +6,28 @@ import { motion } from "framer-motion";
 const WhyChooseUs = () => {
   const points = [
     {
-      title: "Fast Processing",
-      desc: "Quick loan approval so you don't have to wait.",
+      title: "Structured Verification Prep",
+      desc: "Organized KYC and income filing helps minimize unnecessary lender follow-ups.",
       icon: <Timer className="w-8 h-8" />,
     },
     {
-      title: "Secure Platform",
-      desc: "100% safe & encrypted to protect your privacy.",
+      title: "Confidential Handling",
+      desc: "Your financial and identity documents are shared only for authorized loan assessment.",
       icon: <ShieldCheck className="w-8 h-8" />,
     },
     {
-      title: "Expert Support",
-      desc: "Dedicated assistance throughout the process.",
+      title: "Dedicated Noida Advisory",
+      desc: "Local assistance at every step from eligibility comparison to bank coordination.",
       icon: <Headset className="w-8 h-8" />,
     },
     {
-      title: "Transparent Charges",
-      desc: "No hidden fees, ever. What you see is what you pay.",
+      title: "Clear Terms Breakdown",
+      desc: "Upfront review of lender interest rates, processing charges, and foreclosure terms.",
       icon: <ReceiptText className="w-8 h-8" />,
     },
     {
-      title: "Trusted by Thousands",
-      desc: "A proven track record of happy customers.",
+      title: "Partner Lender Network",
+      desc: "Compare options from participating banks and NBFCs under one roof.",
       icon: <Users className="w-8 h-8" />,
     },
   ];

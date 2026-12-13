@@ -4,12 +4,15 @@ import { CalendarDays, Eye, MessageSquare, ChevronRight, Share2, Loader2 } from 
 import api from "@/utils/api";
 import Link from 'next/link';
 
-const BlogDetails = ({ slug }) => {
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
+
+const BlogDetails = ({ slug, initialBlog = null }) => {
+  const [blog, setBlog] = useState(initialBlog);
+  const [loading, setLoading] = useState(!initialBlog);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (initialBlog) return;
     const fetchBlog = async () => {
       if (!slug) return;
       setLoading(true);
@@ -28,7 +31,7 @@ const BlogDetails = ({ slug }) => {
       }
     };
     fetchBlog();
-  }, [slug]);
+  }, [slug, initialBlog]);
 
   const suggestions = [
     {
@@ -82,6 +85,15 @@ const BlogDetails = ({ slug }) => {
       
       {/* 1. MAIN BLOG SECTION */}
       <section className="max-w-4xl mx-auto py-12 px-4">
+        <div className="mb-6">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Blog", path: "/blog" },
+              { name: title, path: `/blog/${slug}` },
+            ]}
+          />
+        </div>
         <div className="w-full bg-white p-6 md:p-12 rounded-2xl shadow-sm border border-gray-100">
           
           <div className="flex justify-center mb-6">
@@ -99,7 +111,9 @@ const BlogDetails = ({ slug }) => {
               <div className="relative">
                 <img
                   src={authorImg || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop"} 
-                  alt={author || "Author"}
+                  alt={author || "Crossover Author"}
+                  width={48}
+                  height={48}
                   className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
                 />
                 <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
@@ -126,6 +140,9 @@ const BlogDetails = ({ slug }) => {
             <img
               src={image || "https://res.cloudinary.com/dsqstik0x/image/upload/v1771826557/hands-typing-laptop-with-glowing-email-icons-floating-online-messages-cascading-from-screen_1175634-7911_qx0n0m.jpg"} 
               alt={title}
+              width={1000}
+              height={560}
+              fetchPriority="high"
               className="w-full object-cover transition-transform duration-1000 group-hover:scale-105"
             />
           </div>
@@ -167,12 +184,15 @@ const BlogDetails = ({ slug }) => {
               <div className="relative h-52 overflow-hidden">
                 <img 
                   src={item.image} 
-                  alt={item.title} 
+                  alt={`${item.title} services by Crossover Fintech Support`}
+                  width={400}
+                  height={250}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
                 {/* Floating Icon with Animation */}
                 <div className="absolute -bottom-6 right-6 bg-white p-2 rounded-xl shadow-lg w-16 h-16 flex items-center justify-center border border-gray-50 transition-all duration-500 group-hover:rotate-12">
-                   <img src={item.icon} alt="icon" className="w-10 h-10 object-contain" />
+                   <img src={item.icon} alt={`${item.title} icon`} width={40} height={40} loading="lazy" className="w-10 h-10 object-contain" />
                 </div>
               </div>
 

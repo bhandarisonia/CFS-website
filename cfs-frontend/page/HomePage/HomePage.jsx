@@ -1,23 +1,21 @@
-import { BannerFinTech } from '@/components/HomeSection/Banner'
 import ServicesSection from '@/components/HomeSection/ServicesSection'
 import SwiperBanner from '@/components/HomeSection/SwiperBanner'
-import Trust from '@/components/HomeSection/Trust'
+import HomeContactSection from '@/components/HomeSection/HomeContactSection'
 import React from 'react'
 import WhyChooseUs from './WhyChooseUs'
 import IndustriesServe from '@/components/HomeSection/IndustriesServe'
 import LatestPost from '@/components/HomeSection/LatestPost'
 import CTA from '@/components/HomeSection/CTA'
 
-const HomePage = () => {
+const HomePage = ({ initialBlogs = [] }) => {
   return (
     <div>
-      <h1 className="sr-only">Crossover Fintech Support - Leading BPO, ITES & Digital Growth Services</h1>
       <SwiperBanner />
-      <Trust />
+      <HomeContactSection />
       <ServicesSection />
       <WhyChooseUs />
       <IndustriesServe />
-      <LatestPost />
+      <LatestPost initialBlogs={initialBlogs} />
       <CTA />
     </div>
   )

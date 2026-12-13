@@ -42,14 +42,14 @@ const WhatWeDo = () => {
         
         {/* Section Header */}
         <div className="mb-16">
-          <h2 className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-4">
+          <p className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-4">
             What We Do
-          </h2>
+          </p>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h3 className="text-4xl md:text-5xl font-black text-[#094a84] max-w-2xl leading-tight">
-              Crafting Immersive <br /> 
-              <span className="text-[#fd741e]">Gaming Worlds</span>
-            </h3>
+            <h2 className="text-4xl md:text-5xl font-black text-[#094a84] max-w-2xl leading-tight">
+              Crafting Interactive <br /> 
+              <span className="text-[#fd741e]">Gaming Experiences</span>
+            </h2>
             <p className="text-gray-600 max-w-md text-lg leading-relaxed">
               We design and develop high-quality games that combine creativity, strategy, and advanced technology for optimized performance.
             </p>
@@ -67,9 +67,9 @@ const WhatWeDo = () => {
                 {service.icon}
               </div>
               
-              <h4 className="text-2xl font-bold text-[#094a84] mb-4">
+              <h3 className="text-2xl font-bold text-[#094a84] mb-4">
                 {service.title}
-              </h4>
+              </h3>
               
               <p className="text-gray-600 leading-relaxed group-hover:text-gray-700 transition-colors">
                 {service.description}

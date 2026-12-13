@@ -41,7 +41,7 @@ const DocumentsRequired = () => {
             Required <span className="text-orange-500">Documents</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto mb-16 text-lg">
-            A hassle-free process starts with the right documents. Keep these ready to get your loan faster.
+            Keeping your KYC, income proof, and bank statements ready helps streamline your Personal Loan in Noida assessment.
           </p>
         </motion.div>
 

@@ -1,28 +1,29 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ShieldCheck, Zap, Network, HeadphonesIcon } from "lucide-react";
 
 const SoftwareCTA = () => {
   const whyChooseData = [
     {
-      title: "Enterprise Security",
-      desc: "Bank-grade encryption and strict compliance protocols to keep your data safe from threats.",
+      title: "Structured Application Security",
+      desc: "Role-based permissions, encrypted transport, and secure coding standards for business data.",
       icon: <ShieldCheck size={24} />,
     },
     {
       title: "Scalable Architecture",
-      desc: "Cloud-native infrastructure designed to handle millions of users seamlessly as you grow.",
+      desc: "Cloud-ready architecture built to grow seamlessly alongside expanding teams and workloads.",
       icon: <Network size={24} />,
     },
     {
       title: "High Performance",
-      desc: "Optimized codebases and caching strategies to guarantee sub-second load times.",
+      desc: "Clean codebases and smart caching strategies engineered for responsive load times.",
       icon: <Zap size={24} />,
     },
     {
-      title: "24/7 DevOps Support",
-      desc: "Continuous integration, deployment, and round-the-clock server monitoring.",
+      title: "Ongoing DevOps & Maintenance",
+      desc: "Structured deployment workflows, server monitoring, and long-term maintenance support.",
       icon: <HeadphonesIcon size={24} />,
     },
   ];
@@ -67,20 +68,21 @@ const SoftwareCTA = () => {
             variants={slideInLeft}
             className="lg:w-1/3"
           >
-            <h2 className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-3">
+            <p className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-3">
               What We Do
-            </h2>
-            <h3 className="text-4xl md:text-5xl font-black text-[#102a42] mb-6 leading-tight">
-              Built for Scale & Security
-            </h3>
-            <p className="text-gray-600 mb-10 text-lg leading-relaxed">
-              We don't just write code; we architect solutions. From the initial
-              blueprint to the final deployment, our focus is on creating
-              software that seamlessly integrates into your workflows.
             </p>
-            <button className="px-8 py-4 bg-[#102a42] text-white hover:bg-[#fd741e] font-bold rounded-xl transition-all duration-300 shadow-[0_4px_14px_0_rgba(16,42,66,0.15)] hover:shadow-[0_6px_20px_rgba(253,116,30,0.25)] transform hover:-translate-y-1">
+            <h2 className="text-4xl md:text-5xl font-black text-[#102a42] mb-6 leading-tight">
+              Built for Scale &amp; Security
+            </h2>
+            <p className="text-gray-600 mb-10 text-lg leading-relaxed">
+              We don't just write code; we architect dependable business systems. Explore our <Link href="/services/web-development" className="text-[#fd741e] font-semibold hover:underline">website development</Link> and <Link href="/services/CRM-Management-and-Reporting" className="text-[#fd741e] font-semibold hover:underline">CRM management</Link> teams or contact our Noida engineering desk to start scoping.
+            </p>
+            <Link
+              href="/contact-us"
+              className="inline-block px-8 py-4 bg-[#102a42] text-white hover:bg-[#fd741e] font-bold rounded-xl transition-all duration-300 shadow-[0_4px_14px_0_rgba(16,42,66,0.15)] hover:shadow-[0_6px_20px_rgba(253,116,30,0.25)] transform hover:-translate-y-1"
+            >
               Partner With Us
-            </button>
+            </Link>
           </motion.div>
 
           {/* Right Grid Content */}

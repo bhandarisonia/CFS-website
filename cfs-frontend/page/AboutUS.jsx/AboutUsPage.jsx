@@ -190,20 +190,20 @@ const AboutUsPage = () => {
             {/* Left: Purpose and Vision */}
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="lg:col-span-5 space-y-10">
               <div>
-                <h2 className="text-sm font-black text-orange-500 tracking-[0.2em] uppercase mb-4">Our Purpose</h2>
-                <h3 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-4">
+                <p className="text-sm font-black text-orange-500 tracking-[0.2em] uppercase mb-4">Our Purpose</p>
+                <h2 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-4">
                   Simplify business growth.
-                </h3>
+                </h2>
                 <p className="text-lg text-gray-500 font-light leading-relaxed">
                   By providing reliable, efficient, and innovative solutions that deliver directly measurable operational results.
                 </p>
               </div>
               <div className="w-full h-[1px] bg-gradient-to-r from-gray-200 to-transparent"></div>
               <div>
-                <h2 className="text-sm font-black text-sky-500 tracking-[0.2em] uppercase mb-4">Our Vision</h2>
-                <h3 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-4">
+                <p className="text-sm font-black text-sky-500 tracking-[0.2em] uppercase mb-4">Our Vision</p>
+                <h2 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-4">
                   Intelligent Ecosystems.
-                </h3>
+                </h2>
                 <p className="text-lg text-gray-500 font-light leading-relaxed">
                   To become a trusted partner for businesses by building systems powered entirely by technology, finance, and strategy.
                 </p>
@@ -223,7 +223,7 @@ const AboutUsPage = () => {
                         {value.icon}
                       </div>
                       <div>
-                        <h4 className="text-xl font-bold text-[#102A43] mb-2">{value.title}</h4>
+                        <h3 className="text-xl font-bold text-[#102A43] mb-2">{value.title}</h3>
                         <p className="text-gray-500 text-sm font-light leading-relaxed">{value.desc}</p>
                       </div>
                     </motion.div>
@@ -246,11 +246,11 @@ const AboutUsPage = () => {
           
           {/* Left Text content */}
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="lg:col-span-7">
-            <h2 className="text-sm font-black text-orange-500 tracking-[0.2em] uppercase mb-4">Leadership & Vision</h2>
-            <h3 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold mb-8 leading-tight">
+            <p className="text-sm font-black text-orange-500 tracking-[0.2em] uppercase mb-4">Leadership &amp; Vision</p>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold mb-8 leading-tight">
               Guided by Vision,<br />
               <span className="text-orange-500">Driven by Results.</span>
-            </h3>
+            </h2>
             <div className="space-y-6 text-lg text-gray-300 font-light leading-relaxed">
               <p>
                 <strong className="text-white font-bold text-xl">Ajaz Ahmad</strong> leads Crossover Fintech Support Pvt. Ltd. with a clear vision to build intelligent, scalable, and high-impact solutions for modern businesses.
@@ -275,7 +275,10 @@ const AboutUsPage = () => {
               {/* Actual Profile Image (Z-10) */}
               <img 
                 src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496510/cfs_assets/ceo-photo.png" 
-                alt="Ajaz Ahmad - CEO" 
+                alt="Ajaz Ahmad — Chief Executive Officer, Crossover Fintech Support Pvt. Ltd." 
+                width={600}
+                height={800}
+                loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 object-top relative z-10" 
               />
 
@@ -284,7 +287,7 @@ const AboutUsPage = () => {
 
               {/* Tag Overlay */}
               <div className="absolute bottom-8 left-8 right-8 z-20">
-                <h4 className="text-3xl font-black text-white mb-2">Ajaz Ahmad</h4>
+                <h3 className="text-3xl font-black text-white mb-2">Ajaz Ahmad</h3>
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-500 text-white rounded-full text-sm font-bold shadow-lg">
                   <span>Chief Executive Officer</span>
                 </div>

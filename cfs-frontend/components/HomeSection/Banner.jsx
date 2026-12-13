@@ -1,150 +1,270 @@
 "use client";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FaArrowRight } from "react-icons/fa6";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Zap } from "lucide-react";
+import {
+  Zap,
+  TrendingUp,
+  Headphones,
+  Cpu,
+  ArrowUpRight,
+} from "lucide-react";
+import { EASE_SMOOTH } from "@/components/Common/MotionPrimitives";
 
-import useMounted from "@/hooks/useMounted";
+const HERO_SCENES = [
+  {
+    id: "ecosystem",
+    tab: "Digital Core",
+    image: "/images/hero-ecosystem.jpg",
+    alt: "Crossover Fintech Support IT services and digital solutions ecosystem in Noida",
+    icon: Cpu,
+    title: "IT Services & Software Engineering",
+    desc: "Custom website development, application development, and digital solutions built for growing businesses.",
+    metric: "IT & Web",
+    metricLabel: "Noida Delivery",
+    href: "/technical-services",
+  },
+  {
+    id: "team",
+    tab: "Business Support",
+    image: "/images/hero-team-innovation.jpg",
+    alt: "Crossover Fintech Support business support and BPO operations team in Noida",
+    icon: Headphones,
+    title: "BPO & Customer Support",
+    desc: "Dedicated customer support outsourcing, telecalling, back-office operations, and CRM reporting.",
+    metric: "BPO Desk",
+    metricLabel: "Operations",
+    href: "/business-support",
+  },
+  {
+    id: "growth",
+    tab: "Financial Solutions",
+    image: "/images/hero-ecosystem.jpg",
+    alt: "Financial services and loan assistance in Noida by Crossover Fintech Support",
+    icon: TrendingUp,
+    title: "Financial & Loan Assistance",
+    desc: "Structured personal loan, business loan, property loan, and vehicle finance guidance with lending partners.",
+    metric: "Finance",
+    metricLabel: "Advisory",
+    href: "/financial-solutions",
+  },
+];
+
+const HERO_STATS = [
+  { value: "Finance", label: "Loan & Capital Assistance" },
+  { value: "IT & Web", label: "Software & Digital Growth" },
+  { value: "BPO", label: "Support & Back Office" },
+];
 
 export const BannerFinTech = () => {
-  const mounted = useMounted();
-  // --- ANIMATION VARIANTS ---
+  const [activeScene, setActiveScene] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const scene = HERO_SCENES[activeScene];
+  const SceneIcon = scene.icon;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2, // Time between each text element appearing
-        delayChildren: 0.6, // Start text after panels slide in
-      },
+      transition: { staggerChildren: 0.1, delayChildren: 0.05 },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -30 },
+    hidden: { opacity: 0, y: 18 },
     show: {
       opacity: 1,
-      x: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }, 
+      y: 0,
+      transition: { duration: 0.55, ease: EASE_SMOOTH },
     },
   };
 
-  if (!mounted) return <div className="w-full min-h-[600px] bg-[#102A43]" />;
-
   return (
-    <section className="relative w-full min-h-[600px] md:h-[85vh] overflow-hidden font-sans flex items-center bg-[#102A43]" suppressHydrationWarning>
-      
-      {/* 1. BACKGROUND IMAGE - Subtle scale on load */}
-      <motion.div
-        initial={{ scale: 1.15, opacity: 0.5 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-        className="absolute inset-0 w-full h-full"
-      >
-        <img
-          src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496899/cfs_assets/landingpage1.png"
-          alt="Crossover Fintech Support"
-          className="w-full h-full object-cover object-right md:object-[85%_center]"
-          onError={(e) => { e.target.src = '/landing page.webp'; }} // Fallback if Webpack cache miss
-        />
-        {/* Ambient shadow just to ensure nothing gets fully washed out */}
-        <div className="absolute inset-0 bg-black/10"></div>
-      </motion.div>
-
-      {/* 2. GEOMETRIC ARCHITECTURE (Matches brand's sharp styles) */}
-      <div className="absolute inset-0 w-full h-full z-10 pointer-events-none overflow-hidden">
-        
-        {/* Bold Orange Slash (Slides in first) */}
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={{ x: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} 
-          className="absolute top-0 left-0 h-[120%] w-[120%] md:w-[70%] lg:w-[65%] bg-orange-500 z-10 origin-top-left hidden md:block"
-          style={{ clipPath: "polygon(0 0, 100% 0, 85% 100%, 0% 100%)" }}
-        ></motion.div>
-
-        {/* Primary Deep Blue Polygon (Slides in slightly after) encapsulating text */}
-        <motion.div
-          initial={{ x: "-100%" }}
-          animate={{ x: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute top-0 left-0 h-[120%] w-[118%] md:w-[68%] lg:w-[62%] bg-[#102A43] z-20 origin-top-left shadow-[30px_0_50px_rgba(0,0,0,0.7)] border-r-4 border-white/5 hidden md:block"
-          style={{ clipPath: "polygon(0 0, 100% 0, 85% 100%, 0% 100%)" }}
-        ></motion.div>
-
-        {/* Mobile Overlay (Semi-transparent instead of solid black) */}
-        <div className="absolute inset-0 bg-[#102A43]/85 z-20 md:hidden" />
-
+    <section
+      className="relative w-full py-12 md:py-16 lg:py-20 overflow-hidden font-sans flex items-center bg-gradient-to-br from-[#071422] via-[#0d2238] to-[#09192b] text-left"
+      suppressHydrationWarning
+    >
+      {/* Subtle Atmospheric Backdrop */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" suppressHydrationWarning>
+        <div className="absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-[#FD741E]/12 blur-[130px]" />
+        <div className="absolute -bottom-28 right-0 w-[460px] h-[460px] rounded-full bg-sky-500/10 blur-[140px]" />
       </div>
 
-      {/* 3. HERO CONTENT */}
-      <div className="relative w-full z-30 container mx-auto px-6 md:px-10 lg:px-8 text-white">
+      {/* Main Content Grid */}
+      <div className="relative z-20 max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* LEFT COLUMN */}
         <motion.div
-          className="max-w-full md:max-w-lg lg:max-w-xl"
+          className="lg:col-span-6 flex flex-col items-start text-left"
           variants={containerVariants}
           initial="hidden"
           animate="show"
         >
-          {/* Badge */}
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-3 px-5 py-2 mb-8"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 rounded-full bg-white/[0.06] border border-white/15"
           >
-            {/* Geometric animated square indicator */}
-            <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500/20 border border-orange-500/50 rotate-45">
-               <div className="w-2 h-2 bg-orange-500 rounded-sm animate-ping absolute"></div>
-               <div className="w-2 h-2 bg-orange-500 rounded-sm"></div>
-            </div>
-            <span className="text-xs md:text-sm font-black tracking-[0.1em] text-orange-400 uppercase pt-1 border-b-2 border-orange-500/30 pb-1">
-              Global Leaders in Digital Innovation
+            <span className="w-2 h-2 rounded-full bg-[#FD741E]" />
+            <span className="text-[11px] font-bold tracking-[0.12em] text-orange-300 uppercase">
+              Crossover Fintech Support · Noida
             </span>
           </motion.div>
 
-          {/* Headline */}
           <motion.h1
             variants={itemVariants}
-            className="text-3xl sm:text-[40px] md:text-[50px] lg:text-[48px] xl:text-[56px] font-black text-start leading-[1.2] md:leading-[1.1] mb-5 tracking-tight"
+            className="text-3xl sm:text-5xl xl:text-[50px] font-black text-white leading-[1.14] tracking-tight mb-5"
           >
-            <span className="text-white block md:inline">Architecting Next-Gen </span>
-            <br className="hidden md:block"/>
-            <span className="text-orange-500">
-              Digital Ecosystems.
+            Financial Solutions,{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FD741E] to-amber-300">
+              IT Services &amp; Business Support
             </span>
           </motion.h1>
 
-          {/* Paragraph */}
           <motion.p
             variants={itemVariants}
-            className="text-xs sm:text-base md:text-base lg:text-lg text-gray-300 font-light leading-relaxed mb-8 w-[95%] md:max-w-[450px] lg:max-w-[550px] text-start border-l-4 border-orange-500/50 pl-5"
+            className="text-sm sm:text-base lg:text-lg text-slate-300 font-normal leading-relaxed mb-7 max-w-xl border-l-4 border-[#FD741E]/80 pl-4 sm:pl-5"
           >
-            We provide custom software engineering, scalable cloud infrastructure, and enterprise-grade digital systems designed to accelerate your technical growth.
+            Trusted partner for financial services in Noida alongside custom website development, digital marketing, and structured BPO operations for modern businesses.
           </motion.p>
 
-          {/* Action Buttons */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-5"
+            className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8 w-full sm:w-auto"
           >
-            <Link 
-              href="/services" 
-              className="group relative overflow-hidden flex items-center justify-center bg-orange-500 text-white font-black text-base md:text-lg px-8 py-4 rounded-xl shadow-[0_10px_30px_rgba(255,107,0,0.3)] transition-all duration-300 hover:-translate-y-1 active:scale-95 border-b-4 border-orange-700 hover:border-orange-600"
+            <Link
+              href="/services"
+              className="group flex-1 sm:flex-initial min-w-[175px] flex items-center justify-center bg-[#FD741E] hover:bg-[#e66316] text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-[0_10px_28px_rgba(253,116,30,0.3)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             >
-              <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-              <span className="relative z-10 flex items-center">
-                 Explore Services
-                 <FaArrowRight className="ml-3 group-hover:translate-x-1 transition-transform" />
+              <span className="flex items-center gap-2.5">
+                Explore Services
+                <FaArrowRight className="group-hover:translate-x-1 transition-transform duration-200" />
               </span>
             </Link>
-            
-            <Link 
-              href="/contact-us" 
-              className="flex items-center justify-center bg-[#0a1a2a] border border-white/10 text-white font-bold text-base md:text-lg px-8 py-4 rounded-xl hover:bg-white hover:text-[#102A43] transition-all duration-300 active:scale-95 shadow-lg group"
+
+            <Link
+              href="/contact-us"
+              className="flex-1 sm:flex-initial min-w-[175px] flex items-center justify-center bg-white/[0.06] border border-white/20 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl hover:bg-white hover:text-[#102A43] transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group"
             >
-              <Zap className="mr-3 w-5 h-5 text-orange-500 group-hover:text-[#102A43] transition-colors" />
+              <Zap className="mr-2 w-4 h-4 sm:w-5 sm:h-5 text-[#FD741E] group-hover:text-[#102A43] transition-colors" />
               Get Consultation
             </Link>
           </motion.div>
+
+          <motion.div
+            variants={itemVariants}
+            className="w-full max-w-lg pt-5 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-6"
+          >
+            {HERO_STATS.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
+                <span className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  {stat.value}
+                </span>
+                <span className="text-[11px] sm:text-xs text-slate-400 font-medium">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
+
+        {/* RIGHT COLUMN: CLEAN SHOWCASE CARD */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.15, ease: EASE_SMOOTH }}
+          className="lg:col-span-6 w-full max-w-[540px] mx-auto lg:ml-auto"
+        >
+          <div className="rounded-3xl bg-[#0b1d30] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+            {/* Visual Frame */}
+            <div className="relative h-[230px] sm:h-[280px] lg:h-[300px] overflow-hidden bg-[#071422]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={scene.id}
+                  src={scene.image}
+                  alt={scene.alt}
+                  width={1200}
+                  height={800}
+                  fetchPriority="high"
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: EASE_SMOOTH }}
+                  className="w-full h-full object-cover object-center"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1d30] via-transparent to-transparent pointer-events-none" />
+            </div>
+
+            {/* Clean Switcher & Caption */}
+            <div className="p-5 space-y-4">
+              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+                {HERO_SCENES.map((item, idx) => {
+                  const isActive = idx === activeScene;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveScene(idx)}
+                      className={`relative flex-1 py-2 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        isActive ? "text-white" : "text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="heroScenePill"
+                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          className="absolute inset-0 rounded-lg bg-[#FD741E]"
+                        />
+                      )}
+                      <span className="relative z-10 truncate block">{item.tab}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={scene.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+                  className="flex items-center justify-between gap-4"
+                >
+                  <div className="space-y-1 flex-1 min-w-0">
+                    <div className="flex items-center gap-2 text-orange-400 text-xs font-bold">
+                      <SceneIcon className="w-4 h-4 shrink-0" />
+                      <span className="truncate">{scene.title}</span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">
+                      {scene.desc}
+                    </p>
+                    <Link
+                      href={scene.href}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#FD741E] hover:text-orange-300 pt-0.5 group"
+                    >
+                      <span>Explore Solution</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </Link>
+                  </div>
+
+                  <div className="shrink-0 text-right bg-white/[0.04] border border-white/10 rounded-2xl px-3.5 py-2.5">
+                    <div className="text-lg font-black text-white">{scene.metric}</div>
+                    <div className="text-[10px] font-medium text-slate-400 whitespace-nowrap">
+                      {scene.metricLabel}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

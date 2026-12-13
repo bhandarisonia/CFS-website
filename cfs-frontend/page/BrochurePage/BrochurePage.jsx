@@ -11,17 +11,17 @@ import {
 const BrochurePage = () => {
 
   const highlights = [
-    { title: "Business Process Outsourcing", icon: <Users className="w-8 h-8 text-blue-500" />, desc: "Scalable customer support, back-office operations, and data management." },
-    { title: "Finance & Accounting", icon: <BarChart className="w-8 h-8 text-green-500" />, desc: "Expert payroll processing, bank reconciliation, and GST billing support." },
-    { title: "IT-Enabled Services", icon: <Cpu className="w-8 h-8 text-purple-500" />, desc: "Modern CRM management, L1/L2 technical support, and cloud solutions." },
-    { title: "Web & Digital Growth", icon: <Globe className="w-8 h-8 text-orange-500" />, desc: "Premium website development, UI/UX design, and result-driven SEO." }
+    { title: "Business Process Outsourcing", href: "/business-support", icon: <Users className="w-8 h-8 text-blue-500" />, desc: "Customer support, telecalling, back-office operations, and CRM management in Noida." },
+    { title: "Financial & Loan Advisory", href: "/financial-solutions", icon: <BarChart className="w-8 h-8 text-green-500" />, desc: "Guided facilitation across personal, business, home, property, and vehicle loans." },
+    { title: "IT & Software Engineering", href: "/services/application-development", icon: <Cpu className="w-8 h-8 text-purple-500" />, desc: "Custom business software, CRM workflows, APIs, and technical support." },
+    { title: "Web Design, SEO & Growth", href: "/services/web-development", icon: <Globe className="w-8 h-8 text-orange-500" />, desc: "Responsive website development, website maintenance, Google Ads, and SEO services." }
   ];
 
   const specializedSolutions = [
-    { title: "Bulk Hiring Services", icon: <Rocket className="w-6 h-6 text-white" /> },
-    { title: "Game Development", icon: <Zap className="w-6 h-6 text-white" /> },
-    { title: "Custom Software", icon: <Cpu className="w-6 h-6 text-white" /> },
-    { title: "Domestic/Intl Travel", icon: <Globe className="w-6 h-6 text-white" /> }
+    { title: "Bulk Hiring Services", href: "/services/bulk-hiring-services", icon: <Rocket className="w-6 h-6 text-white" /> },
+    { title: "Game Development", href: "/services/game-development", icon: <Zap className="w-6 h-6 text-white" /> },
+    { title: "Custom Software", href: "/services/application-development", icon: <Cpu className="w-6 h-6 text-white" /> },
+    { title: "Digital Marketing & SEO", href: "/services/digital-marketing", icon: <Globe className="w-6 h-6 text-white" /> }
   ];
 
   const fadeUp = {
@@ -90,7 +90,7 @@ const BrochurePage = () => {
                 <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-[32px] overflow-hidden shadow-2xl border border-white/10 flex items-center justify-center aspect-[4/5]">
                   <div className="text-center p-12">
                      <FileDown className="w-32 h-32 text-orange-500 mx-auto mb-6 opacity-50" />
-                     <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">Crossover Fintech Support</h3>
+                     <p className="text-2xl font-bold text-white mb-2 tracking-tight">Crossover Fintech Support</p>
                      <p className="text-slate-400 text-sm uppercase tracking-widest font-black">Official Portfolio 2026</p>
                   </div>
                 </div>
@@ -106,8 +106,8 @@ const BrochurePage = () => {
       <section className="py-24 px-6 md:px-12 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-sm font-black text-orange-500 tracking-[0.3em] uppercase mb-4">What's Inside</h2>
-            <h3 className="text-4xl md:text-5xl text-[#102A43] font-black tracking-tight">Key Service Verticals</h3>
+            <p className="text-sm font-black text-orange-500 tracking-[0.3em] uppercase mb-4">What's Inside</p>
+            <h2 className="text-4xl md:text-5xl text-[#102A43] font-black tracking-tight">Key Service Verticals</h2>
           </div>
 
           <motion.div 
@@ -121,13 +121,16 @@ const BrochurePage = () => {
               <motion.div 
                 key={idx} 
                 variants={fadeUp}
-                className="p-8 bg-slate-50 border border-slate-100 rounded-[30px] hover:bg-white hover:shadow-2xl hover:shadow-slate-200 transition-all duration-500 group"
+                className="p-8 bg-slate-50 border border-slate-100 rounded-[30px] hover:bg-white hover:shadow-2xl hover:shadow-slate-200 transition-all duration-500 group flex flex-col"
               >
                 <div className="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   {item.icon}
                 </div>
-                <h4 className="text-xl font-extrabold text-[#102A43] mb-4 leading-tight">{item.title}</h4>
-                <p className="text-slate-500 font-light leading-relaxed">{item.desc}</p>
+                <h3 className="text-xl font-extrabold text-[#102A43] mb-4 leading-tight">{item.title}</h3>
+                <p className="text-slate-500 font-light leading-relaxed mb-4 flex-grow">{item.desc}</p>
+                <Link href={item.href} className="text-xs font-bold text-orange-600 hover:underline uppercase tracking-wider">
+                  Explore Service →
+                </Link>
               </motion.div>
             ))}
           </motion.div>
@@ -150,12 +153,12 @@ const BrochurePage = () => {
                
                <div className="grid sm:grid-cols-2 gap-4">
                   {specializedSolutions.map((sol, idx) => (
-                    <div key={idx} className="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-slate-200 group hover:border-orange-500/30 transition-colors">
+                    <Link key={idx} href={sol.href} className="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-slate-200 group hover:border-orange-500/30 transition-colors">
                        <div className="w-10 h-10 bg-[#102A43] rounded-xl flex items-center justify-center group-hover:bg-orange-500 transition-colors">
                           {sol.icon}
                        </div>
                        <span className="font-bold text-[#102A43]">{sol.title}</span>
-                    </div>
+                    </Link>
                   ))}
                </div>
             </motion.div>
@@ -172,10 +175,10 @@ const BrochurePage = () => {
                <h3 className="text-3xl font-bold mb-6">Why Download?</h3>
                <ul className="space-y-6">
                   {[
-                    "Detailed Service Level Agreements (SLAs)",
-                    "Case Studies & Client Success Metrics",
-                    "Pricing Models & Partnership Plans",
-                    "Technical Stack & Security Compliance"
+                    "Overview of Service Level Standards & Workflows",
+                    "Engagement Models & Advisory Capabilities",
+                    "Website, Software & CRM Delivery Scope",
+                    "Operational Governance & Security Practices"
                   ].map((text, i) => (
                     <li key={i} className="flex gap-4">
                        <CheckCircle2 className="w-6 h-6 text-orange-400 flex-shrink-0" />
@@ -195,7 +198,7 @@ const BrochurePage = () => {
              </div>
              <h2 className="text-4xl md:text-5xl font-black text-[#102A43] mb-6">Get Your Copy Today</h2>
              <p className="text-xl text-slate-500 font-light mb-12">
-                Join 50+ partners who have transformed their operations with Crossover Fintech Support. Get the full brochure in one click.
+                Review Crossover Fintech Support's combined finance, IT engineering, digital marketing, and BPO capabilities in one concise PDF.
              </p>
              <a 
                href="/assets/docs/CFS-Brochure.pdf" 

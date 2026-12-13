@@ -6,28 +6,28 @@ import { motion } from "framer-motion";
 const WhyChooseUs = () => {
   const points = [
     {
-      title: "Fast Processing",
-      desc: "No long waiting periods. We process your loan rapidly.",
+      title: "Structured File Prep",
+      desc: "Organized KYC, income, and proforma paperwork before submission to lenders.",
       icon: <Timer className="w-8 h-8" />,
     },
     {
-      title: "Best Interest Rates",
-      desc: "Stay ahead with highly competitive industry pricing.",
+      title: "Partner Lender Comparison",
+      desc: "Compare auto loan interest rates, LTV rules, and tenure terms across banks.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
     {
-      title: "Easy Approval",
-      desc: "Optimized criteria for higher chances of loan approval.",
+      title: "Profile-Matched Routing",
+      desc: "We help match salaried, self-employed, and fleet buyers with suitable lenders.",
       icon: <ThumbsUp className="w-8 h-8" />,
     },
     {
-      title: "Trusted Service",
-      desc: "Countless thousands of happy customers rely on us.",
+      title: "Transparent Advisory",
+      desc: "Clear explanation of down payments, processing fees, and hypothecation steps.",
       icon: <ShieldCheck className="w-8 h-8" />,
     },
     {
-      title: "Expert Assistance",
-      desc: "Unmatched professional support at every single step.",
+      title: "Dedicated Noida Team",
+      desc: "Hands-on coordination between applicant, dealership, and partner lender.",
       icon: <Headset className="w-8 h-8" />,
     },
   ];

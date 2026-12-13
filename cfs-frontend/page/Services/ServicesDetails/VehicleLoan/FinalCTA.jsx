@@ -8,7 +8,7 @@ const FinalCTA = () => {
   return (
     <section className="relative py-24 bg-[#0F2A44] overflow-hidden">
       {/* Glowing Backdrop */}
-      <div className="absolute inset-0 bg-[url('/texture-pattern.png')] opacity-5"></div>
+      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-full bg-blue-500/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
       
       <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
@@ -23,12 +23,12 @@ const FinalCTA = () => {
           </div>
           
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Ready to drive your <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">dream vehicle?</span>
+            Planning a Car Loan <br className="hidden md:block" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600">in Noida?</span>
           </h2>
           
           <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-            Apply today and get your vehicle loan approved quickly with absolute zero hassle.
+            Contact our Noida advisory desk to compare bank &amp; NBFC offers and organize your vehicle loan documents.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">

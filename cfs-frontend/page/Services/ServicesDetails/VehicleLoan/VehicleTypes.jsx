@@ -1,14 +1,15 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Car, Bike, Truck, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 const VehicleTypes = () => {
   const types = [
-    { title: "Car Loan", desc: "For new & used compact cars, sedans, and SUVs.", icon: <Car className="w-10 h-10" />, color: "from-blue-400 to-blue-600" },
-    { title: "Two-Wheeler Loan", desc: "For premium bikes, scooters, and everyday rides.", icon: <Bike className="w-10 h-10" />, color: "from-red-400 to-red-600" },
-    { title: "Commercial Vehicle Loan", desc: "For heavy trucks, tempo travelers, and delivery vans.", icon: <Truck className="w-10 h-10" />, color: "from-orange-400 to-orange-600" },
-    { title: "Electric Vehicle Loan", desc: "For modern EV cars & bikes prioritizing sustainability.", icon: <Zap className="w-10 h-10" />, color: "from-green-400 to-green-600" },
+    { title: "New Car Loan", desc: "Financing options for hatchbacks, sedans, and SUVs via partner lenders.", icon: <Car className="w-10 h-10" />, color: "from-blue-400 to-blue-600", href: "/contact-us" },
+    { title: "Used Car Loan in Noida", desc: "Structured pre-owned car loan facilitation with valuation and RC guidance.", icon: <Bike className="w-10 h-10" />, color: "from-red-400 to-red-600", href: "/services/used-car-loan" },
+    { title: "Commercial Vehicle Loan", desc: "Financing options for fleet vehicles, delivery vans, and light commercial transport.", icon: <Truck className="w-10 h-10" />, color: "from-orange-400 to-orange-600", href: "/contact-us" },
+    { title: "Electric Vehicle Loan", desc: "Auto financing assistance for EV passenger cars and two-wheelers.", icon: <Zap className="w-10 h-10" />, color: "from-green-400 to-green-600", href: "/contact-us" },
   ];
 
   return (
@@ -47,6 +48,9 @@ const VehicleTypes = () => {
               <p className="text-gray-500 text-sm">
                 {type.desc}
               </p>
+              <Link href={type.href} className="text-xs font-bold text-blue-600 hover:underline mt-1">
+                Learn more →
+              </Link>
             </motion.div>
           ))}
         </div>

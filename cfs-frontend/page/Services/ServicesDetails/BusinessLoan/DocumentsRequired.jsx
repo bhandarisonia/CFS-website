@@ -41,7 +41,7 @@ const DocumentsRequired = () => {
             Required <span className="text-orange-600">Documents</span>
           </h2>
           <p className="text-gray-500 max-w-2xl mx-auto mb-16 text-lg">
-            Ensure an instantaneous disbursement by keeping these 5 critical business documents ready.
+            Keeping these core KYC, entity registration, GST, and banking records ready helps streamline lender assessment.
           </p>
         </motion.div>
 

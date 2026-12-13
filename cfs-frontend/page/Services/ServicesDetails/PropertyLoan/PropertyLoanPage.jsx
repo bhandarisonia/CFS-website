@@ -8,9 +8,11 @@ import EligibilitySection from './EligibilitySection'
 import DocumentsRequired from './DocumentsRequired'
 import WhyChooseUs from './WhyChooseUs'
 import UseCases from './UseCases'
+import FaqSection from '@/components/Common/FaqSection'
+import LoanInternalLinks from '@/components/Finance/LoanInternalLinks'
 import FinalCTA from './FinalCTA'
 
-const PropertyLoanPage = () => {
+const PropertyLoanPage = ({ faqs = [] }) => {
   return (
     <div className="bg-white">
         <PropertyBanner/>
@@ -27,6 +29,12 @@ const PropertyLoanPage = () => {
         <DocumentsRequired />
         <WhyChooseUs />
         <UseCases />
+        <FaqSection
+          title="Loan Against Property in Noida — Frequently Asked Questions"
+          subtitle="Learn about property valuation, collateral documentation, and partner lender eligibility."
+          faqs={faqs}
+        />
+        <LoanInternalLinks currentPath="/services/property-loan" />
         <FinalCTA />
     </div>
   ) 

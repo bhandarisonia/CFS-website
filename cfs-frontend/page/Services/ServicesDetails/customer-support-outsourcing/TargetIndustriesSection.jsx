@@ -25,29 +25,29 @@ const TargetIndustriesSection = () => {
       icon: <Landmark size={32} className="text-[#094a84]" />,
       title: "FinTech & Banking",
       description:
-        "Secure, compliant support for KYC, fraud disputes, and account inquiries.",
-      metric: "Reduced dispute resolution time by 45%",
+        "Structured support for KYC assistance, document follow-up, and account query routing.",
+      metric: "SLA-tracked dispute & ticket handling",
     },
     {
       icon: <ShoppingCart size={32} className="text-[#fd741e]" />,
       title: "E-Commerce & Retail",
       description:
-        "Handling order tracking, refunds, and seasonal volume spikes with ease.",
-      metric: "Boosted seasonal CSAT to 98%",
+        "Managing order status checks, return requests, and peak-season enquiry queues cleanly.",
+      metric: "Omnichannel order & refund support",
     },
     {
       icon: <CloudCog size={32} className="text-[#094a84]" />,
       title: "SaaS & Tech Startups",
       description:
-        "L1/L2 technical support, onboarding assistance, and bug ticketing.",
-      metric: "Lowered churn rate by 18%",
+        "L1/L2 technical helpdesk, user onboarding guidance, and reproducible bug ticketing.",
+      metric: "Tiered ticket triage & escalations",
     },
     {
       icon: <HeartPulse size={32} className="text-[#fd741e]" />,
-      title: "Healthcare & Telemed",
+      title: "Healthcare & Services",
       description:
-        "Patient scheduling, billing inquiries, and sensitive data handling.",
-      metric: "100% HIPAA compliance maintained",
+        "Appointment scheduling, billing queries, and confidentiality-led front-desk care.",
+      metric: "NDA-backed scheduling workflows",
     },
   ];
 

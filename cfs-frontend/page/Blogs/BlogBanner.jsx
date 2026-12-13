@@ -40,7 +40,10 @@ const BlogBanner = ({ activeCategory, setActiveCategory }) => {
       >
         <img
           src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1771850656/gradient-dark-blue-futuristic-digital-grid-background_i7qqbh.jpg"
-          alt="Background"
+          alt="Crossover Fintech Support finance, technology and BPO insights blog"
+          width={1200}
+          height={500}
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to from-zinc-950 via-transparent to-zinc-950/50" />

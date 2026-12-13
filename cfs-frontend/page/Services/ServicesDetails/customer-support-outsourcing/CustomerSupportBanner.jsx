@@ -7,9 +7,10 @@ import {
   Building2,
   CheckCircle2,
   Headset,
-  Star,
+  ShieldCheck,
   Clock,
 } from "lucide-react";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 const CustomerSupportBanner = () => {
   const fadeInUp = {
@@ -31,15 +32,15 @@ const CustomerSupportBanner = () => {
 
   const floatingStats = [
     {
-      icon: <Star size={18} className="text-[#102a43]" />,
-      title: "Avg. CSAT",
-      value: "98%+",
+      icon: <ShieldCheck size={18} className="text-[#102a43]" />,
+      title: "Workflow Mode",
+      value: "SLA-Led",
       delay: 0.4,
     },
     {
       icon: <Clock size={18} className="text-[#fd741e]" />,
-      title: "Response",
-      value: "< 3 Min",
+      title: "Channels",
+      value: "Omnichannel",
       delay: 0.6,
     },
   ];
@@ -50,7 +51,10 @@ const CustomerSupportBanner = () => {
       <div className="absolute inset-0 z-0 opacity-[0.12] grayscale group-hover:grayscale-0 transition-all duration-1000">
         <img 
           src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496687/cfs_assets/customer_support_hero_bg_1774873725970.jpg" 
-          alt="Operations Center" 
+          alt="Customer Support Services and BPO Operations Center in Noida" 
+          width={1200}
+          height={800}
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#fafafa] via-transparent to-[#fafafa]"></div>
@@ -69,13 +73,21 @@ const CustomerSupportBanner = () => {
             variants={staggerContainer}
             className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "BPO Services", path: "/business-support" },
+                { name: "Customer Support Services", path: "/services/customer-support-outsourcing" },
+              ]}
+              className="mb-5"
+            />
             <motion.div
               variants={fadeInUp}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#fd741e] animate-pulse"></span>
               <span className="text-[#102a43] font-bold text-[10px] md:text-xs uppercase tracking-widest">
-                B2B Support Solutions
+                BPO &amp; Customer Support Services
               </span>
             </motion.div>
 
@@ -83,9 +95,9 @@ const CustomerSupportBanner = () => {
               variants={fadeInUp}
               className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-[#102a43] leading-[1.1] tracking-tight mb-5"
             >
-              Scale Your Support, <br />
+              Customer Support Services{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">
-                Not Your Overhead.
+                in Noida &amp; BPO Desk
               </span>
             </motion.h1>
 
@@ -97,8 +109,7 @@ const CustomerSupportBanner = () => {
               <span className="font-semibold text-gray-800">
                 Crossover Fintech Support
               </span>{" "}
-              to deliver world-class CX. From 24/7 technical helpdesks to
-              omnichannel query resolution, we handle your customers with care.
+              for structured inbound voice, email ticketing, live chat, and <Link href="/services/Backend-and-Administrative-Support" className="text-[#fd741e] font-semibold hover:underline">back-office support workflows</Link> tailored around your SOPs.
             </motion.p>
 
             <motion.div
@@ -118,7 +129,7 @@ const CustomerSupportBanner = () => {
               className="flex flex-wrap justify-center lg:justify-start items-center gap-4 text-sm font-semibold text-gray-500"
             >
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 size={16} className="text-green-500" /> 24/7/365
+                <CheckCircle2 size={16} className="text-green-500" /> Dedicated Shift
                 Coverage
               </div>
               <div className="flex items-center gap-1.5">
@@ -138,37 +149,36 @@ const CustomerSupportBanner = () => {
             >
               <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
                 <div>
-                  <h4 className="font-bold text-[#102a43] text-sm">
-                    Live CX Metrics
-                  </h4>
+                  <h2 className="font-bold text-[#102a43] text-sm">
+                    Support Desk Tracking
+                  </h2>
                   <p className="text-[10px] text-gray-400">
-                    Project: Global Tech Support
+                    Illustrative SLA Reporting Framework
                   </p>
                 </div>
-                <div className="bg-green-50 text-green-600 px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
-                  Online
+                <div className="bg-blue-50 text-[#094a84] px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
+                  Sample View
                 </div>
               </div>
 
               <div className="space-y-4">
                 {[
                   {
-                    label: "Tickets Resolved",
-                    count: "1,248",
-                    progress: "w-[95%]",
+                    label: "Ticket Queue Tracking",
+                    count: "Daily SLAs",
+                    progress: "w-[85%]",
                   },
                   {
-                    label: "First Contact Resolution",
-                    count: "88%",
-                    progress: "w-[88%]",
+                    label: "First-Contact Resolution Focus",
+                    count: "SOP-Guided",
+                    progress: "w-[82%]",
                   },
                   {
-                    label: "Average Handle Time",
-                    count: "4m 12s",
-                    progress: "w-[65%]",
+                    label: "Escalation Routing",
+                    count: "Structured",
+                    progress: "w-[78%]",
                   },
-                  { label: "CSAT Score", count: "9.8/10", progress: "w-[98%]" },
+                  { label: "QA Call & Chat Audits", count: "Weekly Review", progress: "w-[90%]" },
                 ].map((metric, item) => (
                   <motion.div
                     key={item}

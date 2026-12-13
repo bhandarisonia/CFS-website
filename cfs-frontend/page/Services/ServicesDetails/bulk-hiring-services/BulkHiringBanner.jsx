@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import {
   Users,
   ArrowRight,
@@ -30,18 +31,18 @@ const BulkHiringBanner = () => {
     },
   };
 
-  // Floating Stats Data for HR Theme
+  // Floating Highlights for HR Theme
   const floatingStats = [
     {
       icon: <Users size={20} className="text-[#094a84]" />,
-      title: "Active Database",
-      value: "50,000+",
+      title: "Sourcing Model",
+      value: "Multi-Channel",
       delay: 0.5,
     },
     {
       icon: <Briefcase size={20} className="text-[#fd741e]" />,
-      title: "Placement Rate",
-      value: "94%",
+      title: "Screening",
+      value: "Structured",
       delay: 0.7,
     },
   ];
@@ -61,6 +62,14 @@ const BulkHiringBanner = () => {
             variants={staggerContainer}
             className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "BPO Services", path: "/business-support" },
+                { name: "Bulk Hiring Services", path: "/services/bulk-hiring-services" },
+              ]}
+              className="mb-6"
+            />
             {/* Badge */}
             <motion.div
               variants={fadeInUp}
@@ -68,7 +77,7 @@ const BulkHiringBanner = () => {
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[#fd741e] animate-pulse"></span>
               <span className="text-[#094a84] font-bold text-xs uppercase tracking-widest">
-                B2B Consultancy Services
+                Volume Recruitment Support
               </span>
             </motion.div>
 
@@ -77,9 +86,9 @@ const BulkHiringBanner = () => {
               variants={fadeInUp}
               className="text-5xl md:text-6xl lg:text-[4rem] font-black text-[#094a84] leading-[1.1] tracking-tight mb-6"
             >
-              Scale Your Workforce, <br />
+              Bulk Hiring Services <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">
-                Not Your Workload.
+                in Noida &amp; Delhi NCR
               </span>
             </motion.h1>
 
@@ -92,9 +101,7 @@ const BulkHiringBanner = () => {
               <span className="font-semibold text-gray-800">
                 Crossover Fintech Support
               </span>{" "}
-              to fulfill large-scale recruitment needs rapidly. From aggressive
-              sourcing to seamless onboarding, we handle the volume so you can
-              focus on core growth.
+              for structured sourcing, primary telephone screening, and interview scheduling across <Link href="/services/customer-support-outsourcing" className="text-[#fd741e] font-semibold hover:underline">BPO</Link>, sales, and operations roles.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -139,47 +146,47 @@ const BulkHiringBanner = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="relative w-full max-w-md bg-white rounded-[2rem] shadow-[0_20px_50px_rgba(9,74,132,0.08)] border border-gray-100 p-8 z-10"
             >
-              {/* Header of Fake UI */}
+              {/* Header */}
               <div className="flex justify-between items-center mb-8 pb-4 border-b border-gray-100">
                 <div>
-                  <h4 className="font-bold text-[#094a84]">
-                    Mass Hiring Pipeline
-                  </h4>
+                  <h2 className="font-bold text-[#094a84]">
+                    Recruitment Workflow Stages
+                  </h2>
                   <p className="text-xs text-gray-400">
-                    Project: IT Support Mega Drive
+                    Illustrative Funnel Overview
                   </p>
                 </div>
                 <div className="bg-orange-50 text-[#fd741e] px-3 py-1 rounded-full text-xs font-bold">
-                  Active
+                  Sample View
                 </div>
               </div>
 
-              {/* Fake Pipeline Stages */}
+              {/* Funnel Stages */}
               <div className="space-y-6">
                 {[
                   {
-                    label: "Candidates Sourced",
-                    count: "1,250",
+                    label: "1. Multi-Channel Sourcing",
+                    count: "Role Intake",
                     color: "bg-blue-100",
-                    progress: "w-[100%]",
+                    progress: "w-[95%]",
                   },
                   {
-                    label: "Screening Passed",
-                    count: "480",
+                    label: "2. Telephone & Aptitude Screen",
+                    count: "Shortlisting",
                     color: "bg-orange-100",
-                    progress: "w-[60%]",
+                    progress: "w-[78%]",
                   },
                   {
-                    label: "Interviews Scheduled",
-                    count: "215",
+                    label: "3. Interview Coordination",
+                    count: "Scheduling",
                     color: "bg-green-100",
-                    progress: "w-[35%]",
+                    progress: "w-[62%]",
                   },
                   {
-                    label: "Offers Rolled Out",
-                    count: "85",
+                    label: "4. Joining & Onboarding Follow-up",
+                    count: "Tracking",
                     color: "bg-[#094a84]",
-                    progress: "w-[15%]",
+                    progress: "w-[48%]",
                   },
                 ].map((stage, item) => (
                   <motion.div

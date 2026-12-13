@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import {
   Database,
   FileCheck2,
@@ -31,14 +32,14 @@ const BackendSupportBanner = () => {
   const floatingStats = [
     {
       icon: <FileCheck2 size={18} className="text-[#094a84]" />,
-      title: "Accuracy Rate",
-      value: "99.9%",
+      title: "Quality Model",
+      value: "Maker-Checker",
       delay: 0.4,
     },
     {
       icon: <ShieldCheck size={18} className="text-[#fd741e]" />,
-      title: "Data Security",
-      value: "100%",
+      title: "Data Policy",
+      value: "NDA-Backed",
       delay: 0.6,
     },
   ];
@@ -58,13 +59,21 @@ const BackendSupportBanner = () => {
             variants={staggerContainer}
             className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "BPO Services", path: "/business-support" },
+                { name: "Back Office Support", path: "/services/Backend-and-Administrative-Support" },
+              ]}
+              className="mb-5"
+            />
             <motion.div
               variants={fadeInUp}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#094a84] animate-pulse"></span>
               <span className="text-[#094a84] font-bold text-[10px] md:text-xs uppercase tracking-widest">
-                Back-Office & Operations
+                Back Office Support Services
               </span>
             </motion.div>
 
@@ -72,9 +81,9 @@ const BackendSupportBanner = () => {
               variants={fadeInUp}
               className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-[#094a84] leading-[1.1] tracking-tight mb-5"
             >
-              Flawless Processing, <br />
+              Back Office Support <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">
-                Zero Operational Drag.
+                Services in Noida
               </span>
             </motion.h1>
 
@@ -82,10 +91,7 @@ const BackendSupportBanner = () => {
               variants={fadeInUp}
               className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-xl"
             >
-              Offload your heavy administrative tasks, data entry, and PMIS
-              processing to our secure back-office team. We guarantee speed,
-              absolute precision, and compliance so your internal team can focus
-              on growth.
+              Delegate repetitive data entry, KYC file checks, MIS reporting, and PMIS workflows to our Noida BPO team—pairing neatly with our <Link href="/services/CRM-Management-and-Reporting" className="text-[#fd741e] font-semibold hover:underline">CRM Management</Link> desk.
             </motion.p>
 
             <motion.div
@@ -129,40 +135,39 @@ const BackendSupportBanner = () => {
             >
               <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
                 <div>
-                  <h4 className="font-bold text-[#094a84] text-sm">
-                    Processing Metrics
-                  </h4>
+                  <h2 className="font-bold text-[#094a84] text-sm">
+                    Back-Office Workflow View
+                  </h2>
                   <p className="text-[10px] text-gray-400">
-                    Project: Enterprise Data Mgmt
+                    Illustrative SOP &amp; MIS Tracking Framework
                   </p>
                 </div>
                 <div className="bg-blue-50 text-[#094a84] px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#094a84] animate-pulse"></span>
-                  Secure Sync
+                  Sample View
                 </div>
               </div>
 
               <div className="space-y-4">
                 {[
                   {
-                    label: "Daily Records Processed",
-                    count: "24,580",
-                    progress: "w-[100%]",
+                    label: "Data Entry & Digitization",
+                    count: "Daily Batches",
+                    progress: "w-[90%]",
                   },
                   {
-                    label: "Quality Accuracy",
-                    count: "99.9%",
-                    progress: "w-[99%]",
+                    label: "Maker-Checker QA",
+                    count: "Dual Review",
+                    progress: "w-[92%]",
                   },
                   {
-                    label: "PMIS Workflows Completed",
-                    count: "1,420",
+                    label: "MIS & PMIS Reporting",
+                    count: "Scheduled",
                     progress: "w-[85%]",
                   },
                   {
-                    label: "Avg. Turnaround Time (SLA)",
-                    count: "< 2 Hrs",
-                    progress: "w-[15%]",
+                    label: "Turnaround Monitoring",
+                    count: "SLA-Aligned",
+                    progress: "w-[80%]",
                     colorOverride: true,
                   },
                 ].map((metric, item) => (

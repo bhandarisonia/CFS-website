@@ -28,10 +28,10 @@ const SEOProcess = () => {
     },
     {
       id: "04",
-      title: "Authority Building & Scaling",
-      desc: "We execute powerful off-page campaigns, acquiring high-authority backlinks and generating PR to establish your domain as an undisputed industry leader.",
+      title: "Authority Building & Growth",
+      desc: "We execute transparent outreach and structured content expansion while monitoring Google Search Console indexing and impressions.",
       icon: <TrendingUp size={28} />,
-      outcome: "Top Tier Rankings & Traffic",
+      outcome: "Sustainable Authority & Traffic",
     },
   ];
 
@@ -62,9 +62,7 @@ const SEOProcess = () => {
             Our Proven <span className="text-[#fd741e]">SEO Process</span>
           </h2>
           <p className="text-gray-500 text-lg leading-relaxed">
-            See exactly how Crossover Fintech Support systematically scales your
-            organic traffic. No guesswork, just a transparent and repeatable
-            formula for search engine dominance.
+            See how Crossover Fintech Support systematically improves your site's crawl health, relevance, and organic search visibility without risky shortcuts.
           </p>
         </div>
 
@@ -99,9 +97,9 @@ const SEOProcess = () => {
                 </div>
 
                 {/* Content */}
-                <h4 className="text-xl font-bold text-[#102a42] mb-4 group-hover:text-[#fd741e] transition-colors">
+                <h3 className="text-xl font-bold text-[#102a42] mb-4 group-hover:text-[#fd741e] transition-colors">
                   {step.title}
-                </h4>
+                </h3>
                 <p className="text-gray-600 text-sm leading-relaxed  flex-grow">
                   {step.desc}
                 </p>

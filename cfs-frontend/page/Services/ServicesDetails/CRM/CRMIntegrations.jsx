@@ -63,9 +63,7 @@ const CRMIntegrations = () => {
               <span className="text-[#fd741e]">Every Major Platform.</span>
             </h2>
             <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-              Humaari team ko naye tools seekhne ki zarurat nahi hai. Hum pehle
-              se hi world-class CRM systems me certified hain. Aap jo bhi tool
-              use karte ho, hum wahi se start karenge.
+              Our Noida specialists work across widely adopted CRM and helpdesk platforms—adapting cleanly to your existing fields, pipelines, and user roles.
             </p>
 
             <div className="grid grid-cols-2 gap-6">
@@ -74,9 +72,9 @@ const CRMIntegrations = () => {
                   <ShieldCheck size={16} className="text-green-600" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#094a84]">API Ready</h4>
+                  <h3 className="font-bold text-[#094a84]">API Ready</h3>
                   <p className="text-xs text-gray-500">
-                    Secure data bridge between systems.
+                    Structured data sync between web forms and CRM tools.
                   </p>
                 </div>
               </div>
@@ -85,9 +83,9 @@ const CRMIntegrations = () => {
                   <Cpu size={16} className="text-[#094a84]" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#094a84]">Automation</h4>
+                  <h3 className="font-bold text-[#094a84]">Automation</h3>
                   <p className="text-xs text-gray-500">
-                    Custom workflow triggers.
+                    Stage triggers, reminders, and follow-up hygiene.
                   </p>
                 </div>
               </div>
@@ -111,9 +109,9 @@ const CRMIntegrations = () => {
                     className="text-gray-400 group-hover:text-[#fd741e]"
                   />
                 </div>
-                <h4 className="font-bold text-[#094a84] text-sm mb-1">
+                <h3 className="font-bold text-[#094a84] text-sm mb-1">
                   {platform.name}
-                </h4>
+                </h3>
                 <p className="text-[10px] text-gray-400 font-medium uppercase tracking-tighter">
                   {platform.category}
                 </p>

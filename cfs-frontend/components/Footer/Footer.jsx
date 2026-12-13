@@ -9,16 +9,20 @@ import {
   IoLogoTwitter,
 } from "react-icons/io";
 import { MdEmail, MdLocationPin } from "react-icons/md";
+import { RevealBox } from "@/components/Common/MotionPrimitives";
 
 const Footer = () => {
   return (
-    <footer className="w-full mt-16 md:mt-24" suppressHydrationWarning={true}>
+    <footer className="w-full mt-8 md:mt-10" suppressHydrationWarning={true}>
       {/* Main Footer Section */}
       <section className="relative min-h-[400px] flex flex-col justify-center bg-[#102A43]">
         {/* Background Image - Only on Desktop */}
         <img 
           src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496983/cfs_assets/team01.png" 
-          alt="Team background" 
+          alt="Crossover Fintech Support team background" 
+          width={1920}
+          height={800}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover z-0 hidden lg:block opacity-60"
         />
 
@@ -27,7 +31,7 @@ const Footer = () => {
         
         {/* Content Container */}
         <section className="relative z-10 w-full py-10 md:py-16 px-6">
-          <div className="max-w-7xl mx-auto border-t border-white/10 pt-10 md:pt-12" suppressHydrationWarning={true}>
+          <RevealBox className="max-w-7xl mx-auto border-t border-white/10 pt-10 md:pt-12">
             
             {/* Grid Container */}
             <div className="grid grid-cols-2 lg:grid-cols-12 gap-y-12 gap-x-6 lg:gap-12 text-white">
@@ -62,22 +66,28 @@ const Footer = () => {
               {/* Quick Pages - Half width on mobile */}
               <section className="col-span-1 lg:col-span-2 flex flex-col items-start mt-4 lg:mt-0">
                 <h2 className="text-xl font-bold pb-3 border-b-2 border-orange-500 w-fit mb-6">Pages</h2>
-                <nav className="flex flex-col gap-4 text-sm font-semibold text-gray-300">
+                <nav className="flex flex-col gap-3 text-sm font-semibold text-gray-300">
                   <Link href="/" className="hover:text-orange-400 transition-all hover:translate-x-1">Home</Link>
-                  <Link href="/services" className="hover:text-orange-400 transition-all hover:translate-x-1">Services</Link>
                   <Link href="/about-us" className="hover:text-orange-400 transition-all hover:translate-x-1">About Us</Link>
+                  <Link href="/industries" className="hover:text-orange-400 transition-all hover:translate-x-1">Industries</Link>
+                  <Link href="/blog" className="hover:text-orange-400 transition-all hover:translate-x-1">Blog &amp; Insights</Link>
+                  <Link href="/careers" className="hover:text-orange-400 transition-all hover:translate-x-1">Careers</Link>
                   <Link href="/brochure" className="hover:text-orange-400 transition-all hover:translate-x-1">Brochure</Link>
-                  <Link href="/contact-us" className="hover:text-orange-400 transition-all hover:translate-x-1">Contact</Link>
+                  <Link href="/contact-us" className="hover:text-orange-400 transition-all hover:translate-x-1">Contact Us</Link>
                 </nav>
               </section>
 
               {/* Services - Half width on mobile */}
               <section className="col-span-1 lg:col-span-2 flex flex-col items-start mt-4 lg:mt-0">
                 <h2 className="text-xl font-bold pb-3 border-b-2 border-orange-500 w-fit mb-6">Services</h2>
-                <nav className="flex flex-col gap-4 text-sm font-semibold text-gray-300">
-                  <Link href="/financial-solutions" className="hover:text-orange-400 transition-all hover:translate-x-1">• Financial Solution</Link>
+                <nav className="flex flex-col gap-3 text-sm font-semibold text-gray-300">
+                  <Link href="/services" className="hover:text-orange-400 transition-all hover:translate-x-1">• All Services</Link>
+                  <Link href="/financial-solutions" className="hover:text-orange-400 transition-all hover:translate-x-1">• Financial Solutions</Link>
                   <Link href="/business-support" className="hover:text-orange-400 transition-all hover:translate-x-1">• Business Support</Link>
                   <Link href="/technical-services" className="hover:text-orange-400 transition-all hover:translate-x-1">• Technical Services</Link>
+                  <Link href="/services/web-development" className="hover:text-orange-400 transition-all hover:translate-x-1">• Web Development</Link>
+                  <Link href="/services/digital-marketing" className="hover:text-orange-400 transition-all hover:translate-x-1">• Digital Marketing</Link>
+                  <Link href="/services/seo" className="hover:text-orange-400 transition-all hover:translate-x-1">• SEO Services</Link>
                 </nav>
               </section>
 
@@ -105,6 +115,7 @@ const Footer = () => {
                       key={index}
                       href={social.href}
                       target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={`Follow on ${social.label}`}
                       className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-orange-500 hover:border-orange-500 hover:scale-110 transition-all"
                     >
@@ -120,7 +131,7 @@ const Footer = () => {
               </section>
 
             </div>
-          </div>
+          </RevealBox>
         </section>
       </section>
 
@@ -171,7 +182,7 @@ export const Newsletter = () => {
         <h2 className="text-base font-black text-white mb-4 uppercase tracking-wider">Stay Informed</h2>
         <form 
           onSubmit={handleSubmit}
-          className="flex w-full h-12 overflow-hidden rounded-xl bg-white/10 border border-white/20 p-1 mb-3"
+          className="flex w-full h-12 overflow-hidden rounded-xl bg-white/10 border border-white/20 focus-within:border-[#FD741E]/70 focus-within:ring-2 focus-within:ring-[#FD741E]/25 transition-all p-1 mb-3"
         >
           <input
             type="email"

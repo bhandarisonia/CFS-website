@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FiSearch, FiMapPin } from "react-icons/fi";
 import Link from "next/link";
 import { FaLocationArrow } from "react-icons/fa6";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 
 
 const CareerBanner = () => {
@@ -20,7 +21,10 @@ const CareerBanner = () => {
       >
         <img
           src="https://img.freepik.com/free-photo/colleagues-working-project-discussing-details_114579-2817.jpg"
-          alt="career"
+          alt="Careers and hiring team at Crossover Fintech Support in Noida"
+          width={1200}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         {/* Dark Overlay */}
@@ -37,11 +41,19 @@ const CareerBanner = () => {
           transition={{ duration: 0.8 }}
           className="mb-8"
         >
-          <h2 className="text-3xl md:text-4xl text-white font-extrabold tracking-tight mb-3">
-            Join Our <span className="text-orange-500">Team</span>
-          </h2>
-          <p className="text-gray-300 text-lg flex items-center gap-2">
-            Home <span className="text-orange-500 font-bold">/</span> Career
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Careers", path: "/careers" },
+            ]}
+            dark
+            className="mb-3"
+          />
+          <h1 className="text-3xl md:text-5xl text-white font-extrabold tracking-tight mb-3">
+            Careers at <span className="text-orange-500">Crossover Noida</span>
+          </h1>
+          <p className="text-gray-300 text-base md:text-lg max-w-xl">
+            Explore openings across financial advisory, software development, digital marketing, and BPO operations.
           </p>
         </motion.div>
 
@@ -66,8 +78,11 @@ const CareerBanner = () => {
 
 
           {/* Search Button */}
-         <Link href={`/career-search/${search}`} >
-          <button className="w-full cursor-pointer md:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2 rounded-lg transition-all transform hover:scale-[1.02] active:scale-95">
+         <Link
+            href={search.trim() ? `/career-search/${encodeURIComponent(search.trim())}` : "/careers"}
+            aria-label="Search open positions"
+          >
+          <button type="button" aria-label="Search jobs" className="w-full cursor-pointer md:w-auto bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-2 rounded-lg transition-all transform hover:scale-[1.02] active:scale-95">
       <FaLocationArrow/>
           </button></Link>
         </motion.div>
@@ -81,9 +96,13 @@ const CareerBanner = () => {
         >
             <span className="text-gray-400 text-sm italic">Trending:</span>
             {['React Dev', 'Manager', 'UI/UX'].map((tag) => (
-                <button key={tag} className="text-white/80 text-sm hover:text-orange-400 transition-colors">
-                    #{tag}
-                </button>
+                <Link
+                  key={tag}
+                  href={`/career-search/${encodeURIComponent(tag)}`}
+                  className="text-white/80 text-sm hover:text-orange-400 transition-colors"
+                >
+                  #{tag}
+                </Link>
             ))}
         </motion.div>
       </div>

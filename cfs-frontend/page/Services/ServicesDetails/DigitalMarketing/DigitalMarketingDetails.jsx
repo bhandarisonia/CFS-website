@@ -31,34 +31,34 @@ const digitalMarketingData = [
     bgBadge: "bg-blue-50 text-blue-600 border-blue-100",
   },
   {
-    title: "Pay-Per-Click Advertising (PPC)",
-    desc: "High-converting ad campaigns across search engines and partner networks to deliver immediate, measurable ROI.",
-    bestFor: "Immediate leads & sales",
+    title: "Google Ads & Lead Generation Services",
+    desc: "Structured Search, Display, and Lead Form campaigns engineered to capture commercial intent with disciplined budget controls.",
+    bestFor: "Qualified leads & pipeline",
     icon: <Target size={28} />,
     isPopular: true,
     features: [
-      "Google Ads & Bing Ads Management",
-      "Strategic Keyword Bidding & Targeting",
-      "A/B Testing for Ad Creatives",
-      "Landing Page Conversion Optimization",
+      "Google Ads Search & Performance Max Setup",
+      "Keyword Intent Segmentation & Negative Lists",
+      "A/B Ad Copy & Extension Testing",
+      "Landing Page & CRM Lead Sync",
     ],
-    tags: ["Google Ads", "Tag Manager", "Looker Studio", "Unbounce"],
+    tags: ["Google Ads", "Tag Manager", "Looker Studio", "Analytics"],
     color: "from-green-500/10 to-green-600/5",
     bgBadge: "bg-green-50 text-green-600 border-green-100",
   },
   {
-    title: "Social Media Marketing (SMM)",
-    desc: "Engaging social media strategies that build brand awareness, foster community, and drive viral user engagement.",
-    bestFor: "Brand awareness & community",
+    title: "Social Media Marketing Agency",
+    desc: "Consistent brand storytelling and targeted paid social campaigns across Meta and LinkedIn tailored to regional and B2B audiences.",
+    bestFor: "Brand visibility & social leads",
     icon: <Share2 size={28} />,
     isPopular: false,
     features: [
-      "Custom Content Creation & Curation",
+      "Brand Calendar & Creative Production",
       "Community Management & Engagement",
-      "Influencer Outreach & Partnerships",
-      "Paid Social Campaigns (Meta, LinkedIn)",
+      "Meta & LinkedIn Lead Generation Ads",
+      "Regional & Industry Audience Targeting",
     ],
-    tags: ["Meta Ads", "Hootsuite", "Canva", "LinkedIn Ads", "TikTok Ads"],
+    tags: ["Meta Ads", "LinkedIn Ads", "YouTube Ads", "Canva"],
     color: "from-purple-500/10 to-purple-600/5",
     bgBadge: "bg-purple-50 text-purple-600 border-purple-100",
   },
@@ -106,7 +106,7 @@ const digitalMarketingData = [
       "Frictionless Checkout Optimization",
       "Form & CTA Placement Strategy",
     ],
-    tags: ["Hotjar", "Google Optimize", "Crazy Egg", "Optimizely", "VWO"],
+    tags: ["Hotjar", "GA4", "Microsoft Clarity", "Looker Studio"],
     color: "from-gray-500/10 to-gray-600/5",
     bgBadge: "bg-gray-100 text-gray-700 border-gray-200",
   },
@@ -165,9 +165,9 @@ const DigitalMarketingDetailsCard = ({ item }) => {
             {item.icon}
           </div>
           <div>
-            <h4 className="text-2xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors mb-1">
+            <h3 className="text-2xl font-bold text-[#102a42] leading-tight group-hover:text-[#fd741e] transition-colors mb-1">
               {item.title}
-            </h4>
+            </h3>
             <span
               className={`inline-block px-3 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider border ${item.bgBadge}`}
             >
@@ -183,9 +183,9 @@ const DigitalMarketingDetailsCard = ({ item }) => {
 
         {/* Key Features List */}
         <div className="mb-8 space-y-3 flex-grow">
-          <h5 className="text-[11px] uppercase font-bold tracking-widest text-gray-400 mb-2">
+          <p className="text-[11px] uppercase font-bold tracking-widest text-gray-400 mb-2">
             What's Included
-          </h5>
+          </p>
           {item.features.map((feature, i) => (
             <div
               key={i}

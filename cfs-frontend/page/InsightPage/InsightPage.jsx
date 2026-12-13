@@ -5,17 +5,18 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, TrendingUp, Users, Database, PieChart, Globe, Loader2 } from 'lucide-react';
 import CTA from '@/components/HomeSection/CTA';
 import api from '@/utils/api';
+import Breadcrumbs from '@/components/Common/Breadcrumbs';
 
-const InsightPage = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
+const InsightPage = ({ initialBlogs = [] }) => {
+  const [blogs, setBlogs] = useState(initialBlogs);
+  const [loading, setLoading] = useState(initialBlogs.length === 0);
 
   useEffect(() => {
+    if (initialBlogs.length > 0) return;
     const fetchBlogs = async () => {
       try {
         const { data } = await api.get('/blogs?limit=4');
         if (data.success) {
-          // Limit to 4 for the Insight page grid
           setBlogs(data.data.slice(0, 4));
         }
       } catch (err) {
@@ -25,7 +26,7 @@ const InsightPage = () => {
       }
     };
     fetchBlogs();
-  }, []);
+  }, [initialBlogs.length]);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 30 },
@@ -106,6 +107,15 @@ const InsightPage = () => {
 
         {/* Hero Content Block */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-8 pb-8">
+          <div className="flex justify-center mb-5">
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "Insights Hub", path: "/insight" },
+              ]}
+              dark
+            />
+          </div>
           
           <motion.div
             initial={{ opacity: 0, scale: 0.8, y: -20 }}
@@ -205,7 +215,7 @@ const InsightPage = () => {
                 >
                   {/* Image Cover */}
                   <div className="relative h-56 w-full overflow-hidden bg-slate-200">
-                    <img src={blog.image} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <img src={blog.image} alt={blog.title} width={400} height={224} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute top-4 left-4 bg-[#102A43]/90 backdrop-blur-md text-white border border-white/20 text-[10px] font-black tracking-widest px-3 py-1.5 rounded-full shadow-md uppercase">
                       {blog.category}
                     </div>

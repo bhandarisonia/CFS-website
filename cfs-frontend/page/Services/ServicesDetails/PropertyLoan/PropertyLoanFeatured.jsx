@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 const PropertyLoanFeatured = () => {
   const features = [
     {
-      name: "High Loan Amount",
-      description: "Finance up to ₹2 Crore flexibly based on your property profile.",
+      name: "Property-Backed Credit Limits",
+      description: "Lender-assessed loan amounts aligned with market valuation and LTV policies.",
       icon: <Banknote className="w-8 h-8" />,
     },
     {
-      name: "Low Interest Rates",
-      description: "Highly affordable EMI options tailored for long-term comfort.",
+      name: "Structured Interest Comparison",
+      description: "Compare participating bank and NBFC rates for secured property financing.",
       icon: <BadgePercent className="w-8 h-8" />,
     },
     {
-      name: "Long Tenure",
-      description: "Repayment periods spanning up to 20–30 years effortlessly.",
+      name: "Flexible Repayment Tenures",
+      description: "Extended tenure options aligned with borrower age and lender policy.",
       icon: <CalendarClock className="w-8 h-8" />,
     },
     {
-      name: "Flexible EMI Plans",
-      description: "Customize your repayment structure to perfectly fit your income.",
+      name: "Tailored EMI Planning",
+      description: "Balance monthly cash flows across personal expansion or business needs.",
       icon: <LayoutGrid className="w-8 h-8" />,
     },
     {
-      name: "Quick Approval",
-      description: "Lightning-fast processing so you don't miss any property deals.",
+      name: "Coordinated Valuation Prep",
+      description: "Guided support through legal title review and technical property appraisal.",
       icon: <Zap className="w-8 h-8" />,
     },
     {
-      name: "Minimal Documentation",
-      description: "A completely simple, transparent, and hassle-free paper process.",
+      name: "Clear Title Documentation",
+      description: "Organized property chain, KYC, and income checklist before submission.",
       icon: <FileText className="w-8 h-8" />,
     },
   ];
@@ -67,7 +67,7 @@ const PropertyLoanFeatured = () => {
             Premium <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">Loan Features</span>
           </h2>
           <p className="mt-4 text-gray-600">
-            Secure the property you've always wanted supported by unmatched financial benefits.
+            Explore Loan Against Property in Noida through partner banks and NBFCs with structured legal and income documentation support.
           </p>
         </motion.div>
 
@@ -90,7 +90,7 @@ const PropertyLoanFeatured = () => {
                 <div className="w-14 h-14 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300 shadow-sm">
                   {item.icon}
                 </div>
-                <h3 className="font-bold text-xl text-gray-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                <h3 className="font-bold text-xl text-gray-900 mb-3 group-hover:text-orange-600 transition-colors">
                   {item.name}
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed">

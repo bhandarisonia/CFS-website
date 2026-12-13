@@ -5,23 +5,23 @@ import { MousePointerClick, UploadCloud, CheckCircle2, HandCoins } from 'lucide-
 const LoanProcessSection = () => {
   const steps = [
     { 
-      title: "Apply Online", 
-      desc: "Instantly submit your enterprise details.",
+      title: "Submit Business Profile", 
+      desc: "Share your entity vintage, turnover, and funding goal.",
       icon: <MousePointerClick className="w-8 h-8" />
     },
     { 
-      title: "Upload Documents", 
-      desc: "Submit your core business financials securely.",
+      title: "Compile Financials", 
+      desc: "Prepare GST returns, ITRs, and bank statements accurately.",
       icon: <UploadCloud className="w-8 h-8" />
     },
     { 
-      title: "Get Approval", 
-      desc: "Extremely quick and accurate loan verification.",
+      title: "Lender Credit Review", 
+      desc: "Participating banks or NBFCs verify financials and bureau history.",
       icon: <CheckCircle2 className="w-8 h-8" />
     },
     { 
-      title: "Receive Funds", 
-      desc: "Liquid cash directly credited into your account.",
+      title: "Sanction & Disbursal", 
+      desc: "Approved credit is released directly to your business bank account.",
       icon: <HandCoins className="w-8 h-8" />
     },
   ];

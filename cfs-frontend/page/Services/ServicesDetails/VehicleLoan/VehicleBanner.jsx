@@ -3,6 +3,7 @@ import React from "react";
 import { CarFront, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Common/Breadcrumbs';
 
 const VehicleBanner = () => {
   const containerVariants = {
@@ -16,10 +17,10 @@ const VehicleBanner = () => {
   };
 
   const trustStats = [
-    "3000+ Vehicles Financed",
-    "₹40Cr+ Loans Disbursed",
-    "4.8★ Customer Rating",
-    "Fast & Secure Process"
+    "New Cars, EVs & Commercial Vehicles",
+    "Partner Bank & NBFC Offers",
+    "Structured RC & Income Checklist",
+    "Transparent EMI Guidance"
   ];
 
   return (
@@ -35,13 +36,21 @@ const VehicleBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-5xl mx-auto space-y-6"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Financial Solutions", path: "/financial-solutions" },
+              { name: "Car Loan in Noida", path: "/services/vehicle-loan" },
+            ]}
+          />
+
           {/* Badge */}
           <motion.div
             variants={itemVariants}
             className="bg-blue-100 text-blue-700 px-4 py-1.5 text-xs md:text-sm rounded-full border border-blue-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <CarFront size={18} />
-            <span>Vehicle Loan</span>
+            <span>Car Loan in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -49,10 +58,9 @@ const VehicleBanner = () => {
             variants={itemVariants}
             className="text-center text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight max-w-4xl"
           >
-            Drive Your Dream Vehicle with
-            <br className="hidden md:block" /> Hassle-Free{" "}
+            Car Loan in Noida &amp;{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400">
-              Financing
+              Vehicle Financing Advisory
             </span>
           </motion.h1>
 
@@ -60,8 +68,7 @@ const VehicleBanner = () => {
             variants={itemVariants}
             className="text-base md:text-lg text-center text-gray-600 max-w-2xl leading-relaxed px-2"
           >
-            Get fast approvals, competitive interest rates, and minimal documentation. 
-            Finance up to 90% of your vehicle cost instantly.
+            Compare financing options for new passenger cars, electric vehicles, two-wheelers, and commercial vehicles across partner banks and NBFCs.
           </motion.p>
 
           {/* Buttons */}

@@ -59,12 +59,12 @@ const FeaturedOfWebsite = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <h2 className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-3">
+          <p className="text-[#fd741e] font-bold tracking-widest uppercase text-sm mb-3">
             Core Capabilities
+          </p>
+          <h2 className="text-3xl md:text-5xl font-black text-[#094a84] mb-6 leading-tight">
+            Custom Web Engineering &amp; Maintenance
           </h2>
-          <h3 className="text-3xl md:text-5xl font-black text-[#094a84] mb-6 leading-tight">
-            Everything You Need to Succeed Online
-          </h3>
           <div className="w-20 h-1.5 bg-gradient-to-r from-[#fd741e] to-orange-300 rounded-full"></div>
         </div>
 
@@ -84,9 +84,9 @@ const FeaturedOfWebsite = () => {
 
               {/* Text Content */}
               <div>
-                <h4 className="text-xl font-bold text-[#094a84] mb-2">
+                <h3 className="text-xl font-bold text-[#094a84] mb-2">
                   {feature.title}
-                </h4>
+                </h3>
                 <p className="text-gray-600 leading-relaxed text-sm md:text-base">
                   {feature.description}
                 </p>

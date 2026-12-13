@@ -3,6 +3,7 @@ import React from "react";
 import { Home, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Common/Breadcrumbs';
 
 const PropertyBanner = () => {
   const containerVariants = {
@@ -16,10 +17,10 @@ const PropertyBanner = () => {
   };
 
   const trustStats = [
-    "2000+ Properties Financed",
-    "₹100Cr+ Loans Disbursed",
-    "4.8★ Customer Rating",
-    "Safe & Secure Process"
+    "Residential & Commercial Assets",
+    "LTV & Valuation Guidance",
+    "Partner Bank & NBFC Coordination",
+    "Clear Legal & Title Checklist"
   ];
 
   return (
@@ -35,13 +36,21 @@ const PropertyBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-5xl mx-auto space-y-6"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Financial Solutions", path: "/financial-solutions" },
+              { name: "Loan Against Property in Noida", path: "/services/property-loan" },
+            ]}
+          />
+
           {/* Badge */}
           <motion.div
             variants={itemVariants}
             className="bg-orange-100 text-orange-700 px-4 py-1.5 text-xs md:text-sm rounded-full border border-orange-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <Home size={18} />
-            <span>Property Loan</span>
+            <span>Loan Against Property in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -49,10 +58,9 @@ const PropertyBanner = () => {
             variants={itemVariants}
             className="text-center text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tight max-w-4xl"
           >
-            Own Your Dream Property with
-            <br className="hidden md:block" /> Hassle-Free{" "}
+            Loan Against Property in Noida with{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">
-              Financing
+              Guided Property Financing
             </span>
           </motion.h1>
 
@@ -60,8 +68,7 @@ const PropertyBanner = () => {
             variants={itemVariants}
             className="text-base md:text-lg text-center text-gray-600 max-w-2xl leading-relaxed px-2"
           >
-            Get quick approvals, unbeatable interest rates, and flexible tenure options. 
-            Finance the property of your dreams effortlessly.
+            Explore mortgage and loan against property options through participating banks and NBFCs, subject to legal title checks, property valuation, and lender eligibility.
           </motion.p>
 
           {/* Buttons */}

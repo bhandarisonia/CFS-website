@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import {
   PhoneOutgoing,
   TrendingUp,
@@ -24,14 +25,14 @@ const TelecallingBanner = () => {
   const floatingStats = [
     {
       icon: <Target size={18} className="text-[#094a84]" />,
-      title: "Conversion Rate",
-      value: "12%+",
+      title: "Call Framework",
+      value: "BANT Prep",
       delay: 0.4,
     },
     {
       icon: <TrendingUp size={18} className="text-[#fd741e]" />,
-      title: "Daily Connects",
-      value: "10k+",
+      title: "Reporting",
+      value: "CRM Sync",
       delay: 0.6,
     },
   ];
@@ -52,13 +53,21 @@ const TelecallingBanner = () => {
             variants={staggerContainer}
             className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "BPO Services", path: "/business-support" },
+                { name: "Telecalling Services", path: "/services/Telecalling-and-Outreach-Support" },
+              ]}
+              className="mb-5"
+            />
             <motion.div
               variants={fadeInUp}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#fd741e] animate-pulse"></span>
               <span className="text-[#094a84] font-bold text-[10px] md:text-xs uppercase tracking-widest">
-                Outbound & Lead Gen
+                Telecalling &amp; Outreach Services
               </span>
             </motion.div>
 
@@ -66,9 +75,9 @@ const TelecallingBanner = () => {
               variants={fadeInUp}
               className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-[#094a84] leading-[1.1] tracking-tight mb-5"
             >
-              Drive More Sales with <br />
+              Telecalling Services <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">
-                Expert Telecalling.
+                in Noida &amp; B2B Outreach
               </span>
             </motion.h1>
 
@@ -76,7 +85,7 @@ const TelecallingBanner = () => {
               variants={fadeInUp}
               className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-xl"
             >
-              Supercharge your outreach with Crossover Fintech Support. From aggressive B2B lead generation to customer retention and follow-ups, our highly trained callers act as your dedicated sales engine.
+              Supercharge customer follow-ups, B2B appointment setting, and qualification calls with Crossover Fintech Support—syncing cleanly into your <Link href="/services/CRM-Management-and-Reporting" className="text-[#fd741e] font-semibold hover:underline">CRM workflow</Link>.
             </motion.p>
 
             <motion.div
@@ -111,21 +120,20 @@ const TelecallingBanner = () => {
             >
               <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
                 <div>
-                  <h4 className="font-bold text-[#094a84] text-sm">Campaign Metrics</h4>
-                  <p className="text-[10px] text-gray-400">Project: B2B FinTech Outreach</p>
+                  <h2 className="font-bold text-[#094a84] text-sm">Outreach Workflow View</h2>
+                  <p className="text-[10px] text-gray-400">Illustrative SDR Funnel Structure</p>
                 </div>
                 <div className="bg-orange-50 text-[#fd741e] px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#fd741e] animate-pulse"></span>
-                  Live Dialing
+                  Sample View
                 </div>
               </div>
 
               <div className="space-y-4">
                 {[
-                  { label: "Total Dials (Today)", count: "5,420", progress: "w-[100%]" },
-                  { label: "Connected Calls", count: "1,850", progress: "w-[45%]" },
-                  { label: "Qualified Leads", count: "312", progress: "w-[25%]" },
-                  { label: "Meetings Booked", count: "48", progress: "w-[10%]" },
+                  { label: "Prospect List Verification", count: "DND Screened", progress: "w-[92%]" },
+                  { label: "Connect & Discovery Calls", count: "Scripted", progress: "w-[75%]" },
+                  { label: "Lead Qualification (BANT)", count: "CRM Tagged", progress: "w-[68%]" },
+                  { label: "Calendar & Callback Handoff", count: "Daily MIS", progress: "w-[80%]" },
                 ].map((metric, item) => (
                   <motion.div
                     key={item}

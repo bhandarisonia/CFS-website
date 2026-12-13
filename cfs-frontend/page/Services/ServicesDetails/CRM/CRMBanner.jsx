@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import {
   BarChart3,
   RefreshCcw,
@@ -25,14 +26,14 @@ const CRMBanner = () => {
   const floatingStats = [
     {
       icon: <RefreshCcw size={18} className="text-[#094a84]" />,
-      title: "Data Sync Rate",
-      value: "Real-time",
+      title: "Sync Cadence",
+      value: "Scheduled",
       delay: 0.4,
     },
     {
       icon: <PieChart size={18} className="text-[#fd741e]" />,
-      title: "Clean Data",
-      value: "100%",
+      title: "Data Audit",
+      value: "Structured",
       delay: 0.6,
     },
   ];
@@ -53,13 +54,21 @@ const CRMBanner = () => {
             variants={staggerContainer}
             className="lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left"
           >
+            <Breadcrumbs
+              items={[
+                { name: "Home", path: "/" },
+                { name: "BPO Services", path: "/business-support" },
+                { name: "CRM Management & Reporting", path: "/services/CRM-Management-and-Reporting" },
+              ]}
+              className="mb-5"
+            />
             <motion.div
               variants={fadeInUp}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-gray-200 shadow-sm mb-5"
             >
               <span className="w-2 h-2 rounded-full bg-[#094a84] animate-pulse"></span>
               <span className="text-[#094a84] font-bold text-[10px] md:text-xs uppercase tracking-widest">
-                Analytics & CRM Integrity
+                CRM &amp; Analytics Support
               </span>
             </motion.div>
 
@@ -67,9 +76,9 @@ const CRMBanner = () => {
               variants={fadeInUp}
               className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-[#094a84] leading-[1.1] tracking-tight mb-5"
             >
-              Turn Your CRM into a <br />
+              CRM Management &amp; <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#094a84] to-[#fd741e]">
-                Revenue Machine.
+                Reporting in Noida
               </span>
             </motion.h1>
 
@@ -77,7 +86,7 @@ const CRMBanner = () => {
               variants={fadeInUp}
               className="text-gray-600 text-base md:text-lg leading-relaxed mb-8 max-w-xl"
             >
-              Don't let messy data slow down your growth. Crossover Fintech Support provides expert CRM management and deep analytical reporting to give you a 360° view of your business performance.
+              Keep your sales and service pipelines accurate with CRM deduplication, workflow setup, and structured MIS dashboards—complementing our <Link href="/services/Telecalling-and-Outreach-Support" className="text-[#fd741e] font-semibold hover:underline">Telecalling</Link> and <Link href="/services/Backend-and-Administrative-Support" className="text-[#fd741e] font-semibold hover:underline">Back Office</Link> teams.
             </motion.p>
 
             <motion.div
@@ -111,20 +120,20 @@ const CRMBanner = () => {
             >
               <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
                 <div>
-                  <h4 className="font-bold text-[#094a84] text-sm">CRM Health Scan</h4>
-                  <p className="text-[10px] text-gray-400">Integrated: HubSpot Cloud</p>
+                  <h2 className="font-bold text-[#094a84] text-sm">CRM Pipeline Checklist</h2>
+                  <p className="text-[10px] text-gray-400">Illustrative Hygiene &amp; MIS View</p>
                 </div>
                 <div className="bg-blue-50 text-[#094a84] px-2.5 py-1 rounded-full text-[10px] font-bold">
-                  Status: Healthy
+                  Sample View
                 </div>
               </div>
 
               <div className="space-y-4">
                 {[
-                  { label: "Data Integrity Score", count: "98.5%", progress: "w-[98%]" },
-                  { label: "Duplicate Records Cleaned", count: "4,210", progress: "w-[100%]" },
-                  { label: "Pipeline Sync Success", count: "100%", progress: "w-[100%]" },
-                  { label: "Workflows Active", count: "85", progress: "w-[85%]" },
+                  { label: "Data Integrity & Field Checks", count: "Audited", progress: "w-[90%]" },
+                  { label: "Duplicate Merge Rules", count: "Enabled", progress: "w-[85%]" },
+                  { label: "Lead Routing Workflows", count: "Configured", progress: "w-[88%]" },
+                  { label: "MIS Summary Dashboards", count: "Weekly", progress: "w-[82%]" },
                 ].map((metric, item) => (
                   <motion.div
                     key={item}

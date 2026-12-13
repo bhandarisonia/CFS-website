@@ -19,6 +19,8 @@ import {
   ShieldCheck,
   Cpu,
   BrainCircuit,
+  Home,
+  CarFront,
 } from "lucide-react";
 
 export const ourService = [
@@ -128,21 +130,21 @@ const IndustriesServeData = [
     name: "Hiring & Staffing",
     description:
       "End-to-end recruitment solutions for permanent and contract roles.",
-    link: "/career-page",
+    link: "/careers",
   },
   {
     icon: "",
     name: "Banking & Financial Services",
     description:
       "End-to-end recruitment solutions for permanent and contract roles.",
-    link: "/career-page",
+    link: "/careers",
   },
   {
     icon: <FaHireAHelper />,
     name: "Hiring & Staffing",
     description:
       "End-to-end recruitment solutions for permanent and contract roles.",
-    link: "/career-page",
+    link: "/careers",
   },
 ];
 
@@ -154,8 +156,7 @@ export const latestBlog = [
       name: "by Admin",
       email: "admin@gmail.com",
     },
-    title:
-      "What is Blockchain Technology How to Use in Future?,What is Blockchain Technology How to Use in Future?",
+    title: "What is Blockchain Technology and How Will It Be Used?",
     createAt: "2026-02-03T02:51:06.067+00:00",
     slug: "what-is-blockchain-technology-future-use",
     category: "Technology",
@@ -247,39 +248,52 @@ export const servicesData = [
   {
     mainServiceName: "Financial Solution",
     image:
-      "https://www.monaco.edu/wp-content/uploads/sites/4/2023/09/bannerfinanceexecutiveprograms.jpg",
+      "https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496506/cfs_assets/Business-Loan-1.jpg",
     title: "Financial Solutions",
     description:
-      "We provide professional financial coordination services with a focus on structured funding assistance",
+      "Guided loan advisory and documentation facilitation across participating banks and NBFCs in Noida.",
     ServicesName: [
-      {
-        name: "Business Loan",
-        link: "/services/business-loan",
-        icon: <Briefcase size={20} />,
-        description:
-          "Strategic capital support to scale your business operations and infrastructure.",
-      },
       {
         name: "Personal Loan",
         link: "/services/personal-loan",
         icon: <User size={20} />,
         description:
-          "Quick and hassle-free financial assistance for your personal milestones.",
+          "Compare unsecured personal loan eligibility and documents via partner lenders.",
       },
       {
-        name: "Vehicle Loan",
-        link: "/services/vehicle-loan",
-        icon: <Car size={20} />,
+        name: "Home Loan",
+        link: "/services/home-loan",
+        icon: <Home size={20} />,
         description:
-          "Tailored EMI options to help you drive home your dream vehicle with ease.",
+          "Residential home purchase, construction, and balance transfer advisory in Noida.",
       },
-
       {
-        name: "Property Loan",
+        name: "Business Loan",
+        link: "/services/business-loan",
+        icon: <Briefcase size={20} />,
+        description:
+          "MSME working capital, equipment finance, and expansion loan coordination.",
+      },
+      {
+        name: "Loan Against Property",
         link: "/services/property-loan",
         icon: <Building2 size={20} />,
         description:
-          "Unlock the value of your assets with secure loans against property.",
+          "Structured mortgage funding against residential or commercial real estate assets.",
+      },
+      {
+        name: "Car Loan",
+        link: "/services/vehicle-loan",
+        icon: <Car size={20} />,
+        description:
+          "Financing guidance for new passenger cars, EVs, and commercial vehicles.",
+      },
+      {
+        name: "Used Car Loan",
+        link: "/services/used-car-loan",
+        icon: <CarFront size={20} />,
+        description:
+          "Pre-owned car loan facilitation covering valuation and RC transfer support.",
       },
     ],
   },

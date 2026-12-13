@@ -3,6 +3,7 @@ import React from "react";
 import { Briefcase, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from 'next/link';
+import Breadcrumbs from '@/components/Common/Breadcrumbs';
 
 const BusinessBanner = () => {
   const containerVariants = {
@@ -16,10 +17,10 @@ const BusinessBanner = () => {
   };
 
   const trustStats = [
-    "10,000+ Businesses Served",
-    "₹80Cr+ Loans Disbursed",
-    "4.8★ Customer Rating",
-    "48-Hour Approval Process"
+    "MSME & Working Capital Guidance",
+    "Partner Bank & NBFC Matching",
+    "GST & Financials Preparation",
+    "Transparent Fee Disclosure"
   ];
 
   return (
@@ -35,13 +36,21 @@ const BusinessBanner = () => {
           animate="visible"
           className="relative z-10 flex flex-col items-center max-w-5xl mx-auto space-y-6"
         >
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Financial Solutions", path: "/financial-solutions" },
+              { name: "Business Loan in Noida", path: "/services/business-loan" },
+            ]}
+          />
+
           {/* Badge */}
           <motion.div
             variants={itemVariants}
             className="bg-blue-100 text-blue-700 px-4 py-1.5 text-xs md:text-sm rounded-full border border-blue-200 flex items-center gap-x-2 font-semibold shadow-sm"
           >
             <Briefcase size={18} />
-            <span>Business Loan</span>
+            <span>Business Loan in Noida</span>
           </motion.div>
 
           {/* Heading */}
@@ -49,10 +58,9 @@ const BusinessBanner = () => {
             variants={itemVariants}
             className="text-center text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0A192F] leading-tight tracking-tight max-w-4xl"
           >
-            Fuel Your Enterprise with
-            <br className="hidden md:block" /> Unstoppable{" "}
+            Business Loan in Noida for{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">
-              Growth
+              MSME &amp; Enterprise Growth
             </span>
           </motion.h1>
 
@@ -60,7 +68,7 @@ const BusinessBanner = () => {
             variants={itemVariants}
             className="text-base md:text-lg text-center text-gray-600 max-w-2xl leading-relaxed px-2"
           >
-            Get rapid collateral-free funding up to ₹50 Lakhs with ultra-competitive interest rates. Take your business to the next level today.
+            Compare working capital, machinery credit, and MSME funding across partner banks and NBFCs based on turnover, vintage, and lender underwriting.
           </motion.p>
 
           {/* Buttons */}

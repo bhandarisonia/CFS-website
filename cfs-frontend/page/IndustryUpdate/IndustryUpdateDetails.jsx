@@ -4,15 +4,16 @@ import { ArrowLeft, Clock, Hash, CalendarDays, Share2, Loader2 } from "lucide-re
 import Link from "next/link";
 import api from "@/utils/api";
 
-const IndustryUpdateDetails = ({ id }) => {
-  const [update, setUpdate] = useState(null);
-  const [loading, setLoading] = useState(true);
+import Breadcrumbs from "@/components/Common/Breadcrumbs";
+
+const IndustryUpdateDetails = ({ id, initialUpdate = null }) => {
+  const [update, setUpdate] = useState(initialUpdate);
+  const [loading, setLoading] = useState(!initialUpdate);
   const [error, setError] = useState(null);
   const [copied, setCopied] = useState(false);
 
   const fetchUpdate = async () => {
     try {
-      // Find the specific update by fetching all and filtering, or directly if backend supports /:id GET
       const { data } = await api.get('/industry-updates');
       if (data.success) {
         const found = data.data.find(item => item._id === id);
@@ -51,8 +52,8 @@ const IndustryUpdateDetails = ({ id }) => {
   };
 
   useEffect(() => {
-    if (id) fetchUpdate();
-  }, [id]);
+    if (id && !initialUpdate) fetchUpdate();
+  }, [id, initialUpdate]);
 
   if (loading) {
     return (
@@ -78,6 +79,15 @@ const IndustryUpdateDetails = ({ id }) => {
   return (
     <div className="bg-[#fafafa] min-h-screen pb-20 font-sans">
       <section className="max-w-4xl mx-auto py-12 px-4">
+        <div className="mb-6">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Industry Updates", path: "/industry-update" },
+              { name: update.title, path: `/industry-update/${id}` },
+            ]}
+          />
+        </div>
         <Link href="/industry-update" className="inline-flex items-center gap-2 text-slate-500 hover:text-orange-500 font-semibold mb-8 transition-colors">
           <ArrowLeft size={18} /> Back to Hub
         </Link>
@@ -109,6 +119,9 @@ const IndustryUpdateDetails = ({ id }) => {
             <img
               src={update.image || "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1200"} 
               alt={update.title}
+              width={1000}
+              height={560}
+              fetchPriority="high"
               className="w-full object-cover transition-transform duration-1000 group-hover:scale-105"
             />
           </div>

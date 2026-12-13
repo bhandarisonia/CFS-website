@@ -1,14 +1,15 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Home, Map, Building2, PaintRoller } from "lucide-react";
 import { motion } from "framer-motion";
 
 const PropertyTypes = () => {
   const types = [
-    { title: "Home Loan", desc: "Buy your dream house perfectly easily.", icon: <Home className="w-10 h-10" />, color: "from-orange-400 to-orange-600" },
-    { title: "Plot Loan", desc: "Purchase empty land or a residential plot.", icon: <Map className="w-10 h-10" />, color: "from-amber-400 to-amber-600" },
-    { title: "Loan Against Property", desc: "Get massive funds using your existing property.", icon: <Building2 className="w-10 h-10" />, color: "from-indigo-400 to-indigo-600" },
-    { title: "Home Renovation", desc: "Upgrade and modernize your existing home.", icon: <PaintRoller className="w-10 h-10" />, color: "from-blue-400 to-blue-600" },
+    { title: "Loan Against Property", desc: "Unlock liquidity using existing residential or commercial property as collateral.", icon: <Building2 className="w-10 h-10" />, color: "from-indigo-400 to-indigo-600", href: "/contact-us" },
+    { title: "Home Loan in Noida", desc: "Dedicated residential purchase and balance transfer financing options.", icon: <Home className="w-10 h-10" />, color: "from-orange-400 to-orange-600", href: "/services/home-loan" },
+    { title: "Plot & Construction Loan", desc: "Financing evaluation for residential plot purchase and self-construction.", icon: <Map className="w-10 h-10" />, color: "from-amber-400 to-amber-600", href: "/services/home-loan" },
+    { title: "Commercial Property Loan", desc: "Structured funding options for shops, offices, and industrial premises.", icon: <PaintRoller className="w-10 h-10" />, color: "from-blue-400 to-blue-600", href: "/contact-us" },
   ];
 
   return (
@@ -47,6 +48,9 @@ const PropertyTypes = () => {
               <p className="text-gray-500 text-sm text-center">
                 {type.desc}
               </p>
+              <Link href={type.href} className="text-xs font-bold text-orange-600 hover:underline mt-1">
+                Learn more →
+              </Link>
             </motion.div>
           ))}
         </div>

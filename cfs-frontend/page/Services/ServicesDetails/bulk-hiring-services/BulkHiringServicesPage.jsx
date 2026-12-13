@@ -2,26 +2,32 @@ import React from "react";
 import BulkHiringBanner from "./BulkHiringBanner";
 import BulkHiringServices from "./BulkHiringServices";
 import WhyChooseBulkHiring from "./WhyChooseBulkHiring";
+import FaqSection from "@/components/Common/FaqSection";
 import CTA from "@/components/HomeSection/CTA";
 
-const BulkHiringServicesPage = () => {
+const BulkHiringServicesPage = ({ faqs = [] }) => {
   return (
     <div>
       <BulkHiringBanner />
       <BulkHiringServices />
       <WhyChooseBulkHiring />
+      <FaqSection
+        title="Bulk Hiring Services in Noida — FAQs"
+        subtitle="Common questions about screening criteria, drive logistics, and SPOC coordination."
+        faqs={faqs}
+      />
 
       {/* Dynamic CTA for B2B Bulk Hiring */}
       <CTA
-        backgroundImage="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496505/cfs_assets/bulk-hiring-cta.jpg" // Yahan corporate office, team meeting ya handshake ki premium image use karein
-        titlePart1="Scale Your Workforce"
-        highlightedText="Without Compromising"
-        titlePart2="On Talent Quality"
-        subtitle="Whether you need to hire 50 or 500 professionals, our dedicated recruitment team is ready to deliver pre-assessed, high-quality candidates in record time."
+        backgroundImage="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775496505/cfs_assets/bulk-hiring-cta.jpg"
+        titlePart1="Scale Your Hiring Pipeline"
+        highlightedText="With Structured Screening"
+        titlePart2="In Noida"
+        subtitle="Share your role specifications, headcount goals, and screening benchmarks with our Noida recruitment support team."
         primaryBtnText="Share Your Hiring Needs"
-        secondaryBtnText="Schedule a Strategy Call"
-        onPrimaryClick={"/contact-us"}
-        onSecondaryClick={"/about-us"}
+        secondaryBtnText="Explore BPO Services"
+        onPrimaryClick="/contact-us"
+        onSecondaryClick="/business-support"
       />
     </div>
   );
