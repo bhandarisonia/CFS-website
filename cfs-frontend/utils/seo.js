@@ -126,6 +126,16 @@ export function buildServiceSchema({
       name: SITE_NAME,
       url: SITE_URL,
       logo: OFFICIAL_LOGO_URL,
+      email: COMPANY_CONTACT.email,
+      telephone: COMPANY_CONTACT.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: COMPANY_CONTACT.streetAddress,
+        addressLocality: COMPANY_CONTACT.locality,
+        addressRegion: COMPANY_CONTACT.region,
+        postalCode: COMPANY_CONTACT.postalCode,
+        addressCountry: COMPANY_CONTACT.country,
+      },
     },
     areaServed: {
       "@type": "Place",

@@ -20,7 +20,9 @@ const FEATURED_SOLUTIONS_LINKS = [
   { label: "Loan Against Property", href: "/services/property-loan" },
   { label: "Car Loan", href: "/services/vehicle-loan" },
   { label: "Used Car Loan", href: "/services/used-car-loan" },
-  { label: "Technical Services", href: "/technical-services" },
+  { label: "IT Company in Noida", href: "/technical-services" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "SEO Services", href: "/services/seo" },
   { label: "Business Support & BPO", href: "/business-support" },
   { label: "CRM Management", href: "/services/CRM-Management-and-Reporting" },
 ];

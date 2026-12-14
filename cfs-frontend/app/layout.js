@@ -35,6 +35,8 @@ export const metadata = {
 
   keywords: [
     "Financial Services in Noida",
+    "Best IT Company in Noida",
+    "IT Company in Noida",
     "IT Services Company in Noida",
     "Business Support Services",
     "Digital Solutions in Noida",

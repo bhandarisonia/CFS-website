@@ -4,31 +4,36 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
 import FaqSection from "@/components/Common/FaqSection";
-import { 
-  Code2, Smartphone, Globe, Database, Cog, 
+import {
+  Code2, Smartphone, Globe, Database, Cog,
   Megaphone, PenTool, Star, Target, Search, Share2,
   CheckCircle2, ArrowRight, Zap, MonitorPlay
 } from "lucide-react";
 
-const TECH_FAQS = [
+const DELIVERY_PROCESS = [
   {
-    question: "What IT and Web Development Services do you offer in Noida?",
-    answer:
-      "As an IT Services Company in Noida, we provide business website development, custom website development, responsive UI/UX design, website redesign, ongoing website maintenance services, custom web/mobile software development, and CRM integrations.",
+    step: "01",
+    title: "Discovery & Technical Scoping",
+    desc: "We map business goals, user workflows, and integration needs with clear milestones before writing code.",
   },
   {
-    question: "Do you handle website redesign and ongoing website maintenance services?",
-    answer:
-      "Yes. Alongside building new websites from scratch, we modernize legacy sites through structured redesigns (improving speed, mobile layout, and SEO structure) and offer continuous uptime, content updates, security patching, and maintenance support.",
+    step: "02",
+    title: "UI/UX & Full-Stack Engineering",
+    desc: "Responsive interfaces in React and Next.js backed by scalable Node.js APIs, databases, and mobile builds.",
   },
   {
-    question: "Can Crossover integrate SEO and digital marketing with software projects?",
-    answer:
-      "Yes. Our web and software teams work directly alongside our SEO and digital marketing specialists in Noida so every platform launches with clean metadata, fast page loads, and conversion tracking.",
+    step: "03",
+    title: "QA, Core Web Vitals & Technical SEO",
+    desc: "Cross-device testing, clean URLs, schema markup, fast load speeds, and search-ready structure built in.",
+  },
+  {
+    step: "04",
+    title: "Launch & Dedicated Maintenance",
+    desc: "Ongoing uptime monitoring, dependency security patching, and feature iteration from our Sector 3, Noida team.",
   },
 ];
 
-const TechnicalServicesClient = () => {
+const TechnicalServicesClient = ({ faqs = [] }) => {
   const softwareServices = [
     {
       title: "Application Development",
@@ -135,7 +140,7 @@ const TechnicalServicesClient = () => {
         >
           <img
             src="https://res.cloudinary.com/dcgxjwv68/image/upload/v1775497014/cfs_assets/tech.jpg" 
-            alt="IT Services Company in Noida — Website and Software Development"
+            alt="Best IT Company in Noida — Crossover Fintech Support Website and Software Development Team"
             width={1200}
             height={800}
             fetchPriority="high"
@@ -157,16 +162,16 @@ const TechnicalServicesClient = () => {
             <Breadcrumbs
               items={[
                 { name: "Home", path: "/" },
-                { name: "Technical Services", path: "/technical-services" },
+                { name: "IT Company in Noida", path: "/technical-services" },
               ]}
               dark
               className="mb-4 text-base"
             />
             <h1 className="text-4xl md:text-5xl lg:text-6xl text-white font-extrabold tracking-tight mb-4 leading-tight">
-              IT Services Company in <span className="text-orange-500">Noida</span> — Web, Software &amp; Growth
+              Best <span className="text-orange-500">IT Company in Noida</span> for Web, Software &amp; Growth
             </h1>
             <p className="text-gray-200 text-lg md:text-xl font-light leading-relaxed">
-              From business website development and custom software engineering to website maintenance, SEO, and performance marketing in Noida.
+              Operating from D-22, Sector 3, Noida (201301), we engineer responsive business websites, custom enterprise software, ongoing website maintenance plans, and SEO solutions.
             </p>
           </motion.div>
         </div>
@@ -175,24 +180,40 @@ const TechnicalServicesClient = () => {
       {/* 2. INTRODUCTION SECTION */}
       <section className="py-20 px-6 bg-white relative">
         <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:20px_20px] opacity-50"></div>
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+        <div className="max-w-5xl mx-auto relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
+            className="text-center"
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-sm font-bold tracking-wide uppercase mb-6 border border-blue-100">
               <Zap className="w-4 h-4" />
-              <span>Drive Digital Growth</span>
+              <span>Sector 3, Noida Delivery Center</span>
             </div>
-            <h2 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-8">
-              In today's fast-paced digital world, technology is the backbone of every <span className="text-orange-500">successful business.</span>
+            <h2 className="text-3xl md:text-4xl text-[#102A43] font-bold leading-tight mb-6">
+              How to Choose the Best IT Company in <span className="text-orange-500">Noida</span> — And How We Deliver
             </h2>
-            <p className="text-xl text-gray-600 leading-relaxed font-light">
-              Crossover Fintech Support Pvt. Ltd. operates as a practical Website Development Company and Software Development Company in Noida—engineering responsive business websites, custom enterprise software, reliable maintenance plans, and search-focused digital campaigns. Explore our dedicated <Link href="/services/game-development" className="text-orange-600 font-semibold hover:underline">Game Development</Link>, <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">Web Development</Link>, and <Link href="/services/application-development" className="text-orange-600 font-semibold hover:underline">Software Development</Link> capabilities below.
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-light max-w-4xl mx-auto mb-12">
+              Businesses evaluating an IT Company in Noida look for dependable engineering, clean code, transparent milestones, and accountable support after launch. From our office at D-22, Sector 3, Noida, Crossover Fintech Support Pvt. Ltd. delivers custom <Link href="/services/web-development" className="text-orange-600 font-semibold hover:underline">website development</Link>, full-stack <Link href="/services/application-development" className="text-orange-600 font-semibold hover:underline">software &amp; app engineering</Link>, <Link href="/services/game-development" className="text-orange-600 font-semibold hover:underline">interactive game builds</Link>, <Link href="/services/CRM-Management-and-Reporting" className="text-orange-600 font-semibold hover:underline">CRM systems</Link>, <Link href="/services/seo" className="text-orange-600 font-semibold hover:underline">technical SEO</Link>, and <Link href="/services/digital-marketing" className="text-orange-600 font-semibold hover:underline">digital marketing</Link>.
             </p>
           </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {DELIVERY_PROCESS.map((item) => (
+              <div
+                key={item.step}
+                className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 text-left hover:border-orange-300 transition-colors"
+              >
+                <span className="inline-block text-xs font-extrabold tracking-widest text-orange-600 bg-orange-50 border border-orange-100 px-2.5 py-1 rounded-lg mb-3">
+                  STEP {item.step}
+                </span>
+                <h3 className="text-lg font-bold text-[#102A43] mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -322,9 +343,9 @@ const TechnicalServicesClient = () => {
       </section>
 
       <FaqSection
-        title="IT &amp; Web Development Services in Noida — FAQs"
-        subtitle="Common questions about our website design, custom software engineering, redesign, and maintenance retainers."
-        faqs={TECH_FAQS}
+        title="IT Company in Noida — Frequently Asked Questions"
+        subtitle="Answers on software architecture, website design, SEO integration, maintenance retainers, and consulting with our Sector 3, Noida team."
+        faqs={faqs}
       />
 
       {/* 6. FINAL CALL TO ACTION */}
