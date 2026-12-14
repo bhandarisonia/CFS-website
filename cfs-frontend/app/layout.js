@@ -104,13 +104,47 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     logo: OFFICIAL_LOGO_URL,
     email: COMPANY_CONTACT.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY_CONTACT.streetAddress,
+      addressLocality: COMPANY_CONTACT.locality,
+      addressRegion: COMPANY_CONTACT.region,
+      postalCode: COMPANY_CONTACT.postalCode,
+      addressCountry: COMPANY_CONTACT.country,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       telephone: COMPANY_CONTACT.phone,
+      email: COMPANY_CONTACT.email,
       contactType: "customer service",
       areaServed: "IN",
       availableLanguage: ["en", "hi"],
     },
+    sameAs: [
+      "https://www.facebook.com/profile.php?id=61587398464233",
+      "https://www.instagram.com/crossoverfintech/",
+      "https://x.com/CFintech93318",
+      "https://www.linkedin.com/in/crossover-fintech-9a15b73b6/",
+    ],
+  };
+
+  const localBusinessJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE_NAME,
+    url: SITE_URL,
+    image: OFFICIAL_LOGO_URL,
+    telephone: COMPANY_CONTACT.phone,
+    email: COMPANY_CONTACT.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY_CONTACT.streetAddress,
+      addressLocality: COMPANY_CONTACT.locality,
+      addressRegion: COMPANY_CONTACT.region,
+      postalCode: COMPANY_CONTACT.postalCode,
+      addressCountry: COMPANY_CONTACT.country,
+    },
+    areaServed: "Noida, Delhi NCR, India",
     sameAs: [
       "https://www.facebook.com/profile.php?id=61587398464233",
       "https://www.instagram.com/crossoverfintech/",
@@ -138,6 +172,10 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
         <script
           dangerouslySetInnerHTML={{

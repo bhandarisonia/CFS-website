@@ -26,14 +26,14 @@ const DEFAULT_FAQS = [
   {
     id: 'faq_4',
     question: 'How can I contact support or a real representative?',
-    answer: 'You can ask to speak with an agent right here! Our support team is available Monday to Friday, 9 AM to 6 PM EST. Email: support@crossover.com.',
+    answer: 'You can ask to speak with an agent right here! Reach our Noida team at info@crossoverfintechsupport.com or call +91 99907 82525.',
     category: 'Support',
     keywords: ['contact', 'human', 'agent', 'support', 'help', 'representative', 'talk to person', 'call'],
   },
   {
     id: 'faq_5',
     question: 'Where are your offices located?',
-    answer: 'Our global headquarters is based in San Francisco, CA with regional hubs across Europe and Asia Pacific.',
+    answer: 'Our office is located at D-22, Sector 3, Noida, Uttar Pradesh 201301, India.',
     category: 'General',
     keywords: ['office', 'location', 'where', 'address', 'headquarters'],
   },

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { COMPANY_CONTACT } from "@/utils/seo";
 import {
   Mail,
   Phone,
@@ -79,10 +80,10 @@ function ContactUs() {
               Our friendly team is here to help.
             </p>
             <a
-              href="mailto:hello@example.com"
+              href={`mailto:${COMPANY_CONTACT.email}`}
               className="text-[#ff6b00] font-bold flex items-center gap-2"
             >
-              hello@example.com <ArrowRight size={16} />
+              {COMPANY_CONTACT.email} <ArrowRight size={16} />
             </a>
           </div>
 
@@ -90,14 +91,14 @@ function ContactUs() {
             <div className="bg-[#102a43] p-6 rounded-[2rem] text-white shadow-lg">
               <Phone size={20} className="text-[#ff6b00] mb-4" />
               <h3 className="font-bold">Call Us</h3>
-              <p className="text-gray-400 text-xs mt-1">Mon-Fri 9am-6pm</p>
-              <p className="mt-3 font-bold text-sm">+91 123 456 7890</p>
+              <p className="text-gray-400 text-xs mt-1">Mon-Sat support</p>
+              <p className="mt-3 font-bold text-sm">{COMPANY_CONTACT.phoneDisplay}</p>
             </div>
             <div className="bg-[#ff6b00] p-6 rounded-[2rem] text-white shadow-lg">
               <MapPin size={20} className="text-white mb-4" />
               <h3 className="font-bold">Office</h3>
-              <p className="text-orange-100 text-xs mt-1">Visit our studio</p>
-              <p className="mt-3 font-bold text-sm">New Delhi, India</p>
+              <p className="text-orange-100 text-xs mt-1">Visit our office</p>
+              <p className="mt-3 font-bold text-sm">{COMPANY_CONTACT.streetAddress}, {COMPANY_CONTACT.locality} ({COMPANY_CONTACT.postalCode})</p>
             </div>
           </div>
         </div>

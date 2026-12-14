@@ -7,12 +7,13 @@ export const OFFICIAL_LOGO_URL =
 export const COMPANY_CONTACT = {
   phone: "+91-99907-82525",
   phoneDisplay: "+91 99907 82525",
-  email: "contact@crossoverfintechsupport.com",
-  streetAddress: "E-48, Sector-03",
+  email: "info@crossoverfintechsupport.com",
+  streetAddress: "D-22, Sector 3",
   locality: "Noida",
   region: "Uttar Pradesh",
   postalCode: "201301",
   country: "IN",
+  fullAddress: "D-22, Sector 3, Noida, Uttar Pradesh 201301",
 };
 
 export function toAbsoluteUrl(path = "/") {

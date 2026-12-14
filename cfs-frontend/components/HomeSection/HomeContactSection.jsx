@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import api from "@/utils/api";
 import { EASE_SMOOTH } from "@/components/Common/MotionPrimitives";
+import { COMPANY_CONTACT } from "@/utils/seo";
 
 const SERVICE_OPTIONS = [
   "BPO & Customer Support",
@@ -125,7 +126,7 @@ const HomeContactSection = () => {
                 </a>
 
                 <a
-                  href="mailto:contact@crossoverfintechsupport.com"
+                  href={`mailto:${COMPANY_CONTACT.email}`}
                   className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors group"
                 >
                   <span className="w-9 h-9 rounded-lg bg-[#FD741E]/20 text-[#FD741E] group-hover:bg-[#FD741E] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
@@ -136,7 +137,7 @@ const HomeContactSection = () => {
                       Email Support
                     </p>
                     <p className="text-xs font-semibold text-white truncate">
-                      contact@crossoverfintechsupport.com
+                      {COMPANY_CONTACT.email}
                     </p>
                   </div>
                 </a>

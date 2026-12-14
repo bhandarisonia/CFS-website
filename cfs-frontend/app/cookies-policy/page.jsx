@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Info, Activity, Layers, Settings, Globe, RefreshCcw, Mail, Cookie } from 'lucide-react';
 import JsonLd from '@/components/Common/JsonLd';
-import { buildBreadcrumbSchema, buildMetadata } from '@/utils/seo';
+import { buildBreadcrumbSchema, buildMetadata, COMPANY_CONTACT } from '@/utils/seo';
 
 export const metadata = buildMetadata({
   title: 'Cookies Policy',
@@ -167,8 +167,8 @@ const CookiesPolicy = () => {
                   <p className="font-semibold text-[#102A43] mb-3">Crossover Fintech Support Pvt. Ltd.</p>
                   <div className="space-y-2">
                     <p><strong className="text-gray-800">GST No:</strong> 09AALCC2007R1Z9</p>
-                    <p><strong className="text-gray-800">Office Address:</strong> D-60, Sector-2, Noida, Uttar Pradesh, India</p>
-                    <p><strong className="text-gray-800">Email:</strong> <a href="mailto:contact@crossoverfintechsupport.com" className="text-orange-600 hover:text-orange-500 underline underline-offset-4 decoration-orange-200">contact@crossoverfintechsupport.com</a></p>
+                    <p><strong className="text-gray-800">Office Address:</strong> {COMPANY_CONTACT.fullAddress}, India</p>
+                    <p><strong className="text-gray-800">Email:</strong> <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-orange-600 hover:text-orange-500 underline underline-offset-4 decoration-orange-200">{COMPANY_CONTACT.email}</a></p>
                     <p className="pt-2 text-sm">
                       Related policies:{' '}
                       <Link href="/privacy-policy" className="text-orange-600 hover:underline">Privacy Policy</Link>

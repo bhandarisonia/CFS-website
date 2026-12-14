@@ -4,6 +4,7 @@ import api from "@/utils/api";
 import { IoLogoFacebook, IoLogoInstagram, IoLogoTwitter, IoLogoLinkedin } from "react-icons/io";
 import { MdWifiCalling, MdOutlineEmail, MdLocationOn } from "react-icons/md";
 import { SendHorizontal } from "lucide-react";
+import { COMPANY_CONTACT } from "@/utils/seo";
 
 const ContactUs01 = () => {
   const [formData, setFormData] = useState({
@@ -89,11 +90,11 @@ const ContactUs01 = () => {
                 <span className="text-sm md:text-lg font-medium">+91 99907 82525</span>
               </a>
 
-              <a href="mailto:contact@crossoverfintechsupport.com" className="flex items-center gap-4 md:gap-6 group cursor-pointer">
+              <a href={`mailto:${COMPANY_CONTACT.email}`} className="flex items-center gap-4 md:gap-6 group cursor-pointer">
                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
                   <MdOutlineEmail className="text-xl md:text-2xl" />
                 </div>
-                <span className="text-sm md:text-lg font-medium break-all">contact@crossoverfintechsupport.com</span>
+                <span className="text-sm md:text-lg font-medium break-all">{COMPANY_CONTACT.email}</span>
               </a>
 
               <div className="flex items-start gap-4 md:gap-6 group cursor-pointer">
@@ -101,8 +102,8 @@ const ContactUs01 = () => {
                   <MdLocationOn className="text-xl md:text-2xl mt-1" />
                 </div>
                 <p className="text-sm md:text-lg leading-relaxed font-medium">
-                  E-48, Sector-03, Noida, <br />
-                  Uttar Pradesh, 201301
+                  {COMPANY_CONTACT.streetAddress}, {COMPANY_CONTACT.locality}, <br />
+                  {COMPANY_CONTACT.region}, {COMPANY_CONTACT.postalCode}
                 </p>
               </div>
             </div>
