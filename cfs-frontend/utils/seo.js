@@ -8,6 +8,11 @@ export const COMPANY_CONTACT = {
   phone: "+91-99907-82525",
   phoneDisplay: "+91 99907 82525",
   email: "info@crossoverfintechsupport.com",
+  contactEmail: "contact@crossoverfintechsupport.com",
+  emails: [
+    "info@crossoverfintechsupport.com",
+    "contact@crossoverfintechsupport.com",
+  ],
   streetAddress: "D-22, Sector 3",
   locality: "Noida",
   region: "Uttar Pradesh",

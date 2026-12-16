@@ -90,12 +90,22 @@ const ContactUs01 = () => {
                 <span className="text-sm md:text-lg font-medium">+91 99907 82525</span>
               </a>
 
-              <a href={`mailto:${COMPANY_CONTACT.email}`} className="flex items-center gap-4 md:gap-6 group cursor-pointer">
-                <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+              <div className="flex items-start gap-4 md:gap-6 group">
+                <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 mt-0.5">
                   <MdOutlineEmail className="text-xl md:text-2xl" />
                 </div>
-                <span className="text-sm md:text-lg font-medium break-all">{COMPANY_CONTACT.email}</span>
-              </a>
+                <div className="flex flex-col gap-1.5">
+                  {COMPANY_CONTACT.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="text-sm md:text-lg font-medium break-all hover:text-orange-400 transition-colors"
+                    >
+                      {email}
+                    </a>
+                  ))}
+                </div>
+              </div>
 
               <div className="flex items-start gap-4 md:gap-6 group cursor-pointer">
                 <div className="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl shrink-0 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">

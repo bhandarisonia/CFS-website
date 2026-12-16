@@ -32,7 +32,7 @@ const TECH_FAQS = [
   {
     question: "Where is your Noida IT team located and how can we discuss a project?",
     answer:
-      "Our Noida delivery hub is located at D-22, Sector 3, Noida, Uttar Pradesh 201301. You can schedule a technical scoping consultation by emailing info@crossoverfintechsupport.com, calling +91 99907 82525, or submitting the Contact Us form.",
+      "Our Noida delivery hub is located at D-22, Sector 3, Noida, Uttar Pradesh 201301. You can schedule a technical scoping consultation by emailing info@crossoverfintechsupport.com or contact@crossoverfintechsupport.com, calling +91 99907 82525, or submitting the Contact Us form.",
   },
 ];
 

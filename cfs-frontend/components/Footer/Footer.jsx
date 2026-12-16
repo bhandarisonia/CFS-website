@@ -47,12 +47,22 @@ const Footer = () => {
                     </div>
                     <p className="text-sm md:text-base font-semibold">+91 99907 82525</p>
                   </a>
-                  <a href={`mailto:${COMPANY_CONTACT.email}`} className="flex gap-4 items-center hover:text-orange-400 transition-colors group">
-                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-orange-500 transition-all">
+                  <div className="flex gap-4 items-start group">
+                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-orange-500 transition-all shrink-0 mt-0.5">
                       <MdEmail className="w-5 h-5 text-orange-500 group-hover:text-white" />
                     </div>
-                    <span className="text-xs sm:text-sm font-semibold break-all">{COMPANY_CONTACT.email}</span>
-                  </a>
+                    <div className="flex flex-col gap-1">
+                      {COMPANY_CONTACT.emails.map((email) => (
+                        <a
+                          key={email}
+                          href={`mailto:${email}`}
+                          className="text-xs sm:text-sm font-semibold break-all hover:text-orange-400 transition-colors"
+                        >
+                          {email}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                   <div className="flex gap-4 items-start group">
                     <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-orange-500 transition-all shrink-0">
                       <MdLocationPin className="w-5 h-5 text-orange-500 group-hover:text-white" />

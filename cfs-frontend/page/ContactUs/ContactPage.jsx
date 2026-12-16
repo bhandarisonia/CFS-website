@@ -79,12 +79,17 @@ function ContactUs() {
             <p className="text-gray-500 mt-2 mb-4 text-sm">
               Our friendly team is here to help.
             </p>
-            <a
-              href={`mailto:${COMPANY_CONTACT.email}`}
-              className="text-[#ff6b00] font-bold flex items-center gap-2"
-            >
-              {COMPANY_CONTACT.email} <ArrowRight size={16} />
-            </a>
+            <div className="flex flex-col gap-1.5">
+              {COMPANY_CONTACT.emails.map((email) => (
+                <a
+                  key={email}
+                  href={`mailto:${email}`}
+                  className="text-[#ff6b00] font-bold flex items-center gap-2 break-all"
+                >
+                  {email} <ArrowRight size={16} className="shrink-0" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">

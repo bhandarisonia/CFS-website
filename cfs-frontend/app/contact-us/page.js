@@ -7,7 +7,7 @@ import { buildBreadcrumbSchema, buildMetadata, COMPANY_CONTACT, SITE_NAME, toAbs
 export const metadata = buildMetadata({
   title: "Contact Us in Noida | Loan, IT & BPO Enquiry",
   description:
-    "Contact Crossover Fintech Support at D-22, Sector 3, Noida (201301), email info@crossoverfintechsupport.com, or call +91 99907 82525 for loan advisory, web & software development, SEO, and BPO enquiries.",
+    "Contact D-22, Sector 3, Noida (201301): info@crossoverfintechsupport.com, contact@crossoverfintechsupport.com, or +91 99907 82525 for loans, IT & BPO.",
   path: "/contact-us",
   keywords: [
     "Contact Crossover Fintech Support",
@@ -34,6 +34,13 @@ const contactPageSchema = {
     name: SITE_NAME,
     email: COMPANY_CONTACT.email,
     telephone: COMPANY_CONTACT.phone,
+    contactPoint: COMPANY_CONTACT.emails.map((email, index) => ({
+      "@type": "ContactPoint",
+      telephone: COMPANY_CONTACT.phone,
+      email,
+      contactType: index === 0 ? "customer service" : "sales",
+      areaServed: "IN",
+    })),
     address: {
       "@type": "PostalAddress",
       streetAddress: COMPANY_CONTACT.streetAddress,

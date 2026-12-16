@@ -125,22 +125,25 @@ const HomeContactSection = () => {
                   </div>
                 </a>
 
-                <a
-                  href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="flex items-center gap-3 p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors group"
-                >
-                  <span className="w-9 h-9 rounded-lg bg-[#FD741E]/20 text-[#FD741E] group-hover:bg-[#FD741E] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                <div className="flex items-start gap-3 p-2.5 rounded-xl bg-white/[0.06] border border-white/10 transition-colors group">
+                  <span className="w-9 h-9 rounded-lg bg-[#FD741E]/20 text-[#FD741E] group-hover:bg-[#FD741E] group-hover:text-white flex items-center justify-center transition-colors shrink-0 mt-0.5">
                     <Mail className="w-4 h-4" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex flex-col gap-0.5">
                     <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
                       Email Support
                     </p>
-                    <p className="text-xs font-semibold text-white truncate">
-                      {COMPANY_CONTACT.email}
-                    </p>
+                    {COMPANY_CONTACT.emails.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        className="text-xs font-semibold text-white hover:text-[#FD741E] transition-colors break-all"
+                      >
+                        {email}
+                      </a>
+                    ))}
                   </div>
-                </a>
+                </div>
               </div>
             </div>
 

@@ -26,7 +26,7 @@ const DEFAULT_FAQS = [
   {
     id: 'faq_4',
     question: 'How can I contact support or a real representative?',
-    answer: 'You can ask to speak with an agent right here! Reach our Noida team at info@crossoverfintechsupport.com or call +91 99907 82525.',
+    answer: 'You can ask to speak with an agent right here! Reach our Noida team at info@crossoverfintechsupport.com or contact@crossoverfintechsupport.com, or call +91 99907 82525.',
     category: 'Support',
     keywords: ['contact', 'human', 'agent', 'support', 'help', 'representative', 'talk to person', 'call'],
   },

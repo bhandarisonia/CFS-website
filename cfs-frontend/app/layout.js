@@ -114,14 +114,14 @@ export default function RootLayout({ children }) {
       postalCode: COMPANY_CONTACT.postalCode,
       addressCountry: COMPANY_CONTACT.country,
     },
-    contactPoint: {
+    contactPoint: COMPANY_CONTACT.emails.map((email, index) => ({
       "@type": "ContactPoint",
       telephone: COMPANY_CONTACT.phone,
-      email: COMPANY_CONTACT.email,
-      contactType: "customer service",
+      email,
+      contactType: index === 0 ? "customer service" : "sales",
       areaServed: "IN",
       availableLanguage: ["en", "hi"],
-    },
+    })),
     sameAs: [
       "https://www.facebook.com/profile.php?id=61587398464233",
       "https://www.instagram.com/crossoverfintech/",
