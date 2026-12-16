@@ -349,6 +349,30 @@ const seedJobs = async (req, res) => {
         ],
         skills: ["Automation Testing", "REST API Testing", "Bug Tracking Tools", "Performance Testing"],
         benefits: ["Stability and growth", "Technical skill enhancement credits", "Comprehensive family coverage"]
+      },
+      {
+        title: "French Telecaller Executive",
+        category: "Customer Support",
+        company: "Crossover Fintech Support",
+        location: "Noida (On-Site)",
+        compensation: "Based on French Fluency & Experience",
+        duration: "Full-Time",
+        type: "job",
+        description: "We are looking for a dedicated French Telecaller Executive at our D-22, Sector 3, Noida office to handle inbound and outbound customer calls in the French language.",
+        responsibilities: [
+          "Handle inbound and outbound customer calls fluently in the French language",
+          "Present company services clearly and resolve client inquiries with professionalism",
+          "Conduct structured voice follow-ups and qualify prospect requirements",
+          "Record daily call outcomes and follow-up schedules accurately in the CRM"
+        ],
+        requirements: [
+          "Strong spoken and written fluency in French along with working English",
+          "Clear phone etiquette and confident customer communication skills",
+          "Basic computer and CRM proficiency",
+          "Prior telecalling or voice support experience is an advantage; fluent French freshers welcome"
+        ],
+        skills: ["French Language Fluency", "Inbound & Outbound Telecalling", "Customer Support", "CRM Logging"],
+        benefits: ["Structured onboarding", "On-site Sector 3 Noida office", "Performance-aligned career growth"]
       }
     ];
 

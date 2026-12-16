@@ -299,7 +299,7 @@ export const JobsCard = ({
 
         {/* TITLE & COMPANY */}
         <div className="mb-5">
-          <h2 className="text-xl font-bold text-[#102a42] group-hover:text-[#fd741e] transition-colors line-clamp-1">
+          <h2 className="text-xl font-bold text-[#102a42] group-hover:text-[#fd741e] transition-colors line-clamp-2">
             {title}
           </h2>
           <p className="text-sm font-medium text-gray-500">{company}</p>

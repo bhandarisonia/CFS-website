@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/utils/seo";
+import { mergeJobListings, toJobSlug } from "@/utils/careersCatalog";
 
 const STATIC_ROUTES = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
@@ -89,17 +90,18 @@ export default async function sitemap() {
     }
   }
 
-  if (jobsData?.success && Array.isArray(jobsData.data)) {
-    for (const job of jobsData.data) {
-      if (job?.title) {
-        const slug = job.title.replace(/\s+/g, "-").toLowerCase();
-        entries.push({
-          url: `${SITE_URL}/careers/${slug}`,
-          lastModified: job.updatedAt ? new Date(job.updatedAt) : now,
-          changeFrequency: "weekly",
-          priority: 0.65,
-        });
-      }
+  const allJobs = mergeJobListings(
+    jobsData?.success && Array.isArray(jobsData.data) ? jobsData.data : []
+  );
+  for (const job of allJobs) {
+    if (job?.title) {
+      const slug = toJobSlug(job.title);
+      entries.push({
+        url: `${SITE_URL}/careers/${slug}`,
+        lastModified: job.updatedAt ? new Date(job.updatedAt) : now,
+        changeFrequency: "weekly",
+        priority: 0.65,
+      });
     }
   }
 

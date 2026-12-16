@@ -8,6 +8,7 @@ import {
   buildBreadcrumbSchema,
   buildMetadata,
 } from '@/utils/seo';
+import { findFallbackJobBySlug } from '@/utils/careersCatalog';
 
 async function getJobBySlug(slug) {
   try {
@@ -17,12 +18,14 @@ async function getJobBySlug(slug) {
     const res = await fetch(`${apiBase}/jobs/slug/${encodeURIComponent(slug)}`, {
       next: { revalidate: 300 },
     });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.success && data?.data ? data.data : null;
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.success && data?.data) return data.data;
+    }
   } catch {
-    return null;
+    // Fall back to static configured career listings below
   }
+  return findFallbackJobBySlug(slug);
 }
 
 export async function generateMetadata({ params }) {

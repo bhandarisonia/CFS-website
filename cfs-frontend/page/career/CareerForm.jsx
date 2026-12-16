@@ -11,11 +11,15 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { internships, jobPostData } from "@/utils/Utils";
+import { mergeJobListings } from "@/utils/careersCatalog";
 
 const CareerForm = ({ initialType = "", initialProfile = "" }) => {
   const [file, setFile] = useState(null);
   const [chooseData, setChooseData] = useState(initialType); // This tracks 'job' or 'internship'
   const [finalData, setFinalData] = useState([]); // This stores the list of titles
+  const [catalogListings, setCatalogListings] = useState(() =>
+    mergeJobListings([])
+  );
   
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,19 +35,46 @@ const CareerForm = ({ initialType = "", initialProfile = "" }) => {
   }, [initialType, initialProfile]);
 
   useEffect(() => {
+    let mounted = true;
+    const loadOpenings = async () => {
+      try {
+        const { data } = await api.get("/jobs");
+        if (mounted && data?.success && Array.isArray(data.data)) {
+          setCatalogListings(mergeJobListings(data.data));
+        }
+      } catch {
+        // Keep built-in default listings on transient API failure
+      }
+    };
+    loadOpenings();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!chooseData) {
       setFinalData([]);
       return;
     }
-    
-    if (chooseData.toLowerCase() === "job") {
-      const uniqueProfile = [...new Set(jobPostData.map((item) => item.title))];
-      setFinalData(uniqueProfile);
-    } else if (chooseData.toLowerCase() === "internship") {
-      const uniqueProfile = [...new Set(internships.map((item) => item.title))];
-      setFinalData(uniqueProfile);
+
+    const normalizedType = chooseData.toLowerCase();
+    const liveTitles = catalogListings
+      .filter((item) => item?.type?.toLowerCase() === normalizedType)
+      .map((item) => item.title)
+      .filter(Boolean);
+
+    const fallbackList =
+      normalizedType === "job"
+        ? jobPostData.map((item) => item.title)
+        : internships.map((item) => item.title);
+
+    const combined = [...new Set([...(liveTitles.length ? liveTitles : fallbackList)])];
+    if (initialProfile && !combined.includes(initialProfile)) {
+      combined.unshift(initialProfile);
     }
-  }, [chooseData]);
+    setFinalData(combined);
+  }, [chooseData, catalogListings, initialProfile]);
 
   const handleFileChange = (e) => {
     if (e.target.files) setFile(e.target.files[0]);

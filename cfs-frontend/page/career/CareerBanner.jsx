@@ -95,7 +95,7 @@ const CareerBanner = () => {
            className="mt-4 flex gap-3 flex-wrap"
         >
             <span className="text-gray-400 text-sm italic">Trending:</span>
-            {['React Dev', 'Manager', 'UI/UX'].map((tag) => (
+            {['French Telecaller', 'React Dev', 'Manager', 'UI/UX'].map((tag) => (
                 <Link
                   key={tag}
                   href={`/career-search/${encodeURIComponent(tag)}`}

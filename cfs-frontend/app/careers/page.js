@@ -6,10 +6,11 @@ import { buildBreadcrumbSchema, buildMetadata } from '@/utils/seo';
 export const metadata = buildMetadata({
   title: "Careers in Noida | Finance, IT & BPO Roles",
   description:
-    "Explore job openings and internships in Noida at Crossover Fintech Support across BPO operations, telecalling, financial coordination, web engineering & SEO.",
+    "Explore job openings and internships in Noida at Crossover Fintech Support across French & English telecalling, BPO operations, financial coordination, web engineering & SEO.",
   path: "/careers",
   keywords: [
     "Careers at Crossover Fintech Support",
+    "French Telecaller Jobs in Noida",
     "BPO Jobs in Noida",
     "IT & Web Developer Jobs Noida",
     "Finance Executive Openings Noida",

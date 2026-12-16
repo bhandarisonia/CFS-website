@@ -2,10 +2,13 @@
 import { JobsCard } from "@/components/Cards/Cards";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import api from "@/utils/api"; 
+import api from "@/utils/api";
+import { mergeJobListings } from "@/utils/careersCatalog";
 
 const JobPostSection = () => {
-  const [jobs, setJobs] = useState([]);
+  const [jobs, setJobs] = useState(() =>
+    mergeJobListings([]).filter((job) => job.type === "job")
+  );
   const [activeMode, setActiveMode] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -14,8 +17,8 @@ const JobPostSection = () => {
       try {
         const { data } = await api.get('/jobs');
         if (data.success) {
-           // We only want 'job' types here
-           const onlyJobs = data.data.filter(job => job.type === 'job');
+           // We only want 'job' types here, merged with built-in active positions
+           const onlyJobs = mergeJobListings(data.data).filter(job => job.type === 'job');
            setJobs(onlyJobs);
         }
       } catch (err) {

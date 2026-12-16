@@ -12,6 +12,11 @@ import {
 
 import api from "@/utils/api";
 import { Loader2 } from "lucide-react";
+import {
+  filterFallbackJobs,
+  matchesJobKeyword,
+  mergeJobListings,
+} from "@/utils/careersCatalog";
 
 const CareerSearchPage = ({ slug }) => {
   const router = useRouter();
@@ -21,17 +26,23 @@ const CareerSearchPage = ({ slug }) => {
 
   const fetchJobs = async (keyword) => {
     setLoading(true);
+    const cleanKeyword = decodeURIComponent(keyword || "");
+    const localMatches = filterFallbackJobs(cleanKeyword);
     try {
-      // Decode the keyword just in case it's double encoded
-      const cleanKeyword = decodeURIComponent(keyword || "");
       const { data } = await api.get(`/jobs`, {
         params: { keyword: cleanKeyword }
       });
       if (data.success) {
-        setJobs(data.data);
+        const merged = mergeJobListings(data.data).filter((job) =>
+          matchesJobKeyword(job, cleanKeyword)
+        );
+        setJobs(merged);
+        return;
       }
+      setJobs(localMatches);
     } catch (err) {
       console.error("Error fetching jobs:", err);
+      setJobs(localMatches);
     } finally {
       setLoading(false);
     }

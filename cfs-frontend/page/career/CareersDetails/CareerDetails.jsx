@@ -15,6 +15,7 @@ import {
 import api from "@/utils/api";
 import CareerForm from "@/page/career/CareerForm";
 import Breadcrumbs from "@/components/Common/Breadcrumbs";
+import { findFallbackJobBySlug } from "@/utils/careersCatalog";
 
 const CareerDetails = ({ slug, initialJob = null }) => {
   const [job, setJob] = useState(initialJob);
@@ -28,12 +29,17 @@ const CareerDetails = ({ slug, initialJob = null }) => {
       try {
         const endpoint = `jobs/slug/${slug}`;
         const { data } = await api.get(endpoint);
-        if (data.success) {
+        if (data.success && data.data) {
           setJob(data.data);
+          return;
         }
       } catch (err) {
         console.error("Error fetching job details:", err);
       } finally {
+        const fallback = findFallbackJobBySlug(slug);
+        if (fallback) {
+          setJob((prev) => prev || fallback);
+        }
         setLoading(false);
       }
     };
