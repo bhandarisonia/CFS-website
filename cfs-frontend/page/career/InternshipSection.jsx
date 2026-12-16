@@ -4,10 +4,13 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "@/utils/api";
 
-const InternshipSection = () => {
-  const [internships, setInternships] = useState([]);
+const InternshipSection = ({ initialJobs = [] }) => {
+  const initialInternships = Array.isArray(initialJobs)
+    ? initialJobs.filter((job) => job.type === 'internship')
+    : [];
+  const [internships, setInternships] = useState(initialInternships);
   const [activeSector, setActiveSector] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialInternships.length === 0);
 
   useEffect(() => {
     const fetchInternships = async () => {

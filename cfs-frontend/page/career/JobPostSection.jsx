@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import api from "@/utils/api";
 import { mergeJobListings } from "@/utils/careersCatalog";
 
-const JobPostSection = () => {
+const JobPostSection = ({ initialJobs = [] }) => {
   const [jobs, setJobs] = useState(() =>
-    mergeJobListings([]).filter((job) => job.type === "job")
+    mergeJobListings(initialJobs).filter((job) => job.type === "job")
   );
   const [activeMode, setActiveMode] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchJobs = async () => {

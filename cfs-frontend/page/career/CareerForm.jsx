@@ -13,12 +13,12 @@ import {
 import { internships, jobPostData } from "@/utils/Utils";
 import { mergeJobListings } from "@/utils/careersCatalog";
 
-const CareerForm = ({ initialType = "", initialProfile = "" }) => {
+const CareerForm = ({ initialType = "", initialProfile = "", initialJobs = [] }) => {
   const [file, setFile] = useState(null);
   const [chooseData, setChooseData] = useState(initialType); // This tracks 'job' or 'internship'
   const [finalData, setFinalData] = useState([]); // This stores the list of titles
   const [catalogListings, setCatalogListings] = useState(() =>
-    mergeJobListings([])
+    mergeJobListings(initialJobs)
   );
   
   const [fullName, setFullName] = useState("");

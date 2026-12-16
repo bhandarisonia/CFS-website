@@ -2,6 +2,7 @@ import CareerPage from '@/page/career/CareerPage';
 import React from 'react';
 import JsonLd from '@/components/Common/JsonLd';
 import { buildBreadcrumbSchema, buildMetadata } from '@/utils/seo';
+import { mergeJobListings } from '@/utils/careersCatalog';
 
 export const metadata = buildMetadata({
   title: "Careers in Noida | Finance, IT & BPO Roles",
@@ -22,11 +23,29 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Careers", path: "/careers" },
 ]);
 
-function page() {
+async function getInitialJobs() {
+  try {
+    const apiBase =
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://cfs-backend-4a33.onrender.com/api";
+    const res = await fetch(`${apiBase}/jobs`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return mergeJobListings([]);
+    const data = await res.json();
+    return mergeJobListings(data?.success && Array.isArray(data.data) ? data.data : []);
+  } catch {
+    return mergeJobListings([]);
+  }
+}
+
+async function page() {
+  const initialJobs = await getInitialJobs();
+
   return (
     <div>
       <JsonLd data={breadcrumbSchema} />
-      <CareerPage />
+      <CareerPage initialJobs={initialJobs} />
     </div>
   );
 }

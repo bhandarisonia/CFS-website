@@ -4,13 +4,13 @@ import InternshipSection from './InternshipSection'
 import JobPostSection from './JobPostSection'
 import CareerForm from './CareerForm'
 
-const CareerPage = () => {
+const CareerPage = ({ initialJobs = [] }) => {
   return (
     <div>
         <CareerBanner/>
-        <InternshipSection/>
-        <JobPostSection/>
-        <CareerForm/>
+        <InternshipSection initialJobs={initialJobs}/>
+        <JobPostSection initialJobs={initialJobs}/>
+        <CareerForm initialJobs={initialJobs}/>
     </div>
   )
 }
